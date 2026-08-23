@@ -1,12 +1,12 @@
 ---
 name: h3-video-from-script
-description: 拿用户自带的文案生成视频。先检查脚本并给优化方案，缺的参数问清楚，再落成生成程序读得懂的骨架，在本地 H3 上出片。用户丢一段文案、一个 md 文件或一个项目目录说「做成视频」时用，区别于走 video-script 复刻流程的 h3-replica-run。
+description: 拿用户自带的文案生成视频（不是人间隙复刻）。先检查脚本并给优化方案，缺的参数问清楚，再落成生成程序读得懂的骨架，在本地 H3 上出片。用户丢一段文案、一个 md 或一个项目目录说「做成视频」时用。人间隙复刻不要用这条，去开 studio/app.py。
 disable-model-invocation: true
 ---
 
 # 自带文案到成片
 
-用户的输入不一定规范，**先检查、先给优化方案、先问缺的参数，再动手生成**。这一点跟 `h3-replica-run` 不同——那边是复刻，源片就是标准答案；这边没有标准答案，参数得问。
+用户的输入不一定规范，**先检查、先给优化方案、先问缺的参数，再动手生成**。人间隙复刻不走这条，开 `studio/app.py`。
 
 产物不进 `video-script`（那是人间隙的脚本库）。落在用户指定目录，默认 `~/Downloads/<作品名>/`。
 
@@ -87,7 +87,7 @@ disable-model-invocation: true
 
 ## 5.5 故事逻辑审读
 
-`precheck` 认格式，也认 timeline 点名物件和开场结果态；仍认不出「三十岁的人喊妈妈」为什么荒谬。**生成前**按段起子 agent 通读段总表和全部 clip，检查项和落笔分级照 `finish-video` 的「故事逻辑审读」「改还是记」两节走，子 agent 报的提示词见 [h3-replica-run](../h3-replica-run/SKILL.md) 第 4.5 步。
+`precheck` 认格式，也认 timeline 点名物件和开场结果态；仍认不出「三十岁的人喊妈妈」为什么荒谬。**生成前**按段起子 agent 通读段总表和全部 clip，检查项和落笔分级照 `finish-video` 的「故事逻辑」八项与「改还是记」两节走。
 
 用户自带的稿子逻辑漏洞通常比复刻稿多。第 2 步给优化方案时可以把故事漏洞列进去；用户说做片之后按现稿跑——**执行错误自己改，要动设定才能圆的记进履历继续跑，不要中途停下来问，也不要替他补设定。**
 
@@ -96,10 +96,11 @@ disable-model-invocation: true
 先渲分片、不合剪：
 
 ```powershell
-.\.venv\Scripts\python.exe run_video_scripts.py `
+.\.venv\Scripts\python.exe tools\watch_render.py --detach -- `
   --filter "<作品名>" --megapixels 0.4 `
   --output-dir "$HOME\Downloads\<作品名>-0.4" `
   --concat-out "$HOME\Downloads\<作品名>-成片-0.4.mp4" --no-concat
+.\.venv\Scripts\python.exe tools\watch_render.py --wait
 ```
 
 逐段自检，每条 clip 一张横条：

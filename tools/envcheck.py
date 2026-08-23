@@ -25,6 +25,10 @@ LOG_DIR = ROOT / "logs"
 COOKIES_FILE = LOG_DIR / "cookies.txt"
 PROBE_URL_DEFAULT = "https://www.douyin.com/"
 
+
+def has_api_key() -> bool:
+    return bool(os.environ.get("CURSOR_API_KEY") or os.environ.get("CURSOR_AGENT_API_KEY"))
+
 GENERIC_READ = 0x80000000
 FILE_SHARE_READ = 0x00000001
 FILE_SHARE_WRITE = 0x00000002
@@ -360,16 +364,36 @@ def mail_and_record(result: dict, label: str, url: str) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    try:
+        sys.path.insert(0, str(ROOT))
+        from studio.jobs import install_hidden_popen
+
+        install_hidden_popen()
+    except Exception:
+        pass
     p = argparse.ArgumentParser(description="Check Douyin cookies before download.")
     p.add_argument("--url", default=PROBE_URL_DEFAULT, help="用来试 cookie 的链接")
     p.add_argument("--cookies", type=Path, default=COOKIES_FILE)
     p.add_argument("--import-cdp", type=Path, help="Network.getAllCookies 的 JSON")
     p.add_argument("--mail", action="store_true", help="失败时发环境检查邮件")
     p.add_argument("--label", default="人间隙", help="邮件标题用的号名")
+    p.add_argument("--require-key", action="store_true", help="同时要求 CURSOR_API_KEY / CURSOR_AGENT_API_KEY")
     p.add_argument("--json", action="store_true")
     args = p.parse_args(argv)
 
     result = run_checks(args.url, args.cookies, args.import_cdp)
+    if args.require_key and not has_api_key():
+        detail = "没有 CURSOR_API_KEY / CURSOR_AGENT_API_KEY，SDK 写稿和改稿跑不起来"
+        tries = list(result.get("tries") or [])
+        tries.append({"source": "api_key", "ok": False, "detail": "环境变量未设置"})
+        result = {
+            **result,
+            "ok": False,
+            "detail": detail if result.get("ok") else f"{result.get('detail') or ''}；{detail}",
+            "tries": tries,
+        }
+    elif args.require_key:
+        result = {**result, "api_key": True}
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:

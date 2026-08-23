@@ -111,6 +111,114 @@ MARKERS: tuple[Marker, ...] = (
 )
 
 
+LOCK_BLOCK = re.compile(r"Identity lock, reuse verbatim:\s*(.*?)(?=\s*Speaking assignment)", re.S)
+LOCK_ID = re.compile(r"\(([A-Z])\)\s*")
+PEOPLE_LOCK = re.compile(r"人数锁[：:][^\n]*?(\d+)\s*个?(成人|人)")
+WATERMARK = re.compile(r"本片由|AI生成|点击|关注")
+
+
+def fold_han(s: str) -> str:
+    return re.sub(r"[^\w\u4e00-\u9fff]+", "", s or "")
+
+
+def dialogue_body(raw: str) -> str:
+    return re.split(r"\s*[—\-]\s*", raw or "", 1)[0].strip()
+
+
+def dialogues_in_timeline(timeline: dict) -> list[tuple[float, str, str]]:
+    """(首次出现秒, 原文, fold_han)。只收读图标成对白的，黄字/水印不算。"""
+    found: dict[str, tuple[float, str]] = {}
+    for w in timeline.get("windows") or []:
+        t0 = float(w.get("start") or 0)
+        for item in w.get("text_seen") or []:
+            if item.get("kind") != "对白":
+                continue
+            body = dialogue_body(item.get("text") or "")
+            key = fold_han(body)
+            if len(key) < 2 or WATERMARK.search(body):
+                continue
+            if key not in found or t0 < found[key][0]:
+                found[key] = (t0, body)
+    return [(t, body, key) for key, (t, body) in found.items()]
+
+
+def lock_people_count(text: str, prompt: str) -> int | None:
+    block = LOCK_BLOCK.search(prompt or "")
+    if block:
+        ids = LOCK_ID.findall(block.group(1))
+        if ids:
+            return len(set(ids))
+    m = PEOPLE_LOCK.search(text or "")
+    if m:
+        return int(m.group(1))
+    return None
+
+
+def persistent_people(timeline: dict, t0: float, t1: float) -> int:
+    """区间内持续超过一格的最大在画人数（字卡 0 人跳过）。"""
+    counts: list[int] = []
+    for tick in timeline.get("ticks") or []:
+        t = tick.get("t")
+        if t is None or t < t0 - 1e-6 or t >= (t1 - EDGE) - 1e-6:
+            continue
+        a, c = tick.get("adults"), tick.get("children")
+        if a is None:
+            continue
+        n = int(a or 0) + int(c or 0)
+        if n > 0:
+            counts.append(n)
+    if not counts:
+        return 0
+    best = 0
+    run_val, run_len = counts[0], 1
+    for n in counts[1:]:
+        if n == run_val:
+            run_len += 1
+            if run_len >= 2:
+                best = max(best, run_val)
+        else:
+            run_val, run_len = n, 1
+    return best
+
+
+def blob_has_line(blob: str, key: str) -> bool:
+    return key in fold_han(blob)
+
+
+def resolve_strip(work: str, strip: str) -> Path | None:
+    if not strip:
+        return None
+    p = Path(strip)
+    if p.is_file():
+        return p
+    cand = scratch_dir(work) / strip
+    return cand if cand.is_file() else None
+
+
+def strips_covering(work: str, t0: float, t1: float, limit: int = 10) -> list[Path]:
+    timeline = load_timeline(work)
+    if not timeline:
+        return []
+    out: list[Path] = []
+    seen: set[str] = set()
+    windows = sorted(timeline.get("windows") or [], key=lambda w: float(w.get("start") or 0))
+    for w in windows:
+        a, b = float(w.get("start") or 0), float(w.get("end") or 0)
+        if b <= t0 + 1e-6 or a >= t1 - 1e-6:
+            continue
+        path = resolve_strip(work, str(w.get("strip") or ""))
+        if path is None or str(path) in seen:
+            continue
+        seen.add(str(path))
+        out.append(path)
+    if len(out) <= limit:
+        return out
+    if limit <= 0:
+        return []
+    step = len(out) / limit
+    return [out[min(len(out) - 1, int(i * step))] for i in range(limit)]
+
+
 def load_timeline(work: str) -> dict | None:
     path = scratch_dir(work, "source") / "timeline.json"
     if not path.exists():
@@ -215,6 +323,50 @@ def check_clip(
                 f"{clip_id}: 开场格还是抱柱/抓杆，第一条节拍直接写怀里抱着，过程被收成结果态"
             )
 
+    want = persistent_people(timeline, t0, t1)
+    got = lock_people_count(text, prompt)
+    if want >= 2:
+        if got is None:
+            errors.append(
+                f"{clip_id}: 源片 {t0:.2f}–{t1:.2f}s 连续入画 {want} 人，对照读不到 Identity lock / 人数锁"
+            )
+        elif got < want:
+            errors.append(
+                f"{clip_id}: 源片 {t0:.2f}–{t1:.2f}s 连续入画 {want} 人，Identity lock / 人数锁只有 {got} 人"
+            )
+
+    return errors, warnings
+
+
+def check_dialogue_coverage(
+    work: str, clips: list[dict], timeline: dict
+) -> tuple[list[str], list[str]]:
+    """OCR 对白必须出现在覆盖该秒的 clip 对照或 <d> 里。"""
+    errors: list[str] = []
+    warnings: list[str] = []
+    spans: list[tuple[str, float, float, str]] = []
+    for clip in clips:
+        span = parse_span(clip.get("text") or "")
+        if not span:
+            continue
+        blob = (clip.get("text") or "") + "\n" + (clip.get("prompt") or "")
+        spans.append((clip["id"], span[0], span[1], blob))
+    if not spans:
+        return errors, warnings
+    for t, body, key in dialogues_in_timeline(timeline):
+        owners = [c for c in spans if c[1] - 1e-6 <= t < (c[2] - EDGE) - 1e-6]
+        if not owners:
+            t2 = t + 0.4
+            owners = [c for c in spans if c[1] - 1e-6 <= t2 < (c[2] - EDGE) - 1e-6]
+        if not owners:
+            warnings.append(f"对白「{body}」@{t:.2f}s 没有 clip 覆盖（可能在段间字卡）")
+            continue
+        if any(blob_has_line(c[3], key) for c in owners):
+            continue
+        ids = "、".join(c[0] for c in owners)
+        errors.append(
+            f"{owners[0][0]}: timeline 对白「{body}」@{t:.2f}s 在覆盖它的 clip（{ids}）里没有"
+        )
     return errors, warnings
 
 
@@ -233,6 +385,9 @@ def check_work(
         e, w = check_clip(clip["id"], clip["text"], clip["prompt"], timeline)
         errors.extend(e)
         warnings.extend(w)
+    de, dw = check_dialogue_coverage(work, clips, timeline)
+    errors.extend(de)
+    warnings.extend(dw)
     return errors, warnings
 
 
@@ -267,6 +422,35 @@ def _self_test() -> None:
     )
     errs, warns = check_clip("swim/clip-04", head, good_prompt, timeline)
     assert not errs, (errs, warns)
+
+    dlg_tl = {
+        "windows": [
+            {
+                "start": 1.0,
+                "end": 4.0,
+                "text_seen": [{"kind": "对白", "text": "我不结婚到底会怎样 — 底"}],
+                "seen": {"1.00": "两人隔桌对坐"},
+            }
+        ],
+        "ticks": [
+            {"t": 1.0, "adults": 2, "children": 0},
+            {"t": 1.5, "adults": 2, "children": 0},
+        ],
+    }
+    missing = "- 全局时间（源片）：`1.00 – 4.00`\n人数锁：一个成人\n"
+    miss_prompt = (
+        "Identity lock, reuse verbatim: (A) young woman. "
+        "Speaking assignment for this clip only: (A) speaks. "
+        "From 0.00 to 4.00 she sits."
+    )
+    e, _w = check_clip("01/clip-01", missing, miss_prompt, dlg_tl)
+    assert any("2 人" in x for x in e), e
+    de, _ = check_dialogue_coverage(
+        "x",
+        [{"id": "01/clip-01", "text": missing, "prompt": miss_prompt}],
+        dlg_tl,
+    )
+    assert any("不结婚" in x for x in de), de
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -19,7 +19,14 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    from studio.jobs import install_hidden_popen
+
+    install_hidden_popen()
+except Exception:
+    pass
 
 from scratch import frame_name, scratch_dir  # noqa: E402
 

@@ -8,14 +8,83 @@ from __future__ import annotations
 
 import asyncio
 import re
+import subprocess
+import sys
 
 RETRIES = 3
+_NO_WINDOW = 0x08000000
+_NEW_CONSOLE = 0x00000010
+_hidden = False
+
+
+def _rewrite_bridge_cmd(args):
+    """`.cmd` 会再拉起 node.exe；CREATE_NO_WINDOW 不传给孙子，黑框还是会弹。直接起 node。"""
+    if not args or isinstance(args, (str, bytes)):
+        return args
+    seq = list(args)
+    first = str(seq[0]).replace("/", "\\")
+    if not first.lower().endswith("cursor-sdk-bridge.cmd"):
+        return args
+    from pathlib import Path
+
+    cmd_path = Path(seq[0])
+    node = cmd_path.parent / "node.exe"
+    js = cmd_path.parent.parent / "dist" / "bin" / "cursor-sdk-bridge.js"
+    if node.is_file() and js.is_file():
+        return [str(node), str(js), *seq[1:]]
+    return args
+
+
+def hide_child_windows() -> None:
+    """Windows：本进程再 spawn 的控制台程序不要弹出黑框。
+
+    统一走 studio.jobs.install_hidden_popen（含 SDK bridge 改直接起 node）。
+    """
+    global _hidden
+    if _hidden or sys.platform != "win32":
+        return
+    try:
+        from pathlib import Path
+
+        root = Path(__file__).resolve().parent.parent
+        if str(root) not in sys.path:
+            sys.path.insert(0, str(root))
+        from studio.jobs import install_hidden_popen
+
+        install_hidden_popen()
+        _hidden = True
+        return
+    except Exception:
+        pass
+    _hidden = True
+    orig_init = subprocess.Popen.__init__
+
+    def hidden_init(self, args, *rest, **kwargs):
+        args = _rewrite_bridge_cmd(args)
+        kwargs["creationflags"] = (int(kwargs.get("creationflags") or 0) | _NO_WINDOW) & ~_NEW_CONSOLE
+        si = kwargs.get("startupinfo") or subprocess.STARTUPINFO()
+        si.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+        si.wShowWindow = 0
+        kwargs["startupinfo"] = si
+        orig_init(self, args, *rest, **kwargs)
+
+    subprocess.Popen.__init__ = hidden_init  # type: ignore[method-assign]
+
+
+if sys.platform == "win32":
+    hide_child_windows()
 
 
 def model_selection(model: str, params: list[str]):
     """`--param effort=low` -> ModelSelection。不给 param 就用该模型的默认变体。"""
     from cursor_sdk import ModelParameterValue, ModelSelection
 
+    aliases = {
+        "grok4.6high": "grok-4.6-high",
+        "grok-4.6high": "grok-4.6-high",
+        "cursor-grok-4.6-high": "grok-4.6-high",
+    }
+    model = aliases.get(model.strip(), model.strip())
     if not params:
         return model
     vals = []
@@ -50,10 +119,11 @@ def plan_opts(model, cwd: str):
     )
 
 
-async def prompt_with_retry(client, msg, model, fallback, cwd: str, retries: int = RETRIES):
+async def prompt_with_retry(client, msg, model, fallback, cwd: str, retries: int = RETRIES, timeout: int = 90):
     """成功返回 (result, used_model, None)；全失败返回 (None, None, error)。"""
     from cursor_sdk import AsyncAgent
 
+    hide_child_windows()
     plan = [(model, i) for i in range(retries)]
     if fallback:
         plan.append((fallback, 0))
@@ -63,10 +133,16 @@ async def prompt_with_retry(client, msg, model, fallback, cwd: str, retries: int
         if i:
             await asyncio.sleep(2 * i)
         try:
-            result, used = await AsyncAgent.prompt(msg, plan_opts(m, cwd), client=client), m
+            result = await asyncio.wait_for(
+                AsyncAgent.prompt(msg, plan_opts(m, cwd), client=client),
+                timeout=timeout,
+            )
+            used = m
             if result.status == "finished":
                 return result, used, None
             last = f"run 状态 {result.status}"
+        except TimeoutError:
+            last = f"超时 {timeout}s"
         except Exception as e:  # noqa: BLE001
             last = f"{type(e).__name__}: {e}"
     extra = f" + 兜底 {fallback}" if fallback else ""

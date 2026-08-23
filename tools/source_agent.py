@@ -362,8 +362,28 @@ def ocr_mismatch(ocr_txt: str, texts: list[dict], seen: dict | None = None) -> b
     return len(inter) < 3 and len(inter) / min(len(go), len(gs)) < 0.25
 
 
+def dialogue_bodies(win: dict) -> list[str]:
+    out, seen = [], set()
+    for t in win.get("text_seen") or []:
+        if t.get("kind") != "对白":
+            continue
+        body = re.split(r"\s*[—\-]\s*", t.get("text") or "", 1)[0].strip()
+        key = fold_han(body)
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        out.append(body)
+    return out
+
+
+def is_shot_first(win: dict, cuts: list[float], is_first: bool) -> bool:
+    if is_first:
+        return True
+    return any(abs(win["start"] - c) <= CUT_NEAR for c in cuts)
+
+
 def flag_window(win: dict, ocr_txt: str, prev: dict | None,
-                cuts: list[float]) -> tuple[list[str], list[str]]:
+                cuts: list[float], *, is_first: bool = False) -> tuple[list[str], list[str]]:
     """flags = 必须开图；notes = 附录（看不清、画外音提示）。"""
     hard, notes = [], []
     notes.extend(win.get("agent_uncertain") or [])
@@ -386,22 +406,32 @@ def flag_window(win: dict, ocr_txt: str, prev: dict | None,
             hard.append("OCR与画面字对不上")
         else:
             notes.append("OCR与画面字对不上")
-    if (prev and is_grid_start(win["start"])
-            and win.get("adults") is not None and prev.get("adults") is not None
+    if window_has_cut(win, cuts):
+        hard.append("窗内硬切")
+    if is_shot_first(win, cuts, is_first):
+        hard.append("镜头第一窗")
+    if len(dialogue_bodies(win)) >= 2:
+        hard.append("对白多句")
+    if (prev and win.get("adults") is not None and prev.get("adults") is not None
             and not window_has_cut(win, cuts) and not window_has_cut(prev, cuts)):
         a = (win["adults"] or 0) + (win["children"] or 0)
         b = (prev["adults"] or 0) + (prev["children"] or 0)
-        if abs(a - b) >= 2:
-            notes.append("人数相对上窗跳了")
+        if abs(a - b) >= 1:
+            hard.append("人数变了")
     return uniq(hard), uniq(notes)
 
 
 def apply_flags(rows: list[dict], ocr: list[tuple[float, str]],
                 cuts: list[float]) -> None:
     prev_hop = None
+    ordered = sorted(rows, key=lambda w: w["start"])
+    first_start = ordered[0]["start"] if ordered else None
     for w in rows:
         ocr_txt = ocr_in(ocr, w["start"], w["end"])
-        w["flags"], w["notes"] = flag_window(w, ocr_txt, prev_hop, cuts)
+        is_first = first_start is not None and abs(w["start"] - first_start) <= 0.06
+        w["flags"], w["notes"] = flag_window(
+            w, ocr_txt, prev_hop, cuts, is_first=is_first,
+        )
         if is_grid_start(w["start"]):
             prev_hop = w
 
@@ -440,6 +470,18 @@ async def judge(client, model, fallback, win: dict, sem) -> dict:
     return row
 
 
+def seen_at(windows: list[dict], t: float) -> str:
+    """该秒格级「它看见的」。优先精确到 0.5s 的格，不要只用窗级摘要。"""
+    for w in windows:
+        for key, val in (w.get("seen") or {}).items():
+            try:
+                if abs(float(key) - t) <= 0.06 and isinstance(val, str) and val.strip():
+                    return val.strip()
+            except (TypeError, ValueError):
+                continue
+    return ""
+
+
 def build_ticks(windows: list[dict], duration: float, ocr, asr,
                 fill_tail: bool) -> list[dict]:
     ticks: dict[int, dict] = {}
@@ -462,14 +504,105 @@ def build_ticks(windows: list[dict], duration: float, ocr, asr,
                     if s["start"] - 1e-6 <= t < s["end"] + STEP
                 ),
                 "action": w.get("action") or "",
+                "seen": seen_at(windows, round(t, 2)),
                 "uncertain": w.get("flags") or [],
             }
             t = round(t + STEP, 2)
     return [ticks[k] for k in sorted(ticks)]
 
 
+def write_beats(path: Path, work: str, windows: list[dict],
+                ocr: list[tuple[float, str]], cuts: list[float]) -> None:
+    """写稿主读这份，不要通读 timeline.md。一行一个 hop 窗或硬切窗。"""
+    picked: list[dict] = []
+    seen_starts: set[int] = set()
+    for w in sorted(windows, key=lambda x: x["start"]):
+        near_cut = any(abs(w["start"] - c) <= CUT_NEAR for c in cuts)
+        if not is_grid_start(w["start"]) and not near_cut:
+            continue
+        key = int(round(w["start"] * 100))
+        if key in seen_starts:
+            continue
+        seen_starts.add(key)
+        picked.append(w)
+    lines = [
+        f"# {work} 拍表（写稿主读）",
+        "",
+        "一行一个 hop 窗或硬切。细节下钻 timeline.json 的 `windows[].seen`。",
+        "脱离对话的写稿必须打开「横条」列里的图，不要只抄动作摘要。",
+        "",
+        "| 起–止 | 人数 | 对白 | 动作 | 横条 |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    for w in picked:
+        people = f"成人{w.get('adults')} 孩子{w.get('children')}"
+        dlg = " / ".join(dialogue_bodies(w)) or "—"
+        action = re.sub(r"\s+", " ", w.get("action") or "").strip() or "—"
+        if len(action) > 160:
+            action = action[:157] + "…"
+        strip = w.get("strip") or ""
+        try:
+            strip = str(Path(strip).relative_to(scratch_dir(work))) if strip else ""
+        except ValueError:
+            pass
+        flag = "；".join(w.get("flags") or [])
+        extra = f" **必须开图** {flag}" if flag else ""
+        lines.append(
+            f"| {w['start']:.2f}–{w['end']:.2f} | {people} | {dlg} | {action} | `{strip}`{extra} |"
+        )
+    lines.append("")
+    path.write_text("\n".join(lines), encoding="utf-8")
+
+
+def health_check(windows: list[dict], ticks: list[dict], duration: float,
+                 ocr: list[tuple[float, str]], asr: list[dict]) -> list[str]:
+    """读片结论是后面所有步骤的地基，写稿会忠实地照抄它的错。
+
+    抓的是「这份时间线本身可能不可信」的信号，不重读一遍片（成本太高）。
+    """
+    out: list[str] = []
+    if duration <= 0:
+        return ["探不到源片时长，这份时间线不可信"]
+
+    ordered = sorted(windows, key=lambda w: w["start"])
+    if ordered:
+        if ordered[0]["start"] > 1.0:
+            out.append(f"开头 0–{ordered[0]['start']:.1f}s 没有窗，开场那几拍没读到")
+        tail = duration - ordered[-1]["end"]
+        if tail > 1.5:
+            out.append(f"结尾 {ordered[-1]['end']:.1f}–{duration:.1f}s 没有窗，收尾那几拍没读到")
+        gaps = [
+            (a["end"], b["start"])
+            for a, b in zip(ordered, ordered[1:])
+            if b["start"] - a["end"] > 0.6
+        ]
+        if gaps:
+            out.append(
+                f"{len(gaps)} 处时间空洞，最长 "
+                f"{max(b - a for a, b in gaps):.1f}s（如 {gaps[0][0]:.1f}–{gaps[0][1]:.1f}s）"
+            )
+
+    errs = sum(1 for w in windows if w.get("error"))
+    unparsed = sum(1 for w in windows if not w.get("error") and not w.get("parsed"))
+    if windows and (errs + unparsed) * 4 > len(windows):
+        out.append(f"{errs + unparsed}/{len(windows)} 窗没读成或格式不对，超过四分之一")
+
+    han = sum(1 for _t, txt in ocr if re.search(r"[\u4e00-\u9fff]", txt or ""))
+    if han == 0 and asr:
+        out.append("OCR 一个汉字都没认出，全片对白只能靠 ASR，起止秒数会不准")
+    if not asr and han:
+        out.append("没转写到人声，对白起止只能靠 OCR")
+    if not asr and han == 0:
+        out.append("既没 OCR 也没 ASR，这份时间线基本是空的")
+
+    want = int(duration / 0.5)
+    if want and len(ticks) * 10 < want * 8:
+        out.append(f"ticks 只有 {len(ticks)} 条，按 0.5 秒网格该有约 {want} 条，覆盖不足八成")
+    return out
+
+
 def write_md(path: Path, work: str, tag: str, windows: list[dict], ticks: list[dict],
-             t_in: int, t_out: int, secs: float) -> None:
+             t_in: int, t_out: int, secs: float, health: list[str] | None = None) -> None:
     must = [w for w in windows if w.get("flags")]
     lines = [
         f"# {work} 原片时间线（source_agent）",
@@ -477,12 +610,16 @@ def write_md(path: Path, work: str, tag: str, windows: list[dict], ticks: list[d
         f"{tag} · {len(windows)} 窗 · {len(ticks)} ticks · plan 模式",
         f"token 入 {t_in} 出 {t_out} · 累计 {secs:.0f}s",
         "",
-        f"**必须开图 {len(must)} 窗**（OCR 对不上 / 人数跳 / 跑失败 / 格式）。",
+        f"**必须开图 {len(must)} 窗**（硬切 / 镜头第一窗 / 人数变 / 对白多句 / OCR 对不上 / 跑失败）。",
         "附录的看不清、「有对白嘴未动」不必开图——后者当画外音提示。",
-        "",
-        "## 必须开图",
+        "写稿主读同目录 `beats.md`，本段横条要全开，不要只读摘要。",
         "",
     ]
+    if health:
+        lines += ["## 读片自查（这份时间线可能不可信）", ""]
+        lines += [f"- {h}" for h in health]
+        lines += ["", "写稿时按这几条打折看；缺的那几拍不要凭空编，宁可写得保守。", ""]
+    lines += ["## 必须开图", ""]
     if not must:
         lines += ["无。", ""]
     else:
@@ -649,6 +786,33 @@ async def run(args) -> int:
     rows.sort(key=lambda w: w["start"])
     apply_flags(rows, ocr, cuts)
 
+    refine_name = (args.refine_model or "").strip()
+    if refine_name and refine_name != args.model and not args.windows:
+        need = [
+            w for w in rows
+            if w.get("flags") or window_has_cut(w, cuts)
+        ]
+        if need:
+            refine_sel = model_selection(refine_name, args.refine_param or [])
+            print(f"[REFINE] {len(need)} 窗 · {refine_name}", flush=True)
+            async with await AsyncClient.launch_bridge(workspace=str(Path.cwd())) as client:
+                tasks = [judge(client, refine_sel, fallback, w, sem) for w in need]
+                done = 0
+                updated = {}
+                for coro in asyncio.as_completed(tasks):
+                    row = await coro
+                    done += 1
+                    mark = "ERR" if row.get("error") else "ok"
+                    print(f"  [refine {done}/{len(need)} {mark}] {row['start']:.2f}-{row['end']:.2f}",
+                          flush=True)
+                    if not row.get("error"):
+                        updated[round(row["start"], 2)] = row
+            if updated:
+                rows = [
+                    updated.get(round(w["start"], 2), w) for w in rows
+                ]
+                apply_flags(rows, ocr, cuts)
+
     ticks = build_ticks(rows, duration, ocr, asr, fill_tail=not bool(args.windows))
     t_in = sum(r.get("tok_in") or 0 for r in rows)
     t_out = sum(r.get("tok_out") or 0 for r in rows)
@@ -681,15 +845,20 @@ async def run(args) -> int:
 
     js = source_dir / f"timeline{partial}.json"
     md = source_dir / f"timeline{partial}.md"
+    health = health_check(rows, ticks, duration, ocr, asr)
+    payload["health"] = health
     js.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    write_md(md, work, tag, rows, ticks, t_in, t_out, secs)
+    write_md(md, work, tag, rows, ticks, t_in, t_out, secs, health)
+    write_beats(source_dir / f"beats{partial}.md", work, rows, ocr, cuts)
+    for h in health:
+        print(f"[自查] {h}")
     nflag = sum(1 for w in rows if w.get("flags"))
     print(f"\n时间线 -> {js}")
     print(f"报告   -> {md}")
     print(f"token 入 {t_in} 出 {t_out} · 累计 {secs:.0f}s")
     print(f"必须开图 {nflag} 窗 / {len(rows)} 窗，跑失败 "
           f"{sum(1 for w in rows if w.get('error'))} 窗。")
-    print("只开「必须开图」横条。禁止通读 frames/。")
+    print("写稿打开 beats.md 的横条。禁止通读 frames/。")
     return 0
 
 
@@ -721,6 +890,7 @@ def report_only(args) -> int:
     js.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     md = source_dir / "timeline.md"
     write_md(md, work, tag, rows, ticks, t_in, t_out, secs)
+    write_beats(source_dir / "beats.md", work, rows, ocr, cuts)
     nflag = sum(1 for w in rows if w.get("flags"))
     print(f"时间线 -> {js}")
     print(f"报告   -> {md}")
@@ -743,11 +913,16 @@ def main(argv: list[str] | None = None) -> int:
                    help="档位，默认 effort=low")
     p.add_argument("--fallback", default="composer-2.5",
                    help="主模型被内容安全拒掉时换它；--fallback \"\" 关掉")
+    p.add_argument("--refine-model", default="composer-2.5",
+                   help="硬切窗和必须开图窗再读一遍的模型；空字符串关掉")
+    p.add_argument("--refine-param", nargs="*", default=[])
     p.add_argument("--asr-device", default="cpu", choices=("cpu", "cuda"))
     p.add_argument("--skip-asr", action="store_true", help="复用已有 asr.json")
     p.add_argument("--skip-ocr", action="store_true", help="复用已有 ocr.txt")
     p.add_argument("--report-only", action="store_true",
                    help="用已有 timeline.json 重算 flags 和 md，不跑 SDK")
+    p.add_argument("--fresh", action="store_true",
+                   help="整段重读（默认就是重读；rewrite 会带上）")
     p.add_argument("--no-scene", action="store_true")
     args = p.parse_args(argv)
     if args.param is None:

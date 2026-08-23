@@ -268,6 +268,12 @@ def main(argv: list[str] | None = None) -> int:
         warnings.extend(check_beats(label, prompt, seconds))
         if "## 中文对照" not in text:
             warnings.append(f"{clip['id']}: 没有中文对照，改稿时无从下手")
+        events, _ = rvs.extract_dialogue_events(text)
+        if DIALOGUE_LINE.search(prompt) and not events:
+            errors.append(
+                f"{clip['id']}: 英文有 `<d>` 但对白解析器抽不出白字，成片不会有字幕。"
+                "表演节拍写成 `- **0.80–2.00** **对白 (S1)：** `原文``"
+            )
 
     ready = [c for c in clips if c.get("prompt")]
     warnings.extend(check_locks(ready))

@@ -100,20 +100,10 @@ def log(msg: str) -> None:
 def pid_alive(pid: int) -> bool:
     if pid <= 0:
         return False
-    if sys.platform == "win32":
-        import ctypes
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
+    from proc import pid_alive as _alive
 
-        PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
-        handle = ctypes.windll.kernel32.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, False, pid)
-        if handle:
-            ctypes.windll.kernel32.CloseHandle(handle)
-            return True
-        return False
-    try:
-        os.kill(pid, 0)
-    except OSError:
-        return False
-    return True
+    return _alive(pid)
 
 
 def acquire_run_lock() -> None:
@@ -131,12 +121,32 @@ def acquire_run_lock() -> None:
             log(f"[LOCK] 清了僵尸锁 pid={old}")
     LOCK_PATH.write_text(
         json.dumps(
-            {"pid": os.getpid(), "at": datetime.now().isoformat(timespec="seconds"), "argv": sys.argv[1:]},
+            {
+                "pid": os.getpid(),
+                "at": datetime.now().isoformat(timespec="seconds"),
+                "heartbeat": datetime.now().isoformat(timespec="seconds"),
+                "argv": sys.argv[1:],
+            },
             ensure_ascii=False,
             indent=2,
         ),
         encoding="utf-8",
     )
+
+
+def touch_run_lock(**extra) -> None:
+    """排队等待时刷新心跳，给看门狗判断「还活着」而不是「日志停了」。"""
+    if not LOCK_PATH.exists():
+        return
+    try:
+        data = json.loads(LOCK_PATH.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return
+    if data.get("pid") != os.getpid():
+        return
+    data["heartbeat"] = datetime.now().isoformat(timespec="seconds")
+    data.update(extra)
+    LOCK_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def release_run_lock() -> None:
@@ -292,12 +302,18 @@ def stop_comfy() -> None:
 
 def start_comfy() -> None:
     log("[RESTART] starting start.ps1")
+    from studio.jobs import hidden_kwargs
+
+    kw = hidden_kwargs()
+    flags = int(kw.get("creationflags") or 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
     subprocess.Popen(
         ["powershell", "-ExecutionPolicy", "Bypass", "-File", str(START_PS1)],
         cwd=str(ROOT),
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
-        creationflags=getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0),
+        stdin=subprocess.DEVNULL,
+        creationflags=flags,
+        startupinfo=kw.get("startupinfo"),
     )
 
 
@@ -490,11 +506,18 @@ def output_files(item: dict) -> list[Path]:
     return files
 
 
-def wait_job(prompt_id: str) -> dict:
+def wait_job(prompt_id: str, clip_id: str = "") -> dict:
     deadline = time.time() + JOB_TIMEOUT_SEC
+    t0 = time.time()
+    last_beat = 0.0
     while time.time() < deadline:
         if not comfy_up():
             raise ConnectionError("ComfyUI is down")
+        elapsed = int(time.time() - t0)
+        if elapsed - last_beat >= 60:
+            last_beat = elapsed
+            log(f"[WAIT] {clip_id or prompt_id} elapsed={elapsed}s still queued")
+            touch_run_lock(prompt_id=prompt_id, clip=clip_id, wait_elapsed=elapsed)
         item = history_item(prompt_id)
         if item:
             status = item.get("status") or {}
@@ -674,20 +697,36 @@ def era_block_lead(clip: dict, overview_text: str) -> bool:
 
 
 def extract_dialogue_events(text: str) -> tuple[list[dict], list[str]]:
+    """从中文对照表演节拍抽出白字；对照抽不出时退到英文 From a to b + <d>。
+
+    对照认三种写法：
+    - **节拍 2（0.80–2.00）** 下一行 **对白 (S1)：** `原文`
+    - **0.80–1.40** **对白 (S1)：** `原文`
+    - **0.35–2.50** **(S1)：** `原文`
+    """
     missing: list[str] = []
     section = chinese_section(text)
     beat_re = re.compile(
-        r"-\s*\*\*节拍\s*\d+\s*（\s*([0-9]+(?:\.[0-9]+)?)\s*[–\-]\s*([0-9]+(?:\.[0-9]+)?)"
+        r"^-\s*\*\*(?:节拍\s*\d+\s*[（(]\s*)?"
+        r"([0-9]+(?:\.[0-9]+)?)\s*[–\-]\s*([0-9]+(?:\.[0-9]+)?)"
+        r"(?:\s*[）)])?",
+        re.M,
     )
-    dialogue_re = re.compile(r"\*\*对白(?!修正)[^*]*\*\*[ \t]*`([^`\n]+)`?")
+    dialogue_re = re.compile(
+        r"(?:\*\*对白(?!修正)[^*]*\*\*|\*\*\(S\d+\)[^`*\n]*\*\*|\(S\d+\)[：:])"
+        r"[ \t]*`([^`\n]+)`"
+    )
     beats = [(m.start(), float(m.group(1)), float(m.group(2))) for m in beat_re.finditer(section)]
-    bare = dialogue_re.findall(section)
+    bare = [t.strip() for t in dialogue_re.findall(section) if t.strip()]
     if not beats:
         if bare:
             missing.append(
                 "在「中文对照 / 表演节拍」为每句对白补起止秒数，"
-                "例如：节拍 2（0.80–2.00），下一行 **对白 (S1)：** 用反引号包原文"
+                "例如：- **0.80–2.00** **对白 (S1)：** `原文`"
             )
+        fallback = extract_dialogue_from_english(text)
+        if fallback:
+            return fallback, []
         return [], missing
 
     events: list[dict] = []
@@ -710,11 +749,83 @@ def extract_dialogue_events(text: str) -> tuple[list[dict], list[str]]:
                 }
             )
     if not events and bare:
-        missing.append("对白没写进带时间的表演节拍里，请把 `**对白**` 放进对应 `**节拍 N（开始–结束）**` 下面")
+        missing.append("对白没写进带时间的表演节拍里，请把对白放进 `- **0.80–2.00**` 那一行或下一行")
+    if events:
+        return events, missing
+    fallback = extract_dialogue_from_english(text)
+    if fallback:
+        return fallback, []
     return events, missing
 
 
+def extract_dialogue_from_english(text: str) -> list[dict]:
+    """对照抽不出时，用英文 From a to b + <d>[Chinese] 原文</d>。"""
+    try:
+        prompt = extract_prompt(text)
+    except ValueError:
+        return []
+    beat_re = re.compile(r"From\s+(\d+(?:\.\d+)?)\s+to\s+(\d+(?:\.\d+)?)", re.I)
+    d_re = re.compile(r"<d>\s*\[Chinese\]\s*(.*?)\s*</d>", re.S)
+    beats = [(m.start(), float(m.group(1)), float(m.group(2))) for m in beat_re.finditer(prompt)]
+    if not beats:
+        return []
+    events: list[dict] = []
+    for i, (pos, t0, t1) in enumerate(beats):
+        chunk_end = beats[i + 1][0] if i + 1 < len(beats) else len(prompt)
+        lines = [" ".join(t.split()) for t in d_re.findall(prompt[pos:chunk_end]) if t.strip()]
+        if not lines or t1 <= t0:
+            continue
+        step = (t1 - t0) / len(lines)
+        for j, line in enumerate(lines):
+            events.append(
+                {
+                    "text": line,
+                    "start": t0 + j * step,
+                    "end": t0 + (j + 1) * step,
+                    "style": "Dialogue",
+                }
+            )
+    return events
+
+
+SCREEN_TITLE = re.compile(
+    r"^\|\s*解释性标题\s*\|\s*([^|]+?)\s*\|\s*([0-9]+(?:\.[0-9]+)?)\s*[–\-]\s*([0-9]+(?:\.[0-9]+)?)",
+    re.M,
+)
+CLIP_GLOBAL = re.compile(
+    r"全局时间(?:（源片）)?[：:]\s*`+\s*([0-9.]+)\s*[–\-]\s*([0-9.]+)"
+)
+
+
+def titles_from_screen_table(clip_text: str, ov_text: str, limit: float) -> list[dict]:
+    """段总表「屏幕字」解释性标题：源片秒映射到本 clip 局部时间。"""
+    gm = CLIP_GLOBAL.search(clip_text)
+    if not gm:
+        return []
+    g0, g1 = float(gm.group(1)), float(gm.group(2))
+    out: list[dict] = []
+    for m in SCREEN_TITLE.finditer(ov_text):
+        title = m.group(1).strip().strip("`")
+        t0, t1 = float(m.group(2)), float(m.group(3))
+        if t1 <= g0 or t0 >= g1:
+            continue
+        local0 = max(0.0, t0 - g0)
+        local1 = min(limit, t1 - g0)
+        if local1 - local0 < 0.2 or not title:
+            continue
+        out.append(
+            {
+                "text": title,
+                "start": local0,
+                "end": min(local0 + ASS_TITLE_HOLD_SEC, local1),
+                "style": "Title",
+            }
+        )
+    return out
+
+
 def detect_speech_ranges(video: Path) -> list[tuple[float, float]]:
+    """Voice-band energy islands, not broadband silence (stage noise / reverb fool that)."""
     """Voice-band energy islands, not broadband silence (stage noise / reverb fool that)."""
     proc = subprocess.run(
         [
@@ -1034,7 +1145,8 @@ def run_clip(template: dict, clip: dict, info: dict) -> Path:
     prompt_id = queue_prompt(prompt, client_id)
     info["prompt_id"] = prompt_id
     log(f"[WAIT] {clip['id']} prompt_id={prompt_id}")
-    item = wait_job(prompt_id)
+    touch_run_lock(prompt_id=prompt_id, clip=clip["id"], wait_elapsed=0)
+    item = wait_job(prompt_id, clip["id"])
     src = output_files(item)[0]
     dest = copy_result(clip, src)
     log(
@@ -1106,12 +1218,13 @@ def clip_timeline_events(clip: dict, video_duration: float | None, video: Path |
     era = clip_era(clip, ov_text) if ov_text else ""
     title = extract_title(ov_text, era) if ov_text else ""
     limit = video_duration if video_duration and video_duration > 0 else float(clip["duration"])
+    screen_titles = titles_from_screen_table(text, ov_text, limit) if ov_text else []
     if not ov_path.exists():
         missing.append(f"同目录补 `{ov_path.name}`，并写「屏幕字」解释性标题和「分段文件」过去/现在")
     else:
-        if not era:
-            missing.append("在段总表「分段文件」标明本 clip 是过去还是现在")
-        if era == "现在" and not title:
+        if not era and not screen_titles:
+            missing.append("在段总表「分段文件」标明本 clip 是过去还是现在，或在「屏幕字」写解释性标题和源片秒")
+        if era == "现在" and not title and not screen_titles:
             missing.append("在段总表「屏幕字」补解释性标题原文")
     dialogues = [ev for ev in events if ev.get("style", "Dialogue") == "Dialogue"]
     if video is not None and video.exists() and dialogues:
@@ -1139,6 +1252,14 @@ def clip_timeline_events(clip: dict, video_duration: float | None, video: Path |
                     "start": 0.0,
                     "end": hold,
                     "style": "Title",
+                    "ass_prefix": f"{{\\fad({ASS_TITLE_FAD_IN_MS},{ASS_TITLE_FAD_OUT_MS})}}",
+                }
+            )
+    elif not any(ev.get("style") == "Title" for ev in out):
+        for ev in screen_titles:
+            out.append(
+                {
+                    **ev,
                     "ass_prefix": f"{{\\fad({ASS_TITLE_FAD_IN_MS},{ASS_TITLE_FAD_OUT_MS})}}",
                 }
             )
@@ -1883,8 +2004,14 @@ def run_batch(args) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    from studio.jobs import install_hidden_popen
+
+    install_hidden_popen()
     args = parse_args(argv)
-    acquire_run_lock()
+    # 合剪只吃 CPU，不要占 GPU 那把 run.lock，否则下一条 0.4 会卡住。
+    need_lock = not args.concat_only
+    if need_lock:
+        acquire_run_lock()
     try:
         global PREFLIGHT_WARNINGS
         PREFLIGHT_WARNINGS = collect_preflight(args)
@@ -1892,7 +2019,8 @@ def main(argv: list[str] | None = None) -> int:
             return run_batch(args)
         return run_one(args)
     finally:
-        release_run_lock()
+        if need_lock:
+            release_run_lock()
 
 
 def run_one(args) -> int:
