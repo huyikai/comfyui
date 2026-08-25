@@ -15,7 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from studio.defaults import load as load_defaults
+from studio.defaults import load as load_defaults, steps_of
 from studio.jobs import detach, hidden_kwargs, log
 from studio.ops import concat_exists
 from studio.paths import KIND_TO09, PYTHON, ROOT, STUDIO_LOG, paths_of
@@ -51,23 +51,36 @@ def run(cmd: list[str], timeout: int | None = None) -> int:
     return r.returncode
 
 
+def stale_09_reason(concat09: Path, concat04: Path) -> str:
+    """盘上那份「成片.mp4」能不能当这一轮 0.9。0.4 更新过就必须重渲。"""
+    if not concat_exists(concat09):
+        return "还没有 0.9 成片"
+    if concat_exists(concat04) and concat09.stat().st_mtime + 1 < concat04.stat().st_mtime:
+        return f"0.4 成片更新，旧 0.9 作废 {concat09}"
+    return ""
+
+
 def one_work(work: str, hb: Heartbeat, defaults: dict) -> int:
-    if (read_batch().get(work) or {}).get("阶段") == "邮件":
-        rlog(f"[09] {work} 已经出过成片邮件，跳过")
-        return 0
     pth = paths_of(work)
     dir09 = pth["dir09"]
     concat09 = pth["concat09"]
+    concat04 = pth["concat04"]
+    stale = stale_09_reason(concat09, concat04)
+    if (read_batch().get(work) or {}).get("阶段") == "邮件" and not stale:
+        rlog(f"[09] {work} 已经出过成片邮件，跳过")
+        return 0
     dir09.mkdir(parents=True, exist_ok=True)
     mp = float(defaults.get("megapixels_09") or 0.9)
-    steps = str(int(defaults.get("steps") or 4))
+    steps = str(steps_of(defaults, nine=True))
     mark_batch(work, "", "渲0.9", "")
     hb.stage(f"渲 0.9 {work}")
     wait_gpu_idle()
-    if concat_exists(concat09):
+    stale = stale_09_reason(concat09, concat04)
+    if not stale:
         rlog(f"[09] 已有 0.9 成片，跳过渲染 {concat09}")
         code = 0
     else:
+        rlog(f"[09] {stale}")
         label = work.replace("\\", "/").strip("/").split("/")[-1]
         code = run(
             [
@@ -78,6 +91,7 @@ def one_work(work: str, hb: Heartbeat, defaults: dict) -> int:
                 "--output-dir", str(dir09),
                 "--concat-out", str(concat09),
                 "--steps", steps,
+                "--fresh",
                 "--notify-label", label,
             ]
         )

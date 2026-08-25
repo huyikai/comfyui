@@ -50,7 +50,7 @@ disable-model-invocation: true
 | --- | --- | --- |
 | 画幅 | 16:9 横屏 | 竖屏改 `ASPECT` |
 | 清晰度 | 先 0.4 试片，确认后 0.9 | 8GB 显存跑 0.9 已接近上限 |
-| steps | 4 | Turbo LoRA，建议 4–8 |
+| steps | 0.4 用 6，0.9 用 8 | Turbo LoRA，建议 4–8 |
 | 要不要字幕 | 要，白字底部 | 由程序后期出 ASS，不烧进 H3 |
 | 要不要片尾字卡 | 不要 | 要的话给文案 |
 | 配乐 | 不要 | H3 的 `non_diegetic_music` 写 N/A |

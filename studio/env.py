@@ -6,10 +6,10 @@ import os
 import sys
 import urllib.request
 
-from studio.paths import COOKIES, ROOT
+from studio.paths import COOKIES, PYTHON, ROOT
 
 sys.path.insert(0, str(ROOT / "tools"))
-from envcheck import has_api_key  # noqa: E402
+from envcheck import has_api_key, network_ok  # noqa: E402
 
 COMFY = "http://127.0.0.1:8188/system_stats"
 
@@ -30,18 +30,32 @@ def comfy_ok() -> bool:
         return False
 
 
+def net_ok() -> bool:
+    return network_ok(timeout=0.8)
+
+
 def lights() -> dict[str, bool]:
-    return {"cookie": cookie_ok(), "key": api_key_ok(), "comfy": comfy_ok()}
+    return {
+        "cookie": cookie_ok(),
+        "key": api_key_ok(),
+        "comfy": comfy_ok(),
+        "net": net_ok(),
+    }
 
 
 def probe_url() -> str:
     return os.environ.get("STUDIO_PROBE_URL") or "https://www.douyin.com/"
 
 
-def envcheck_cmd(url: str, account: str) -> list[str]:
-    from studio.paths import PYTHON
+def envcheck_cmd(url: str, account: str, model: str = "", *, skip_cookie: bool = False) -> list[str]:
+    from studio.defaults import load
 
-    return [
+    m = (model or "").strip() or str(load().get("model") or "composer-2.5")
+    cmd = [
         str(PYTHON), "-u", str(ROOT / "tools" / "envcheck.py"),
-        "--url", url, "--mail", "--label", account, "--require-key",
+        "--url", url or probe_url(),
+        "--mail", "--label", account, "--require-key", "--model", m,
     ]
+    if skip_cookie:
+        cmd.append("--skip-cookie")
+    return cmd

@@ -19,7 +19,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from studio.defaults import load as load_defaults
+from studio.defaults import load as load_defaults, steps_of
+from studio.env import envcheck_cmd
 from studio.jobs import detach, hidden_kwargs, log
 from studio.ops import concat_04, concat_exists, grab_preview, precheck_until_pass, wipe_script_segments
 from studio.paths import (
@@ -223,10 +224,7 @@ def maybe_claim_next(work: str, heartbeat_min: int) -> None:
 
 def enqueue_batch(args: argparse.Namespace) -> int:
     code = run(
-        [
-            str(PYTHON), "-u", str(ROOT / "tools" / "envcheck.py"),
-            "--url", args.urls[0], "--mail", "--label", args.account, "--require-key",
-        ]
+        envcheck_cmd(args.urls[0], args.account, args.model)
     )
     if code != 0:
         plog("[PIPE] 环境检查失败，整批不开跑（邮件已发）")
@@ -356,14 +354,9 @@ def _pipeline(args: argparse.Namespace, work: str, url: str, hb: Heartbeat, mode
     defaults = load_defaults()
     mp04 = float(defaults.get("megapixels_04") or 0.4)
     if url:
-        code = run(
-            [
-                str(PYTHON), "-u", str(ROOT / "tools" / "envcheck.py"),
-                "--url", url, "--mail", "--label", work.split("/")[0], "--require-key",
-            ]
-        )
+        code = run(envcheck_cmd(url, work.split("/")[0], model))
         if code != 0:
-            mark_batch(work, url, "环境检查", "cookie 或 API key 失败，已停")
+            mark_batch(work, url, "环境检查", "cookie / key / 模型 / 网络失败，已停")
             write_pipe(env_failed=True)
             plog("[PIPE] 环境检查失败，停")
             return code
@@ -465,7 +458,7 @@ def _pipeline(args: argparse.Namespace, work: str, url: str, hb: Heartbeat, mode
                 "--heartbeat-nested", "--heartbeat-min", str(args.heartbeat_min),
                 "--",
                 "--filter", work, "--megapixels", str(mp04), "--no-concat",
-                "--output-dir", str(dir04), "--steps", str(int(defaults.get("steps") or 4)),
+                "--output-dir", str(dir04), "--steps", str(steps_of(defaults)),
             ]
         )
         if code != 0:

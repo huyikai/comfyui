@@ -13,11 +13,13 @@ alwaysApply: true
 
 现在认的环境失败：
 
-1. 抖音 cookie：`tools/envcheck.py` 会试 Chrome（开着就走卷影拷贝）和 Cursor 内置浏览器（`Partitions/cursor-browser`），再加上 `logs/cookies.txt`。盘上解不开时，再用 MCP 打开抖音页做 `Network.getAllCookies` + `--import-cdp`。都没有才算失败
+1. 抖音 cookie：只在**新链接开 0.4 / 取材**时查。`tools/envcheck.py` 会试 Chrome（开着就走卷影拷贝）和 Cursor 内置浏览器（`Partitions/cursor-browser`），再加上 `logs/cookies.txt`。盘上解不开时，再用 MCP 打开抖音页做 `Network.getAllCookies` + `--import-cdp`。都没有才算失败。**改稿、重写脚本、渲 0.9 不查 cookie**（`--skip-cookie`）
 2. 没有 `CURSOR_API_KEY` / `CURSOR_AGENT_API_KEY`（`--require-key`）：SDK 写稿和改稿跑不起来
-3. `run_video_scripts.py` 已有的硬挡：输出盘 < 2 GB、ComfyUI 重启后仍连不上
+3. 所选模型 SDK 不认（先 `Cursor.models.list()`，目录偶发失败则改用一次短 prompt 探测；含旧名映射如 `grok-4.6-high` → `grok-4.6`）
+4. 抖音或 Cursor 网络不通（TCP 443）
+5. `run_video_scripts.py` 已有的硬挡：输出盘 < 2 GB、ComfyUI 重启后仍连不上
 
-cookie 检查用 `tools/envcheck.py --url <链接> --mail --require-key`。Chrome 开着锁库就共享读拷出来，**不要**让人关浏览器。Cursor 内置浏览器没盘上可用的 cookie 时，用 MCP 打开抖音页、`Network.getAllCookies`、`--import-cdp` 再试一次。两边都没有才算失败。
+cookie 检查用 `tools/envcheck.py --url <链接> --mail --require-key --model <当前模型>`。Chrome 开着锁库就共享读拷出来，**不要**让人关浏览器。Cursor 内置浏览器没盘上可用的 cookie 时，用 MCP 打开抖音页、`Network.getAllCookies`、`--import-cdp` 再试一次。两边都没有才算失败。模型和网络一并查：模型名 SDK 不认、agent 探测也失败、抖音或 Cursor 连不上，都停、发邮件。目录接口偶发 `Network request failed` 不算死，重试后再探测一次 agent。
 
 其它任何情况都**不是**中断：记履历、该跳过的占号跳过、继续下一条 / 下一步。
 
@@ -29,7 +31,7 @@ cookie 检查用 `tools/envcheck.py --url <链接> --mail --require-key`。Chrom
 
 **`排队` 是占号，不是授权开跑。** `run_pipeline --claim-next` 在 **0.4 待确认（或跳过/失败）** 之后领下一条去出 0.4，默认关。用户没说「这几条都做了」就不要加这个开关，也不要手动去开排队里的那条。
 
-一次丢进来的多条是同一批授权：`run_pipeline --detach --urls <链接...>`，占号、排队、每条停在待确认，单卡串行。中间某条判定失败只跳过它，后面照跑；只有 cookie / API key 那种全局环境失败才断整批。
+一次丢进来的多条是同一批授权：`run_pipeline --detach --urls <链接...>`，占号、排队、每条停在待确认，单卡串行。中间某条判定失败只跳过它，后面照跑；只有 cookie / API key / 模型 / 网络那种全局环境失败才断整批。
 
 **0.9 只来自 GUI。** 人对已确认作品点「0.9 所选 / 全部已确认」才走 `studio/render09.py`。不要对排队或待确认的作品擅自开 0.9。
 

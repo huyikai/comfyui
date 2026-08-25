@@ -41,9 +41,12 @@ PREFLIGHT_WARNINGS: list[str] = []
 # comparison printed after each concat.
 REFERENCE_FILE = LOG_DIR / "reference.json"
 
+WORKFLOW_T2V = ROOT / "workflows" / "video_minimax_h3_t2v_turbo.json"
+_OBJECT_INFO: dict | None = None
+
 MEGAPIXELS = 0.9
 ASPECT = "16:9 (Widescreen)"
-STEPS = 4
+STEPS = 6
 DURATION = 5.0
 JOB_TIMEOUT_SEC = 45 * 60
 POLL_SEC = 8
@@ -440,8 +443,81 @@ def clip_output_path(clip: dict) -> Path:
     return clip["path"].with_name(name)
 
 
+def object_info() -> dict:
+    global _OBJECT_INFO
+    if _OBJECT_INFO is None:
+        _OBJECT_INFO = http_json("GET", "/object_info", timeout=60)
+    return _OBJECT_INFO
+
+
+def _is_socket_spec(spec) -> bool:
+    first = spec[0] if isinstance(spec, list) and spec else spec
+    if isinstance(first, list):
+        return False
+    name = str(first).split(",")[0]
+    return name in {
+        "MODEL", "CLIP", "VAE", "LATENT", "IMAGE", "AUDIO", "CONDITIONING",
+        "NOISE", "GUIDER", "SAMPLER", "SIGMAS", "VIDEO", "MASK",
+    }
+
+
+def ui_workflow_to_api(wf: dict, info: dict) -> dict:
+    """ComfyUI 编辑器 JSON → /prompt 的 API 图。重启后 history 是空的，必须能从仓库里的工作流还原。"""
+    link_map = {int(link[0]): link for link in (wf.get("links") or [])}
+    prompt: dict = {}
+    for node in wf.get("nodes") or []:
+        ntype = node.get("type") or ""
+        if ntype in ("MarkdownNote", "Note", "Reroute"):
+            continue
+        nid = str(node["id"])
+        spec = ((info.get(ntype) or {}).get("input") or {})
+        declared: dict = {}
+        for group in ("required", "optional"):
+            declared.update(spec.get(group) or {})
+
+        inputs: dict = {}
+        for inp in node.get("inputs") or []:
+            name = inp.get("name")
+            if not name or inp.get("link") is None:
+                continue
+            link = link_map.get(int(inp["link"]))
+            if not link:
+                continue
+            inputs[name] = [str(link[1]), int(link[2])]
+
+        widgets = list(node.get("widgets_values") or [])
+        wi = 0
+        for name, field in declared.items():
+            if _is_socket_spec(field):
+                continue
+            if wi >= len(widgets):
+                break
+            val = widgets[wi]
+            wi += 1
+            extra = widgets[wi] if wi < len(widgets) else None
+            if name in ("seed", "noise_seed") and extra in ("randomize", "fixed", "increment", "decrement"):
+                wi += 1
+            if name not in inputs:
+                inputs[name] = val
+        prompt[nid] = {"class_type": ntype, "inputs": inputs}
+    return prompt
+
+
+def template_from_workflow() -> dict:
+    wf = json.loads(WORKFLOW_T2V.read_text(encoding="utf-8"))
+    prompt = ui_workflow_to_api(wf, object_info())
+    if prompt.get("131", {}).get("class_type") != "MiniMaxH3ImageToVideo":
+        raise RuntimeError(f"workflow 缺 MiniMaxH3ImageToVideo：{WORKFLOW_T2V}")
+    if prompt.get("134", {}).get("class_type") != "MiniMaxH3TurboLoRA":
+        raise RuntimeError(f"workflow 缺 MiniMaxH3TurboLoRA：{WORKFLOW_T2V}")
+    return prompt
+
+
 def template_from_history() -> dict:
-    hist = http_json("GET", "/history?max_items=30", timeout=60)
+    try:
+        hist = http_json("GET", "/history?max_items=30", timeout=60)
+    except Exception:
+        hist = {}
     for item in reversed(list(hist.values())):
         prompt = item.get("prompt")
         pdata = prompt[2] if isinstance(prompt, list) else prompt
@@ -452,7 +528,8 @@ def template_from_history() -> dict:
         if pdata.get("134", {}).get("class_type") != "MiniMaxH3TurboLoRA":
             continue
         return pdata
-    raise RuntimeError("no MiniMax H3 Turbo t2v prompt found in ComfyUI history")
+    log("[TEMPLATE] ComfyUI history 没有 Turbo 图，改用仓库工作流")
+    return template_from_workflow()
 
 
 def build_prompt(template: dict, clip: dict) -> dict:

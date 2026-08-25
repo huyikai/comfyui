@@ -10,6 +10,7 @@ import asyncio
 import re
 import subprocess
 import sys
+from pathlib import Path
 
 RETRIES = 3
 _NO_WINDOW = 0x08000000
@@ -75,16 +76,93 @@ if sys.platform == "win32":
     hide_child_windows()
 
 
+def resolve_model_id(model: str) -> str:
+    """GUI / 旧默认里的名字对到 SDK 现在认的 id。"""
+    aliases = {
+        "grok-4.6-high": "grok-4.6",
+        "grok4.6high": "grok-4.6",
+        "grok-4.6high": "grok-4.6",
+        "cursor-grok-4.6-high": "grok-4.6",
+        "composer-2.5-fast": "composer-2.5",
+    }
+    try:
+        from studio.defaults import MODEL_ALIASES
+
+        aliases = {**MODEL_ALIASES, **aliases}
+    except Exception:
+        pass
+    return aliases.get(model.strip(), model.strip())
+
+
+def list_sdk_model_ids(timeout: float = 40.0, retries: int = RETRIES) -> tuple[list[str], str | None]:
+    """拉 SDK 模型目录。成功 (ids, None)；失败 ([], 原因)。必须走 AsyncClient。
+
+    Cursor 云端偶发 Network request failed，单次失败不算死。超时 / 空列表同样重试。
+    """
+    hide_child_windows()
+    last = "未知错误"
+
+    async def _once() -> list[str]:
+        from cursor_sdk import AsyncClient, AsyncCursor
+
+        root = str(Path(__file__).resolve().parent.parent)
+        async with await AsyncClient.launch_bridge(workspace=root) as client:
+            items = await AsyncCursor.models.list(client=client)
+        return [str(getattr(m, "id", "") or "") for m in items if getattr(m, "id", "")]
+
+    async def _run() -> list[str] | None:
+        nonlocal last
+        for i in range(max(1, retries)):
+            if i:
+                await asyncio.sleep(2 * i)
+            try:
+                ids = await asyncio.wait_for(_once(), timeout=timeout)
+            except Exception as e:  # noqa: BLE001
+                last = f"{type(e).__name__}: {e}"
+                continue
+            if not ids:
+                last = "SDK 模型列表是空的"
+                continue
+            return ids
+        return None
+
+    ids = asyncio.run(_run())
+    if not ids:
+        return [], last
+    return ids, None
+
+
+def probe_agent(model: str, timeout: float = 90.0) -> tuple[bool, str]:
+    """一次极短 prompt，确认 AsyncAgent 通。成功 (True, 说明)；失败 (False, 原因)。"""
+    hide_child_windows()
+    want = resolve_model_id(model)
+    cwd = str(Path(__file__).resolve().parent.parent)
+
+    async def _run() -> str:
+        from cursor_sdk import AsyncAgent, AsyncClient
+
+        async with await AsyncClient.launch_bridge(workspace=cwd) as client:
+            result = await asyncio.wait_for(
+                AsyncAgent.prompt("Reply with exactly: SDK_OK", plan_opts(want, cwd), client=client),
+                timeout=timeout,
+            )
+        status = getattr(result, "status", None) or "unknown"
+        if status != "finished":
+            raise RuntimeError(f"run 状态 {status}")
+        return str(getattr(result, "result", "") or "")
+
+    try:
+        asyncio.run(_run())
+    except Exception as e:  # noqa: BLE001
+        return False, f"{type(e).__name__}: {e}"
+    return True, f"agent 探测通过（{want}）"
+
+
 def model_selection(model: str, params: list[str]):
     """`--param effort=low` -> ModelSelection。不给 param 就用该模型的默认变体。"""
     from cursor_sdk import ModelParameterValue, ModelSelection
 
-    aliases = {
-        "grok4.6high": "grok-4.6-high",
-        "grok-4.6high": "grok-4.6-high",
-        "cursor-grok-4.6-high": "grok-4.6-high",
-    }
-    model = aliases.get(model.strip(), model.strip())
+    model = resolve_model_id(model)
     if not params:
         return model
     vals = []

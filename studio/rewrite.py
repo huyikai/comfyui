@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """勾选作品串行重读片 + 重写稿。停在确认中，填满 rerun.txt，不渲 0.4。
 
-    python studio/rewrite.py --detach --works 人间隙/03-执念 人间隙/04-懦弱 --model grok-4.6-high
+    python studio/rewrite.py --detach --works 人间隙/03-执念 人间隙/04-懦弱 --model grok-4.6
 """
 
 from __future__ import annotations
@@ -16,6 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from studio.defaults import load as load_defaults
+from studio.env import envcheck_cmd
 from studio.jobs import detach, hidden_kwargs, log
 from studio.ops import fill_rerun_all, precheck_until_pass, source_file, wipe_script_segments
 from studio.paths import KIND_REWRITE, PYTHON, ROOT, STUDIO_LOG
@@ -156,6 +157,14 @@ def main(argv: list[str] | None = None) -> int:
         if pid_alive(owner) and owner != os.getpid():
             rlog(f"[RW] 已有进程 {owner}")
             return 0
+
+    url = str((read_batch().get(works[0]) or {}).get("链接") or "") or "https://www.douyin.com/"
+    env = run(envcheck_cmd(url, works[0].split("/")[0], args.model, skip_cookie=True))
+    if env != 0:
+        rlog("[RW] 环境检查失败")
+        for work in works:
+            mark_batch(work, "", "确认中", "环境检查失败（模型或网络）")
+        return env
 
     resume_argv = ["--works", *works, "--model", args.model, "--heartbeat-min", str(args.heartbeat_min)]
     write_pipe(

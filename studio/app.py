@@ -19,7 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from studio.defaults import MODELS, load as load_defaults, save as save_defaults
+from studio.defaults import MODELS, load as load_defaults, sane_geometry, save as save_defaults
 from studio.env import envcheck_cmd, lights, probe_url
 from studio.jobs import detach, gui_python, hidden_kwargs, log
 from studio.progress import compute as compute_progress
@@ -92,10 +92,54 @@ def parse_urls(text: str) -> list[str]:
     return seen
 
 
+def restore_gui_window(pid: int) -> bool:
+    """已有窗口被最小化或停在 +-32000 时，拉回屏幕并置前。"""
+    if sys.platform != "win32" or not pid:
+        return False
+    import ctypes
+    from ctypes import wintypes
+
+    user32 = ctypes.windll.user32
+    GetWindowThreadProcessId = user32.GetWindowThreadProcessId
+    GetWindowThreadProcessId.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.DWORD)]
+    GetWindowThreadProcessId.restype = wintypes.DWORD
+    WNDENUMPROC = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+    found: list[int] = []
+
+    @WNDENUMPROC
+    def cb(hwnd, _lparam):
+        got = wintypes.DWORD()
+        GetWindowThreadProcessId(hwnd, ctypes.byref(got))
+        if got.value != int(pid) or not user32.IsWindowVisible(hwnd):
+            return True
+        buf = ctypes.create_unicode_buffer(256)
+        user32.GetWindowTextW(hwnd, buf, 256)
+        if "工作室" in buf.value or "人间隙" in buf.value:
+            found.append(int(hwnd))
+        return True
+
+    user32.EnumWindows(cb, 0)
+    if not found:
+        return False
+    hwnd = found[0]
+    SW_RESTORE = 9
+    user32.ShowWindow(hwnd, SW_RESTORE)
+    rect = wintypes.RECT()
+    user32.GetWindowRect(hwnd, ctypes.byref(rect))
+    if abs(rect.left) > 20000 or abs(rect.top) > 20000:
+        user32.SetWindowPos(hwnd, 0, 80, 80, 1600, 920, 0x0040)
+    user32.SetForegroundWindow(hwnd)
+    return True
+
+
 def spawn() -> int:
     data = read_json(GUI_LOCK)
-    if pid_alive(data.get("pid")):
-        print(f"[GUI] 已有窗口 pid={data['pid']}", flush=True)
+    pid = data.get("pid")
+    if pid_alive(pid):
+        if restore_gui_window(int(pid)):
+            print(f"[GUI] 已有窗口 pid={pid}，已拉回前台", flush=True)
+        else:
+            print(f"[GUI] 已有窗口 pid={pid}", flush=True)
         return 0
     flags = CREATE_NEW_PROCESS_GROUP | DETACHED_PROCESS | CREATE_NO_WINDOW
     GUI_LOG.parent.mkdir(parents=True, exist_ok=True)
@@ -202,8 +246,13 @@ def ui() -> int:
 
     root = tk.Tk()
     root.title("人间隙 · 工作室")
-    root.geometry("1600x920")
-    root.minsize(1280, 760)
+    root.geometry(sane_geometry(str(defaults.get("geometry") or "1600x920")))
+    root.minsize(900, 560)
+    if defaults.get("zoomed"):
+        try:
+            root.state("zoomed")
+        except tk.TclError:
+            pass
 
     family = "Microsoft YaHei UI" if sys.platform == "win32" else "sans-serif"
     title_f = tkfont.Font(family=family, size=16, weight="bold")
@@ -267,6 +316,20 @@ def ui() -> int:
         except tk.TclError:
             pass
 
+    def gate_env(url: str, *, skip_cookie: bool = False) -> bool:
+        data = load_defaults()
+        account = data.get("account") or "人间隙"
+        say("正在环境检查…")
+        root.update_idletasks()
+        r = subprocess.run(
+            envcheck_cmd(url or probe_url(), account, model_var.get(), skip_cookie=skip_cookie),
+            cwd=str(ROOT), stdin=subprocess.DEVNULL, **hidden_kwargs(),
+        )
+        if r.returncode != 0:
+            say("环境检查失败，邮件已发，不开")
+            return False
+        return True
+
     def start_batch() -> None:
         busy = job_busy()
         if busy:
@@ -286,13 +349,8 @@ def ui() -> int:
             work, url = "", ""
             probe = urls[0]
         set_job_locked(True)
-        say("正在环境检查…")
-        root.update_idletasks()
-        cmd = envcheck_cmd(probe, account)
-        r = subprocess.run(cmd, cwd=str(ROOT), stdin=subprocess.DEVNULL, **hidden_kwargs())
-        if r.returncode != 0:
+        if not gate_env(probe):
             set_job_locked(False)
-            say("环境检查失败，邮件已发，整批不开")
             return
         extra = [
             "--heartbeat-min", str(int(data.get("heartbeat_min") or 15)),
@@ -313,14 +371,14 @@ def ui() -> int:
     meta_l = ttk.Label(top, text="", font=body_f)
     meta_l.pack(anchor="w", pady=(6, 0))
 
-    mid = ttk.Frame(root, padding=(10, 0))
-    mid.pack(fill="both", expand=True)
-
-    left = ttk.Frame(mid, width=300)
+    body = ttk.Panedwindow(root, orient="vertical")
+    body.pack(fill="both", expand=True, padx=10, pady=(4, 0))
+    mid = ttk.Panedwindow(body, orient="horizontal")
+    left = ttk.Frame(mid, padding=(0, 0, 6, 0))
     right = ttk.Frame(mid)
-    left.pack(side="left", fill="y")
-    left.pack_propagate(False)
-    right.pack(side="left", fill="both", expand=True, padx=(10, 0))
+    mid.add(left, weight=0)
+    mid.add(right, weight=1)
+    body.add(mid, weight=1)
     cols = ("work", "stage")
     tree = ttk.Treeview(left, columns=cols, show="headings", height=12, selectmode="extended")
     tree.heading("work", text="作品")
@@ -338,6 +396,7 @@ def ui() -> int:
     tree.pack(fill="both", expand=True)
     reason_l = ttk.Label(left, text="", font=body_f, wraplength=280)
     reason_l.pack(fill="x", pady=(4, 0))
+    reason_l.bind("<Configure>", lambda e: reason_l.configure(wraplength=max(80, e.width - 8)))
     btns = ttk.Frame(left)
     btns.pack(fill="x", pady=6)
 
@@ -468,21 +527,29 @@ def ui() -> int:
 
     progress_l = ttk.Label(compare, text="改稿进度 —", font=body_f, wraplength=900)
     progress_l.pack(anchor="w", fill="x", pady=(0, 6))
-    stills = ttk.Frame(compare)
-    stills.pack(fill="x", pady=(0, 4))
-    ttk.Label(stills, text="原片", anchor="center").grid(row=0, column=0, sticky="ew")
-    ttk.Label(stills, text="0.4 成片", anchor="center").grid(row=0, column=1, sticky="ew")
-    src_l = ttk.Label(stills, text="（无预览）", anchor="center")
-    src_l.grid(row=1, column=0, padx=(0, 8), pady=(4, 0), sticky="n")
-    out_l = ttk.Label(stills, text="（无预览）", anchor="center")
-    out_l.grid(row=1, column=1, pady=(4, 0), sticky="n")
-    stills.columnconfigure(0, weight=1)
-    stills.columnconfigure(1, weight=1)
-    clock_l = ttk.Label(compare, text="", font=body_f, wraplength=900)
-    clock_l.pack(anchor="w", fill="x")
+    progress_l.bind("<Configure>", lambda e: progress_l.configure(wraplength=max(200, e.width - 8)))
+    actions = ttk.Frame(compare)
+    actions.pack(side="bottom", fill="x")
+    cmp_pane = tk.PanedWindow(
+        compare,
+        orient=tk.VERTICAL,
+        sashwidth=10,
+        sashrelief="raised",
+        sashpad=3,
+        bd=0,
+        bg="#64748b",
+        opaqueresize=True,
+    )
+    cmp_pane.pack(fill="both", expand=True)
+    cmp_top = ttk.Frame(cmp_pane)
+    cmp_bot = ttk.Frame(cmp_pane)
+    cmp_pane.add(cmp_top, minsize=80, stretch="always")
+    cmp_pane.add(cmp_bot, minsize=48, stretch="always")
+    time_row = ttk.Frame(cmp_top)
+    time_row.pack(side="bottom", fill="x", pady=(2, 4))
     t_var = tk.DoubleVar(value=1.2)
     scale = tk.Scale(
-        compare,
+        time_row,
         from_=0,
         to=1,
         orient="horizontal",
@@ -497,13 +564,28 @@ def ui() -> int:
         troughcolor="#cbd5e1",
         bd=0,
     )
-    scale.pack(fill="x", pady=(2, 8))
-    ttk.Label(compare, text="改 0.4 的建议", font=body_f).pack(anchor="w")
-    note = tk.Text(compare, height=6, font=body_f, wrap="word")
+    scale.pack(side="left", fill="x", expand=True)
+    clock_l = ttk.Label(time_row, text="", font=body_f)
+    clock_l.pack(side="right", padx=(8, 0))
+    preview_host = tk.Frame(cmp_top)
+    preview_host.pack(fill="both", expand=True, pady=(0, 2))
+    preview_host.pack_propagate(False)
+    stills = ttk.Frame(preview_host)
+    stills.pack(fill="both", expand=True)
+    ttk.Label(stills, text="原片", anchor="center").grid(row=0, column=0, sticky="ew")
+    ttk.Label(stills, text="0.4 成片", anchor="center").grid(row=0, column=1, sticky="ew")
+    src_l = ttk.Label(stills, text="（无预览）", anchor="center")
+    src_l.grid(row=1, column=0, padx=(0, 8), pady=(4, 0), sticky="nsew")
+    out_l = ttk.Label(stills, text="（无预览）", anchor="center")
+    out_l.grid(row=1, column=1, pady=(4, 0), sticky="nsew")
+    stills.columnconfigure(0, weight=1)
+    stills.columnconfigure(1, weight=1)
+    stills.rowconfigure(1, weight=1)
+    ttk.Label(cmp_bot, text="改 0.4 的建议　（拖上面那条灰杠改高度）", font=body_f).pack(anchor="w", pady=(8, 2))
+    note = tk.Text(cmp_bot, height=1, font=body_f, wrap="word")
     note.pack(fill="both", expand=True)
-
-    STILL_MAX = (400, 225)
-    PREVIEW_W = 480
+    PREVIEW_W = 1280
+    still_path: dict = {"src": None, "out": None, "empty": {"src": "（无预览）", "out": "（无预览）"}}
     scrub: dict = {
         "work": "",
         "dur04": 0.0,
@@ -517,7 +599,7 @@ def ui() -> int:
     }
     script_state: dict = {
         "work": "", "rel": "", "mtime": None, "sync": False,
-        "stat": "", "view": "diff", "dirty": set(),
+        "stat": "", "view": "diff", "dirty": set(), "pinned": False, "rows": [],
     }
 
     script_bar = ttk.Frame(scripts)
@@ -527,13 +609,38 @@ def ui() -> int:
     view_btn.pack(side="left", padx=6)
     script_meta = ttk.Label(script_bar, text="", font=body_f)
     script_meta.pack(side="left", padx=8)
-    clip_tree = ttk.Treeview(
-        scripts, columns=("rel",), displaycolumns=(), show="tree", height=8, selectmode="browse",
+    script_split = tk.PanedWindow(
+        scripts,
+        orient=tk.HORIZONTAL,
+        sashwidth=8,
+        sashrelief="raised",
+        sashpad=2,
+        bd=0,
+        bg="#64748b",
+        opaqueresize=True,
     )
-    clip_tree.column("#0", width=760, stretch=True)
-    clip_tree.pack(fill="x")
-    script_body = ttk.Frame(scripts)
-    script_body.pack(fill="both", expand=True, pady=(6, 0))
+    script_split.pack(fill="both", expand=True, pady=(6, 0))
+    clip_host = ttk.Frame(script_split, width=260)
+    clip_host.pack_propagate(False)
+    ttk.Label(clip_host, text="点下面一条切换 clip", font=body_f).pack(anchor="w", pady=(0, 4))
+    clip_scroll = ttk.Scrollbar(clip_host)
+    clip_list = tk.Listbox(
+        clip_host,
+        exportselection=False,
+        font=body_f,
+        activestyle="dotbox",
+        selectmode="browse",
+        yscrollcommand=clip_scroll.set,
+        highlightthickness=0,
+        selectbackground="#1d4ed8",
+        selectforeground="#ffffff",
+    )
+    clip_scroll.configure(command=clip_list.yview)
+    clip_list.pack(side="left", fill="both", expand=True)
+    clip_scroll.pack(side="right", fill="y")
+    script_body = ttk.Frame(script_split)
+    script_split.add(clip_host, minsize=180, stretch="never")
+    script_split.add(script_body, minsize=240, stretch="always")
     script_view = tk.Text(script_body, height=16, font=mono_f, wrap="word", state="disabled")
     script_scroll = ttk.Scrollbar(script_body, orient="vertical", command=script_view.yview)
     script_view.configure(yscrollcommand=script_scroll.set)
@@ -548,15 +655,24 @@ def ui() -> int:
     def script_entries(work: str) -> list[tuple[str, str]]:
         dest = work_dir(work)
         rows: list[tuple[str, str]] = []
+        seen: set[str] = set()
         if not dest.is_dir():
             return rows
         for name in ("00-overview.md", "发布.md"):
             if (dest / name).is_file():
                 rows.append((name, name))
+                seen.add(name)
         for c in scrub["tl"].get("clips") or []:
             rel = f"{c['id']}.md"
-            if (dest / rel.replace("\\", "/")).is_file():
+            path = dest / rel.replace("\\", "/")
+            if path.is_file() and rel not in seen:
                 rows.append((rel, c["id"]))
+                seen.add(rel)
+        for path in sorted(dest.rglob("clip-*.md")):
+            rel = str(path.relative_to(dest)).replace("\\", "/")
+            if rel not in seen:
+                rows.append((rel, rel.replace(".md", "")))
+                seen.add(rel)
         return rows
 
     def clip_rel_from_map(mapped: dict) -> str:
@@ -628,17 +744,13 @@ def ui() -> int:
                 paint_text(full, diff=False)
         script_state["sync"] = True
         try:
-            found = ""
-            for iid in clip_tree.get_children():
-                vals = clip_tree.item(iid, "values")
-                if vals and str(vals[0]) == rel:
-                    found = iid
-                    break
-            if found:
-                clip_tree.selection_set(found)
-                clip_tree.see(found)
-            else:
-                clip_tree.selection_remove(*clip_tree.selection())
+            rels = script_state.get("rows") or []
+            clip_list.selection_clear(0, "end")
+            if rel in rels:
+                idx = rels.index(rel)
+                clip_list.selection_set(idx)
+                clip_list.activate(idx)
+                clip_list.see(idx)
         finally:
             script_state["sync"] = False
 
@@ -647,10 +759,13 @@ def ui() -> int:
         script_state["dirty"] = dirty
         script_state["sync"] = True
         try:
-            clip_tree.delete(*clip_tree.get_children())
+            clip_list.delete(0, "end")
+            rows: list[str] = []
             for rel, label in script_entries(work):
                 star = "* " if rel in dirty else ""
-                clip_tree.insert("", "end", text=f"{star}{label}", values=(rel,))
+                clip_list.insert("end", f"{star}{label}")
+                rows.append(rel)
+            script_state["rows"] = rows
         finally:
             script_state["sync"] = False
 
@@ -661,7 +776,7 @@ def ui() -> int:
         if rel:
             show_script(rel, force=True)
         elif work:
-            follow_script_from_scrub()
+            follow_script_from_scrub(force=True)
 
     def toggle_script_view() -> None:
         script_state["view"] = "full" if script_state["view"] == "diff" else "diff"
@@ -671,23 +786,34 @@ def ui() -> int:
 
     view_btn.configure(command=toggle_script_view)
 
-    def follow_script_from_scrub() -> None:
+    def follow_script_from_scrub(*, force: bool = False) -> None:
         if not scrub["work"]:
             return
+        if not force:
+            try:
+                if nb.index("current") == nb.index(scripts):
+                    return
+            except tk.TclError:
+                pass
         mapped = map_concat_time(scrub["tl"], float(t_var.get()))
         show_script(clip_rel_from_map(mapped))
 
-    def on_clip_tree(_e=None) -> None:
+    def on_clip_pick(_e=None) -> None:
         if script_state["sync"]:
             return
-        sel = clip_tree.selection()
+        sel = clip_list.curselection()
         if not sel:
             return
-        vals = clip_tree.item(sel[0], "values")
-        if vals:
-            show_script(str(vals[0]))
+        rels = script_state.get("rows") or []
+        idx = int(sel[0])
+        if 0 <= idx < len(rels):
+            script_state["pinned"] = True
+            show_script(str(rels[idx]))
 
-    clip_tree.bind("<<TreeviewSelect>>", on_clip_tree)
+    clip_list.bind("<<ListboxSelect>>", on_clip_pick)
+    clip_list.bind("<ButtonRelease-1>", on_clip_pick)
+    clip_list.bind("<KeyRelease-Up>", on_clip_pick)
+    clip_list.bind("<KeyRelease-Down>", on_clip_pick)
 
     def revise() -> None:
         work = one_work()
@@ -703,12 +829,15 @@ def ui() -> int:
         if not text:
             say("先写下建议")
             return
+        link = str((read_batch().get(work) or {}).get("链接") or "") or probe_url()
+        path = scratch_dir(work) / "revise-note.txt"
+        path.write_text(text, encoding="utf-8")
+        if not gate_env(link, skip_cookie=True):
+            return
         err = set_review(work, "确认中", "改稿中（SDK）")
         if err:
             say(err)
             return
-        path = scratch_dir(work) / "revise-note.txt"
-        path.write_text(text, encoding="utf-8")
         data = load_defaults()
         detach(
             ROOT / "studio" / "revise.py",
@@ -848,6 +977,9 @@ def ui() -> int:
                 say("所选都没有原片")
                 return
             win.destroy()
+            link = str((read_batch().get(eligible[0]) or {}).get("链接") or "") or probe_url()
+            if not gate_env(link, skip_cookie=True):
+                return
             data = load_defaults()
             detach(
                 ROOT / "studio" / "rewrite.py",
@@ -897,16 +1029,13 @@ def ui() -> int:
         works = [w for w, row in sorted(batch.items()) if (row or {}).get("阶段") == "已确认"]
         start_09(works)
 
-    btn_revise = ttk.Button(compare, text="按建议改脚本", command=revise)
-    btn_rewrite = ttk.Button(compare, text="重写所选脚本", command=confirm_rewrite)
-    btn_render04 = ttk.Button(compare, text="重渲 0.4", command=confirm_render)
-    btn_09s = ttk.Button(compare, text="0.9 所选已确认", command=nine_selected)
-    btn_09a = ttk.Button(compare, text="0.9 全部已确认", command=nine_all)
-    btn_revise.pack(fill="x", pady=(6, 2))
-    btn_rewrite.pack(fill="x", pady=2)
-    btn_render04.pack(fill="x", pady=2)
-    btn_09s.pack(fill="x", pady=2)
-    btn_09a.pack(fill="x", pady=2)
+    btn_revise = ttk.Button(actions, text="按建议改脚本", command=revise)
+    btn_rewrite = ttk.Button(actions, text="重写所选脚本", command=confirm_rewrite)
+    btn_render04 = ttk.Button(actions, text="重渲 0.4", command=confirm_render)
+    btn_09s = ttk.Button(actions, text="0.9 所选已确认", command=nine_selected)
+    btn_09a = ttk.Button(actions, text="0.9 全部已确认", command=nine_all)
+    for b in (btn_revise, btn_rewrite, btn_render04, btn_09s, btn_09a):
+        b.pack(side="left", fill="x", expand=True, padx=2, pady=(6, 2))
     lock_btns.extend(
         [
             btn_start04, btn_review_mid, btn_review_ok, btn_review_back,
@@ -914,31 +1043,176 @@ def ui() -> int:
         ]
     )
 
-    log_l = tk.Text(root, height=5, font=mono_f, wrap="word", state="disabled",
+    log_wrap = ttk.Frame(body)
+    log_l = tk.Text(log_wrap, height=5, font=mono_f, wrap="word", state="disabled",
                     bg="#111827", fg="#e5e7eb")
-    log_l.pack(fill="x", padx=10, pady=(4, 4))
+    log_l.pack(fill="both", expand=True, pady=(6, 0))
+    body.add(log_wrap, weight=0)
 
     bar = ttk.Frame(root, padding=(10, 0, 10, 10))
     bar.pack(fill="x")
-    pin = tk.BooleanVar(value=False)
+    pin = tk.BooleanVar(value=bool(defaults.get("pin")))
     ttk.Checkbutton(bar, text="始终置顶", variable=pin,
-                    command=lambda: root.attributes("-topmost", pin.get())).pack(side="left")
+                    command=lambda: (root.attributes("-topmost", pin.get()), persist_layout())).pack(side="left")
     status_l = ttk.Label(bar, textvariable=status, font=body_f)
     status_l.pack(side="left", padx=12)
     clock = ttk.Label(bar, text="", font=body_f)
     clock.pack(side="right")
-    root.attributes("-topmost", False)
+    root.attributes("-topmost", bool(pin.get()))
+
+    def sash_of(pw, i: int = 0) -> int:
+        try:
+            if hasattr(pw, "sashpos"):
+                return int(pw.sashpos(i))
+            x, y = pw.sash_coord(i)
+            orient = str(pw.cget("orient"))
+            return int(y if orient in ("vertical", "vert") else x)
+        except (tk.TclError, TypeError, ValueError):
+            return 0
+
+    def set_sash(pw, pos, i: int = 0) -> None:
+        try:
+            n = int(pos or 0)
+        except (TypeError, ValueError):
+            return
+        if n <= 0:
+            return
+        try:
+            if hasattr(pw, "sashpos"):
+                pw.sashpos(i, n)
+                return
+            orient = str(pw.cget("orient"))
+            if orient in ("vertical", "vert"):
+                pw.sash_place(i, 0, n)
+            else:
+                pw.sash_place(i, n, 0)
+        except tk.TclError:
+            pass
+
+    def persist_layout(_e=None) -> None:
+        data = load_defaults()
+        try:
+            st = str(root.state())
+        except tk.TclError:
+            st = "normal"
+        data["zoomed"] = st == "zoomed"
+        if st == "normal":
+            data["geometry"] = sane_geometry(root.geometry())
+        data["sash_left"] = sash_of(mid)
+        data["sash_log"] = sash_of(body)
+        data["sash_compare"] = sash_of(cmp_pane)
+        data["sash_script"] = sash_of(script_split)
+        try:
+            data["tab"] = nb.tab(nb.select(), "text")
+        except tk.TclError:
+            pass
+        data["pin"] = bool(pin.get())
+        data["preview_scale"] = 1.0
+        save_defaults(data)
+
+    save_job = {"id": None}
+
+    def persist_layout_soon(_e=None) -> None:
+        jid = save_job.get("id")
+        if jid:
+            try:
+                root.after_cancel(jid)
+            except tk.TclError:
+                pass
+        save_job["id"] = root.after(400, persist_layout)
+
+    def apply_script_sash() -> None:
+        try:
+            if nb.index("current") != nb.index(scripts):
+                return
+        except tk.TclError:
+            return
+        w = max(script_split.winfo_width(), 1)
+        if w < 80:
+            root.after(80, apply_script_sash)
+            return
+        pos = int(defaults.get("sash_script") or 240)
+        pos = min(max(pos, 180), max(180, w - 240))
+        set_sash(script_split, pos)
+
+    def apply_layout() -> None:
+        set_sash(mid, defaults.get("sash_left") or 300)
+        set_sash(body, defaults.get("sash_log"))
+        h = max(cmp_pane.winfo_height(), 1)
+        note_min = 48
+        top_min = 80
+        pos = int(defaults.get("sash_compare") or 0)
+        if h > top_min + note_min + 20:
+            if pos <= 0:
+                pos = max(top_min, h - 140)
+            pos = max(pos, h - 160)
+            pos = min(max(pos, top_min), h - note_min)
+            set_sash(cmp_pane, pos)
+        want = str(defaults.get("tab") or "")
+        if want:
+            for tab_id in nb.tabs():
+                if nb.tab(tab_id, "text") == want:
+                    nb.select(tab_id)
+                    break
+        apply_script_sash()
+
+    for pw in (body, mid, cmp_pane, script_split):
+        pw.bind("<ButtonRelease-1>", persist_layout_soon)
+    root.bind("<Configure>", persist_layout_soon)
+
+    def still_max() -> tuple[int, int]:
+        w = max(int(preview_host.winfo_width()), int(stills.winfo_width()), 2)
+        h = max(int(preview_host.winfo_height()), int(stills.winfo_height()), 2)
+        col_w = max(80, (w - 16) // 2)
+        col_h = max(45, h - 26)
+        return (col_w, col_h)
+
+    def fit_still(im, box: tuple[int, int]):
+        max_w, max_h = max(1, box[0]), max(1, box[1])
+        w, h = im.size
+        if w < 1 or h < 1:
+            return im
+        scale = min(max_w / w, max_h / h)
+        nw, nh = max(1, int(round(w * scale))), max(1, int(round(h * scale)))
+        if (nw, nh) == (w, h):
+            return im
+        resample = getattr(getattr(Image, "Resampling", Image), "LANCZOS", Image.LANCZOS)
+        return im.resize((nw, nh), resample)
 
     def set_still(lbl: ttk.Label, key: str, path: Path | None, empty: str) -> None:
-        if Image is None or path is None or not path.is_file():
+        still_path["empty"][key] = empty
+        still_path[key] = path if path and path.is_file() else None
+        if Image is None or still_path[key] is None:
             lbl.configure(image="", text=empty)
             preview_photo[key] = None
             return
-        im = Image.open(path)
-        im.thumbnail(STILL_MAX)
+        im = Image.open(still_path[key])
+        im = fit_still(im, still_max())
         photo = ImageTk.PhotoImage(im)
         preview_photo[key] = photo
         lbl.configure(image=photo, text="")
+
+    fit_job = {"id": None, "box": (0, 0)}
+
+    def refresh_preview_size() -> None:
+        box = still_max()
+        if box == fit_job["box"]:
+            return
+        fit_job["box"] = box
+        set_still(src_l, "src", still_path.get("src"), still_path["empty"]["src"])
+        set_still(out_l, "out", still_path.get("out"), still_path["empty"]["out"])
+
+    def preview_host_resized(_e=None) -> None:
+        jid = fit_job.get("id")
+        if jid:
+            try:
+                root.after_cancel(jid)
+            except tk.TclError:
+                pass
+        fit_job["id"] = root.after(40, refresh_preview_size)
+
+    preview_host.bind("<Configure>", preview_host_resized)
+    refresh_preview_size()
 
     def update_clock() -> None:
         t = float(t_var.get())
@@ -1000,8 +1274,8 @@ def ui() -> int:
         src_t = max(0.0, float(src_t))
         if scrub["dur_src"] > 0:
             src_t = min(src_t, max(0.0, scrub["dur_src"] - 0.05))
-        out_jpg = cache / f"out-{key[1]:05d}.jpg"
-        src_jpg = cache / f"src-{tick(src_t):05d}.jpg"
+        out_jpg = cache / f"out-{key[1]:05d}-w{PREVIEW_W}.jpg"
+        src_jpg = cache / f"src-{tick(src_t):05d}-w{PREVIEW_W}.jpg"
         has_out = concat04.is_file()
 
         def worker() -> None:
@@ -1120,7 +1394,7 @@ def ui() -> int:
         scale.configure(command=request_grab)
         update_clock()
         rebuild_script_list(work)
-        follow_script_from_scrub()
+        follow_script_from_scrub(force=True)
         start_grab()
 
     scale.configure(command=request_grab)
@@ -1185,9 +1459,14 @@ def ui() -> int:
             refresh_scripts(force=True)
 
     def on_script_tab(_e=None) -> None:
+        persist_layout_soon()
         try:
             if nb.index("current") == nb.index(scripts):
+                apply_script_sash()
                 refresh_scripts(force=True)
+            else:
+                script_state["pinned"] = False
+                follow_script_from_scrub(force=True)
         except tk.TclError:
             pass
 
@@ -1200,6 +1479,7 @@ def ui() -> int:
         lights_l.configure(
             text=(
                 f"cookie {'亮' if lg['cookie'] else '灭'}   "
+                f"网络 {'亮' if lg.get('net') else '灭'}   "
                 f"API key {'亮' if lg['key'] else '灭'}   "
                 f"Comfy {'亮' if lg['comfy'] else '灭'}"
             )
@@ -1277,6 +1557,7 @@ def ui() -> int:
         root.after(2000, refresh)
 
     def on_close() -> None:
+        persist_layout()
         try:
             GUI_LOCK.unlink(missing_ok=True)
         except OSError:
@@ -1284,6 +1565,8 @@ def ui() -> int:
         root.destroy()
 
     root.protocol("WM_DELETE_WINDOW", on_close)
+    root.after_idle(apply_layout)
+    root.after(250, apply_layout)
     refresh()
     root.mainloop()
     return 0

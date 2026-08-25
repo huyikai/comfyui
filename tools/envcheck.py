@@ -1,9 +1,11 @@
-"""开跑前的环境检查。抖音 cookie：Chrome、Cursor 内置浏览器、已有 cookies.txt 都试。
+"""开跑前的环境检查。抖音 cookie、API key、所选模型、抖音/Cursor 网络。
 
-哪边有能用的就导出到 logs/cookies.txt。两边都没有：记原因、发邮件、exit 2。
+模型核对应先拉 SDK 目录（失败会短重试）；目录仍不通再用一次短 prompt 探测。
+改稿 / 重写用 --skip-cookie：不查抖音 cookie；目录探测失败但已有 API key 时放行，交给写稿 agent 自己试。
+哪边有能用的 cookie 就导出到 logs/cookies.txt。任一项失败：记原因、发邮件、exit 2。
 这是整条链路唯一允许停下来的地方（磁盘 < 2GB / ComfyUI 起不来仍由 run_video_scripts 硬挡）。
 
-    .\\.venv\\Scripts\\python.exe tools\\envcheck.py --url <抖音链接> --mail
+    .\\.venv\\Scripts\\python.exe tools\\envcheck.py --url <抖音链接> --mail --require-key --model grok-4.6
     .\\.venv\\Scripts\\python.exe tools\\envcheck.py --import-cdp cookies.json --url <链接> --mail
 """
 
@@ -14,6 +16,7 @@ import ctypes
 import json
 import os
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
@@ -28,6 +31,93 @@ PROBE_URL_DEFAULT = "https://www.douyin.com/"
 
 def has_api_key() -> bool:
     return bool(os.environ.get("CURSOR_API_KEY") or os.environ.get("CURSOR_AGENT_API_KEY"))
+
+
+NET_TARGETS = (
+    ("www.douyin.com", 443, "抖音"),
+    ("cursor.com", 443, "Cursor"),
+)
+
+
+def tcp_ok(host: str, port: int = 443, timeout: float = 5.0) -> tuple[bool, str]:
+    try:
+        socket.create_connection((host, port), timeout=timeout).close()
+        return True, "ok"
+    except socket.timeout:
+        return False, f"{host}:{port} 超时"
+    except socket.gaierror as e:
+        return False, f"{host} DNS 失败：{e}"
+    except OSError as e:
+        return False, f"{host}:{port} {e}"
+
+
+def network_ok(timeout: float = 2.0) -> bool:
+    return all(tcp_ok(host, port, timeout)[0] for host, port, _ in NET_TARGETS)
+
+
+def check_network(timeout: float = 5.0) -> dict:
+    tries: list[dict] = []
+    bad: list[str] = []
+    flags: dict[str, bool] = {}
+    for host, port, label in NET_TARGETS:
+        ok, detail = tcp_ok(host, port, timeout)
+        tries.append({"ok": ok, "source": f"net:{label}", "detail": detail})
+        flags[label] = ok
+        if not ok:
+            bad.append(f"{label}不通（{detail}）")
+    return {
+        "ok": not bad,
+        "detail": "；".join(bad) if bad else "网络 ok",
+        "tries": tries,
+        "douyin": bool(flags.get("抖音")),
+        "cursor": bool(flags.get("Cursor")),
+    }
+
+
+def check_model(model: str) -> dict:
+    sys.path.insert(0, str(ROOT / "tools"))
+    from cursor_sdk_util import list_sdk_model_ids, probe_agent, resolve_model_id
+
+    want = resolve_model_id(model)
+    ids, err = list_sdk_model_ids()
+    if not err:
+        if want not in ids and want != "default":
+            preview = [i for i in ids if i in {"composer-2.5", "gemini-3.7-flash", "grok-4.6"}] or ids[:8]
+            extra = f" 另有 {len(ids) - len(preview)} 个" if len(ids) > len(preview) else ""
+            shown = "、".join(preview) + extra
+            hint = f"（已把 {model} 对成 {want}）" if want != model.strip() else ""
+            return {
+                "ok": False,
+                "source": "model",
+                "detail": f"不能用这个模型：{want}{hint}。当前可用：{shown}",
+                "want": want,
+                "available": ids,
+            }
+        return {
+            "ok": True,
+            "source": "model",
+            "detail": f"{want} 在目录里（共 {len(ids)} 个）",
+            "want": want,
+            "available": ids,
+        }
+
+    ok, probe = probe_agent(want)
+    if ok:
+        return {
+            "ok": True,
+            "source": "model",
+            "detail": f"{want}：目录暂不可用（{err}），{probe}",
+            "want": want,
+            "available": [],
+        }
+    return {
+        "ok": False,
+        "source": "model",
+        "soft": True,
+        "detail": f"拉不到模型列表：{err}；agent 探测也失败：{probe}",
+        "want": want,
+        "available": [],
+    }
 
 GENERIC_READ = 0x80000000
 FILE_SHARE_READ = 0x00000001
@@ -293,6 +383,8 @@ def run_checks(url: str, dest: Path, import_cdp: Path | None) -> dict:
 
     if dest.is_file() and dest.stat().st_size > 0:
         ok, detail = probe(url, ["--cookies", str(dest)])
+        if (not ok) and dest.stat().st_size > 40 and "Unsupported URL" in (detail or ""):
+            ok, detail = True, "cookies.txt 已在；此 URL 不能探测"
         row = {"ok": ok, "source": f"file:{dest}", "detail": detail}
         tries.append(row)
         if ok:
@@ -341,6 +433,26 @@ def run_checks(url: str, dest: Path, import_cdp: Path | None) -> dict:
     }
 
 
+def _next_steps(result: dict) -> list[str]:
+    fails = [t for t in result.get("tries") or [] if not t.get("ok")]
+    sources = [str(t.get("source") or "") for t in fails]
+    steps: list[str] = []
+    if any(s.startswith("net:") for s in sources):
+        steps.append("检查本机能不能打开抖音和 Cursor（代理、DNS、防火墙）。")
+    if "api_key" in sources:
+        steps.append("配好 CURSOR_API_KEY / CURSOR_AGENT_API_KEY。")
+    if "model" in sources:
+        steps.append("在工作室换成 SDK 还认的模型再开（下拉框里那几个）。")
+    if any(
+        s.startswith(("file:", "cdp:", "browser:", "chrome", "cursor:", "chrome-copy:"))
+        for s in sources
+    ):
+        steps.append("登录 Chrome 或 Cursor 内置浏览器打开抖音，再重发同一条命令。")
+    if not steps:
+        steps.append("登录 Chrome 或 Cursor 内置浏览器打开抖音，再重发同一条命令。")
+    return steps
+
+
 def mail_and_record(result: dict, label: str, url: str) -> None:
     LOG_DIR.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -354,7 +466,8 @@ def mail_and_record(result: dict, label: str, url: str) -> None:
         *[f"  - {t.get('source')}: {'ok' if t.get('ok') else 'fail'} {(t.get('detail') or '')[:200]}"
           for t in result.get("tries") or []],
         "",
-        "下一步（人来补，agent 不再问）：登录 Chrome 或 Cursor 内置浏览器打开抖音，再重发同一条命令。",
+        "下一步（人来补，agent 不再问）：",
+        *[f"  - {s}" for s in _next_steps(result)],
         "",
         f"时间：{stamp}",
     ])
@@ -371,38 +484,109 @@ def main(argv: list[str] | None = None) -> int:
         install_hidden_popen()
     except Exception:
         pass
-    p = argparse.ArgumentParser(description="Check Douyin cookies before download.")
+    p = argparse.ArgumentParser(description="Check Douyin cookies, network, API key, and model before run.")
     p.add_argument("--url", default=PROBE_URL_DEFAULT, help="用来试 cookie 的链接")
     p.add_argument("--cookies", type=Path, default=COOKIES_FILE)
     p.add_argument("--import-cdp", type=Path, help="Network.getAllCookies 的 JSON")
     p.add_argument("--mail", action="store_true", help="失败时发环境检查邮件")
     p.add_argument("--label", default="人间隙", help="邮件标题用的号名")
     p.add_argument("--require-key", action="store_true", help="同时要求 CURSOR_API_KEY / CURSOR_AGENT_API_KEY")
+    p.add_argument("--model", default="", help="核对 SDK 是否还认这个模型")
+    p.add_argument("--skip-cookie", action="store_true", help="不取材时跳过抖音 cookie（改稿 / 重写 / 0.9）")
     p.add_argument("--json", action="store_true")
     args = p.parse_args(argv)
 
-    result = run_checks(args.url, args.cookies, args.import_cdp)
-    if args.require_key and not has_api_key():
-        detail = "没有 CURSOR_API_KEY / CURSOR_AGENT_API_KEY，SDK 写稿和改稿跑不起来"
-        tries = list(result.get("tries") or [])
-        tries.append({"source": "api_key", "ok": False, "detail": "环境变量未设置"})
-        result = {
-            **result,
-            "ok": False,
-            "detail": detail if result.get("ok") else f"{result.get('detail') or ''}；{detail}",
-            "tries": tries,
+    fails: list[str] = []
+    tries: list[dict] = []
+
+    net = check_network()
+    tries.extend(net.get("tries") or [])
+    if args.skip_cookie:
+        if not net.get("cursor"):
+            fails.append(str(net.get("detail") or "Cursor 不通"))
+    elif not net.get("ok"):
+        fails.append(str(net.get("detail") or "网络不通"))
+
+    if args.skip_cookie:
+        cookie = {
+            "ok": True,
+            "source": "skip-cookie",
+            "detail": "本步不取材，跳过 cookie",
+            "tries": [],
+            "cookies": None,
         }
-    elif args.require_key:
-        result = {**result, "api_key": True}
+    elif net.get("douyin"):
+        cookie = run_checks(args.url, args.cookies, args.import_cdp)
+    else:
+        cookie = {
+            "ok": False,
+            "source": None,
+            "detail": "抖音网络不通，跳过 cookie 探测",
+            "tries": [],
+            "cookies": None,
+        }
+    tries.extend(cookie.get("tries") or [])
+    if not cookie.get("ok"):
+        fails.append(str(cookie.get("detail") or "cookie 失败"))
+
+    model = (args.model or "").strip()
+    if args.require_key and not model:
+        try:
+            from studio.defaults import load as load_defaults
+
+            model = str(load_defaults().get("model") or "composer-2.5")
+        except Exception:
+            model = "composer-2.5"
+
+    if args.require_key:
+        if not has_api_key():
+            tries.append({"source": "api_key", "ok": False, "detail": "环境变量未设置"})
+            fails.append("没有 CURSOR_API_KEY / CURSOR_AGENT_API_KEY，SDK 写稿和改稿跑不起来")
+        else:
+            tries.append({"source": "api_key", "ok": True, "detail": "已设置"})
+
+    if model:
+        if not has_api_key():
+            row = {
+                "ok": False,
+                "source": "model",
+                "detail": f"没有 API key，没法验模型 {model}",
+                "want": model,
+            }
+        elif not net.get("cursor"):
+            row = {
+                "ok": False,
+                "source": "model",
+                "detail": f"Cursor 网络不通，没法验模型 {model}",
+                "want": model,
+            }
+        else:
+            row = check_model(model)
+        tries.append(row)
+        if not row.get("ok"):
+            if args.skip_cookie and row.get("soft") and has_api_key():
+                row["ok"] = True
+                row["detail"] = f"警告：{row.get('detail')}（已有 API key，改稿继续试）"
+            else:
+                fails.append(str(row.get("detail") or "模型不可用"))
+
+    result = {
+        "ok": not fails,
+        "source": cookie.get("source"),
+        "detail": "ok" if not fails else "；".join(fails),
+        "tries": tries,
+        "cookies": cookie.get("cookies"),
+        "api_key": has_api_key() if args.require_key else None,
+        "model": model or None,
+        "network": {"douyin": net.get("douyin"), "cursor": net.get("cursor")},
+    }
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
-        if result["ok"]:
-            print(f"[ENV] cookie ok  source={result['source']}  file={result.get('cookies')}")
-        else:
-            print(f"[ENV] cookie FAIL  {result['detail']}")
-            for t in result.get("tries") or []:
-                print(f"  - {t.get('source')}: {t.get('detail', '')[:240]}")
+        print(f"[ENV] {'ok' if result['ok'] else 'FAIL'}  {result['detail']}")
+        for t in result.get("tries") or []:
+            flag = "ok" if t.get("ok") else "FAIL"
+            print(f"  - {t.get('source')}: {flag}  {(t.get('detail') or '')[:240]}")
 
     if not result["ok"] and args.mail:
         try:

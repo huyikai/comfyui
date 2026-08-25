@@ -16,7 +16,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from studio.defaults import load as load_defaults
+from studio.defaults import load as load_defaults, steps_of
+from studio.env import envcheck_cmd
 from studio.jobs import detach, hidden_kwargs, log
 from studio.ops import (
     concat_04,
@@ -29,7 +30,7 @@ from studio.ops import (
     write_rerun,
 )
 from studio.paths import KIND_REVISE, PYTHON, ROOT, STUDIO_LOG, paths_of
-from studio.state import job_busy, mark_batch, pid_alive, read_pipe, write_pipe
+from studio.state import job_busy, mark_batch, pid_alive, read_batch, read_pipe, write_pipe
 
 sys.path.insert(0, str(ROOT / "tools"))
 from heartbeat import Heartbeat  # noqa: E402
@@ -70,7 +71,7 @@ def render_clips(work: str, filters: list[str], hb, heartbeat_min: int) -> int:
     dir04 = pth["dir04"]
     dir04.mkdir(parents=True, exist_ok=True)
     mp = float(load_defaults().get("megapixels_04") or 0.4)
-    steps = str(int(load_defaults().get("steps") or 4))
+    steps = str(steps_of())
     for i, filt in enumerate(filters, 1):
         rlog(f"[REV] 重渲 {filt}")
         mark_batch(work, "", "确认中", f"重渲 {filt}")
@@ -104,6 +105,16 @@ def render_clips(work: str, filters: list[str], hb, heartbeat_min: int) -> int:
 def scripts_only(work: str, note_file: Path, model: str, hb) -> int:
     pth = paths_of(work)
     prev = read_rerun(work)
+    url = str((read_batch().get(work) or {}).get("链接") or "") or "https://www.douyin.com/"
+    mark_batch(work, "", "确认中", "环境检查")
+    hb.stage("环境检查")
+    write_pipe(stage="环境检查")
+    env = run(envcheck_cmd(url, work.split("/")[0], model, skip_cookie=True))
+    if env != 0:
+        mark_batch(work, "", "确认中", "环境检查失败（模型或网络）")
+        rlog("[REV] 环境检查失败")
+        write_pipe(env_failed=True)
+        return env
     mark_batch(work, "", "确认中", "改稿中（SDK）")
     hb.stage("改稿中（SDK）")
     write_pipe(stage="改稿中（SDK）")

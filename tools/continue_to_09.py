@@ -141,18 +141,29 @@ def strip_count(work: str) -> int:
 
 
 def last_qc_warns() -> list[str]:
+    """取最近一次合剪之后的 QC-WARN。WARN 写在 [CONCAT] wrote 后面，不能在看见 CONCAT 时把前面的 chunk 当成本轮。"""
     if not RUN_LOG.is_file():
         return []
     lines = RUN_LOG.read_text(encoding="utf-8", errors="replace").splitlines()
-    chunk: list[str] = []
     last: list[str] = []
+    chunk: list[str] = []
+    after = False
     for line in lines:
+        if "[CONCAT] wrote" in line:
+            chunk = []
+            after = True
+            continue
+        if not after:
+            continue
         if "[QC-WARN]" in line:
             chunk.append(line.split("[QC-WARN]", 1)[-1].strip())
-        if "[CONCAT] wrote" in line:
+        if "[CLEAN]" in line or "[START]" in line or "[PIPE]" in line:
             last = chunk
+            after = False
             chunk = []
-    return last or chunk
+    if after:
+        last = chunk
+    return last
 
 
 def send_leftover(work: str, extra: list[str]) -> None:

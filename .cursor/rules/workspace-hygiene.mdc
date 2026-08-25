@@ -23,7 +23,7 @@ alwaysApply: true
 
 | 命令 | 干什么 |
 | --- | --- |
-| `tools\envcheck.py --url <链接> --mail --require-key` | 开跑前查抖音 cookie + API key，失败发邮件 |
+| `tools\envcheck.py --url <链接> --mail --require-key --model grok-4.6` | 开跑前查抖音 cookie + API key + 模型 + 网络。目录拉不到会重试，再不行用一次短 prompt 探测；探测也失败才发邮件。改稿加 `--skip-cookie` |
 | `tools\see_image.py --strip <横条>` | `Read` 读图失败时的 SDK 兜底 |
 | `tools\read_source.py <片> --work 人间隙/NN-名 --ocr` | 只做机械抽帧/硬切/OCR（默认 1 秒）。写稿读片请用下一行 |
 | `tools\source_agent.py <片> --work 人间隙/NN-名` | 0.5 秒抽帧 + OCR + 转写 + SDK 按窗读图，出 `source/timeline.json` 和 `beats.md` |
