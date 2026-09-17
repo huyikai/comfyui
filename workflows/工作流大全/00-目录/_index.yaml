@@ -1,0 +1,6783 @@
+schema_version: 1
+phase: 3
+notes: 介绍已按各包 json 文件名、自定义节点和链接文件重写。仍未跑通工作流。不区分 NSFW。含模型目录未移动。
+tag_vocab:
+  功能:
+  - 文生图
+  - 图生图/编辑
+  - 图生视频
+  - 视频编辑（换人/换装/动作）
+  - 数字人/口播
+  - 影视分镜
+  - 产品/电商
+  - LoRA/模型训练
+  - 放大修复
+  - 3D/Blender/PS
+  - 提示词/智能体
+  - 教程课包
+  - 节点包/安装包
+  - 未归档
+  模型:
+  - FLUX
+  - Wan
+  - Qwen/Z-image
+  - MiniMax H3
+  - LTX
+  - SCAIL
+  - Seedance
+  - Framepack
+  - 其他
+  形态:
+  - 工作流
+  - 教程
+  - 节点包
+  - 资料
+  - 不完整
+  - 未归档
+  老师:
+  - 吴
+  - 蓝
+  - 黄
+stats:
+  total: 295
+  with_json: 250
+  with_local_models: 81
+  nsfw: 0
+  by_teacher:
+    吴: 92
+    蓝: 17
+    黄: 25
+    无: 161
+  by_xingtai:
+    工作流: 249
+    教程: 37
+    节点包: 0
+    资料: 5
+    不完整: 2
+    未归档: 2
+items:
+- path: 01.07-精准塑造人物一致性，FLUXgym
+  title: 01.07-精准塑造人物一致性，FLUXgym
+  功能:
+  - 文生图
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons:
+  - 工作流\使用LoRa生成统一的人物形象.json
+  - 工作流\生成人物形象.json
+  suggested_entry: 工作流\生成人物形象.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p001
+- path: 01.08-FLUX一键电商场景模特生成工作流
+  title: 01.08-FLUX一键电商场景模特生成工作流
+  功能:
+  - 产品/电商
+  - 放大修复
+  模型:
+  - FLUX
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons:
+  - 工作流\Flux一键电商场景模特生成.json
+  - 工作流\SUPIR超级高清放大修复.json
+  suggested_entry: 工作流\SUPIR超级高清放大修复.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p002
+- path: 02.08-deepseek-janus-pro模型与comfyui使用
+  title: 02.08-deepseek-janus-pro模型与comfyui使用
+  功能:
+  - 文生图
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: pytorch_model.bin 3.9GB（约4GB+，仅列出部分）
+  jsons:
+  - 工作流\Janus-Pro工作流.json
+  suggested_entry: 工作流\Janus-Pro工作流.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p003
+- path: 02.14-零成本！漫展海报COS后期
+  title: 02.14-零成本！漫展海报COS后期
+  功能:
+  - 产品/电商
+  - 图生图/编辑
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons:
+  - 工作流\Cosplay一键换背景(适用性强).json
+  suggested_entry: 工作流\Cosplay一键换背景(适用性强).json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p004
+- path: 02.17-FLUX生成超逼真画面
+  title: 02.17-FLUX生成超逼真画面
+  功能:
+  - 文生图
+  模型:
+  - FLUX
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons:
+  - 工作流\FLUX1-小红书追求极致超逼真亚洲美女.json
+  suggested_entry: 工作流\FLUX1-小红书追求极致超逼真亚洲美女.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p005
+- path: 02.20-PS+comfyui组合技
+  title: 02.20-PS+comfyui组合技
+  功能:
+  - 产品/电商
+  - 3D/Blender/PS
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\PS-FLUX1-小红书追求极致超逼真亚洲美女.json
+  - 工作流\Ps电商产品换背景V4+ICLight+Flux保留产品文字.json
+  suggested_entry: 工作流\PS-FLUX1-小红书追求极致超逼真亚洲美女.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p006
+- path: 03.17-自定义人物姿势动作
+  title: 03.17-自定义人物姿势动作
+  功能:
+  - 文生图
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\Flux 角色+姿势一致性.json
+  suggested_entry: 工作流\Flux 角色+姿势一致性.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p007
+- path: 03.28一张图生Lora全流程，基于wan2.1视频节点轻松实现一张图生Lora！
+  title: 03.28一张图生Lora全流程，基于wan2.1视频节点轻松实现一张图生Lora！
+  功能:
+  - LoRA/模型训练
+  - 文生图
+  模型:
+  - Wan
+  model_detail: Wan2.1
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: 360_epoch20(1).safetensors 0.3GB；360_epoch20.safetensors 0.3GB
+  jsons:
+  - 工作流及模型\单图生成lora工作流.json
+  - 工作流及模型\F.1文生图.json
+  suggested_entry: 工作流及模型\F.1文生图.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates:
+  - p243
+  notes: ''
+  id: p008
+- path: 06.09-从0开始制作 AI动画短片全流程思路拆解
+  title: 06.09-从0开始制作 AI动画短片全流程思路拆解
+  功能:
+  - 视频编辑（换人/换装/动作）
+  - 图生视频
+  - 文生图
+  - 影视分镜
+  模型:
+  - Wan
+  model_detail: Wan VACE、Wan FusionX
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 千手观音工作流\Wan FusionX 图生视频.json
+  - 千手观音工作流\视频移除物体_人物_字幕.json
+  - 千手观音工作流\AI动画文生图.json
+  - 千手观音工作流\Wan FusionX VACE动作参考.json
+  - 千手观音工作流\Wan FusionX VACE动作迁移.json
+  - 千手观音工作流\Wan FusionX VACE人物迁移.json
+  - 千手观音工作流\Wan FusionX VACE首尾帧.json
+  - 千手观音工作流\Wan FusionX 文生视频.json
+  - 千手观音工作流\万物迁移.json
+  suggested_entry: 千手观音工作流\万物迁移.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p009
+- path: 07.16-免费开源Wan2.1全家桶，玩转AI视频特效与多模态创作新时代：模型选择、工作流优化与特效玩法全攻略！
+  title: 07.16-免费开源Wan2.1全家桶，玩转AI视频特效与多模态创作新时代：模型选择、工作流优化与特效玩法全攻略！
+  功能:
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: Wan2.1
+  形态: 教程
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p010
+- path: 09.01 comfyui+blender实时渲染
+  title: 09.01 comfyui+blender实时渲染
+  功能:
+  - 3D/Blender/PS
+  - 图生图/编辑
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 01 comfyui+blender实时渲染.json
+  suggested_entry: 01 comfyui+blender实时渲染.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p011
+- path: 03.10-ACE++FLUX技术结合AI模特穿衣
+  title: 03.10-ACE++FLUX技术结合AI模特穿衣
+  功能:
+  - 产品/电商
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: ACE++
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons:
+  - 工作流\FLUX-ACE++换装（竖版切图）.json
+  suggested_entry: 工作流\FLUX-ACE++换装（竖版切图）.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates:
+  - p249
+  notes: ''
+  id: p012
+- path: 09.09-Wan2.2首位帧工作流详解
+  title: 09.09-Wan2.2首位帧工作流详解
+  功能:
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: Wan2.2
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: lightx2v_T2V_14B_cfg_step_distill_v2_lora_rank64_bf16_.safetensors 0.6GB；Wan21_I2V_14B_lightx2v_cfg_step_distill_lora_rank64_fixed.safetensors
+    0.7GB（约1GB+，仅列出部分）
+  jsons:
+  - 工作流\Wan2.2首尾帧工作流.json
+  suggested_entry: 工作流\Wan2.2首尾帧工作流.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p013
+- path: 09.09wan2.2视频生成无限循环
+  title: 09.09wan2.2视频生成无限循环
+  功能:
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: Wan2.2
+  形态: 教程
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p014
+- path: 09.13低显存打造超逼真图像-Wan-2.2-realistic-imageaistudynow.com
+  title: 09.13低显存打造超逼真图像-Wan-2.2-realistic-imageaistudynow.com
+  功能:
+  - 文生图
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - Wan-2.2-realistic-imageaistudynow.com_-1.json
+  suggested_entry: Wan-2.2-realistic-imageaistudynow.com_-1.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p015
+- path: 09.17-国外wan2.2无限视频生成
+  title: 09.17-国外wan2.2无限视频生成
+  功能:
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: Wan2.2
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 0917 Wan2.2 fun reward Lora ----_wan2_2_14B_t2v.json
+  suggested_entry: 0917 Wan2.2 fun reward Lora ----_wan2_2_14B_t2v.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p016
+- path: 09.19-Wan2.2 NSFW工作流
+  title: 09.19-Wan2.2 NSFW工作流
+  功能:
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: Wan2.2
+  形态: 工作流
+  老师: null
+  nsfw: true
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - aio v10.json
+  suggested_entry: aio v10.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p017
+- path: 09.22 Wan2.2 Animate在 ComfyUI 中制作动画 - 教程和使用示例
+  title: 09.22 Wan2.2 Animate在 ComfyUI 中制作动画 - 教程和使用示例
+  功能:
+  - 视频编辑（换人/换装/动作）
+  模型:
+  - Wan
+  model_detail: Wan2.2 Animate、Wan2.2
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - wanvideo_WanAnimate-Wan 2.2 使用 WanVideoWrapper 在 ComfyUI 中制作动画 - 教程和使用示例.json
+  suggested_entry: wanvideo_WanAnimate-Wan 2.2 使用 WanVideoWrapper 在 ComfyUI 中制作动画 - 教程和使用示例.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates:
+  - p019
+  - p023
+  - p121
+  - p137
+  notes: ''
+  id: p018
+- path: 09.22-Wan2.2 Animate创建无限角色动画
+  title: 09.22-Wan2.2 Animate创建无限角色动画
+  功能:
+  - 视频编辑（换人/换装/动作）
+  模型:
+  - Wan
+  model_detail: Wan2.2 Animate、Wan2.2
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - wanvideo_WanAnimate_example_01.json
+  suggested_entry: wanvideo_WanAnimate_example_01.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates:
+  - p018
+  - p023
+  - p121
+  - p137
+  notes: ''
+  id: p019
+- path: 04.29-建筑、室内、景观通用！告别繁琐建模渲染！Comfy UI 工作流助你快速实现建筑室内白模+风格迁移 ！
+  title: 04.29-建筑、室内、景观通用！告别繁琐建模渲染！Comfy UI 工作流助你快速实现建筑室内白模+风格迁移 ！
+  功能:
+  - 3D/Blender/PS
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: FLUX Redux
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: AD_老王SD1.5_ARCH_入门版.safetensors 2.0GB（约2GB+，仅列出部分）
+  jsons:
+  - 工作流\一键生成室内设计.json
+  suggested_entry: 工作流\一键生成室内设计.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p020
+- path: 06.23-FusionX最新视频生成模型详细教程，所有你要的相关工作流都在这里
+  title: 06.23-FusionX最新视频生成模型详细教程，所有你要的相关工作流都在这里
+  功能:
+  - 视频编辑（换人/换装/动作）
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: Wan VACE、Wan FusionX
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\Wan FusionX 图生视频.json
+  - 工作流\Wan FusionX VACE动作迁移.json
+  - 工作流\Wan FusionX VACE人物迁移.json
+  - 工作流\Wan FusionX VACE动作参考.json
+  - 工作流\Wan FusionX VACE首尾帧.json
+  - 工作流\Wan FusionX 文生视频.json
+  suggested_entry: 工作流\Wan FusionX 图生视频.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p021
+- path: 09.18-如何用AI制作高质量CG动画作品
+  title: 09.18-如何用AI制作高质量CG动画作品
+  功能:
+  - 数字人/口播
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: Wan2.2
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\首尾帧工作流 Wan2.2.json
+  - 工作流\语音驱动图片说话工作流.json
+  suggested_entry: 工作流\语音驱动图片说话工作流.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p022
+- path: 09.22Wan2.2 Animate 视频主体替换 量化版 相关案例工作流
+  title: 09.22Wan2.2 Animate 视频主体替换 量化版 相关案例工作流
+  功能:
+  - 视频编辑（换人/换装/动作）
+  模型:
+  - Wan
+  model_detail: Wan2.2 Animate、Wan2.2
+  形态: 教程
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: Wan-2.2-Animate.part4.rar 3.1GB；Wan-2.2-Animate.part2.rar 8.8GB；Wan-2.2-Animate.part1.rar 8.8GB；Wan-2.2-Animate.part3.rar
+    8.8GB（约30GB+，仅列出部分）
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 0
+  duplicate_candidates:
+  - p018
+  - p019
+  - p137
+  notes: ''
+  id: p023
+- path: 9.23动漫短剧自动化工作流
+  title: 9.23动漫短剧自动化工作流
+  功能:
+  - 影视分镜
+  模型:
+  - Wan
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 动漫短剧全自动工作流V4.1.json
+  suggested_entry: 动漫短剧全自动工作流V4.1.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p024
+- path: 09.25-Wan-Animate【动作迁移】换人-高质量+细节
+  title: 09.25-Wan-Animate【动作迁移】换人-高质量+细节
+  功能:
+  - 视频编辑（换人/换装/动作）
+  模型:
+  - Wan
+  model_detail: Wan2.2 Animate
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: Wan2.2-Animate-14B-Q4_K_S.gguf 9.9GB；Wan2.2-eddy大佬_Fun-A14B-InP-Fusion-Elite.safetensors 0.8GB；Wan2.2-Fun-A14B-InP-low-noise-HPS2.1.safetensors
+    0.8GB；wan2.2_eddy大佬_FullDynamic_Ultimate_Fusion_Elite.safetensors 0.9GB；wan2.2_eddy大佬_face_complete_distilled.safetensors
+    1.6GB；WanAnimate_relight_lora_fp16.safetensors 1.3GB；wan2.2_eddy大佬_lightx2v_elite_it2v_animate_face.safetensors 3.0GB；models_eddy大佬_t5_umt5-xxl-enc-bf16_fully_uncensored.safetensors
+    10.6GB（约29GB+，仅列出部分）
+  jsons:
+  - Wan-Animate【动作迁移】换人-高质量+高细节.json
+  suggested_entry: Wan-Animate【动作迁移】换人-高质量+高细节.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p025
+- path: 09.28-comfyui必备8大工作流
+  title: 09.28-comfyui必备8大工作流
+  功能:
+  - 放大修复
+  - 图生图/编辑
+  - 文生图
+  模型:
+  - FLUX
+  model_detail: FLUX Kontext、FLUX Redux
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 8K超分王炸放大.json
+  - 反向xi图黑科技.json
+  - 风格迁移大师.json
+  - 换脸魔术师.json
+  - 换装变形记.json
+  - 水印终结者.json
+  - 批量抠图黑科技.json
+  - 文生图批量狂飙模式.json
+  suggested_entry: 换脸魔术师.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p026
+- path: 10.20-Wan2.2任意替换角色和嘴型同步工作流
+  title: 10.20-Wan2.2任意替换角色和嘴型同步工作流
+  功能:
+  - 数字人/口播
+  - 视频编辑（换人/换装/动作）
+  模型:
+  - Wan
+  model_detail: Wan2.2
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - wan22_animate_preprocess_MDMZ_071025.json
+  suggested_entry: wan22_animate_preprocess_MDMZ_071025.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p027
+- path: 10.23-永恒少女「芙莉莲フリーレン」 LoRA训练完全指南，从数据准备到参数调优的全流程实战
+  title: 10.23-永恒少女「芙莉莲フリーレン」 LoRA训练完全指南，从数据准备到参数调优的全流程实战
+  功能:
+  - LoRA/模型训练
+  - 图生图/编辑
+  模型:
+  - FLUX
+  - Wan
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\Flux版一键生成角色LoRA训练集.json
+  - 工作流\角色LoRA360° (训练集生成).json
+  - 工作流\角色LoRA姿势 (训练集生成).json
+  suggested_entry: 工作流\角色LoRA姿势 (训练集生成).json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p028
+- path: 11.13 mocha工作流与模型
+  title: 11.13 mocha工作流与模型
+  功能:
+  - 视频编辑（换人/换装/动作）
+  模型:
+  - Wan
+  model_detail: Wan2.1
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: Wan2_1_mocha-14B-preview_fp8_e4m3fn_scaled_KJ.safetensors 13.4GB（约13GB+，仅列出部分）
+  jsons:
+  - wan2.1 mocha人物替换工作流.json
+  suggested_entry: wan2.1 mocha人物替换工作流.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p029
+- path: 11.15-Qwen-Edit-2509 产品溶图
+  title: 11.15-Qwen-Edit-2509 产品溶图
+  功能:
+  - 产品/电商
+  模型:
+  - Qwen/Z-image
+  model_detail: Qwen-Edit-2509
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\Qwen-Edit-2509-产品融图.json
+  suggested_entry: 工作流\Qwen-Edit-2509-产品融图.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates:
+  - p130
+  - p139
+  - p171
+  - p187
+  - p192
+  notes: ''
+  id: p030
+- path: 12.5-FLUX消除AI味
+  title: 12.5-FLUX消除AI味
+  功能:
+  - 文生图
+  模型:
+  - FLUX
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: 亚洲普通人F.1 _ 8步出图_亚洲普通人像_v1.0.safetensors 0.2GB
+  jsons:
+  - 工作流\flux去除AI味道丨噪波注入.json
+  suggested_entry: 工作流\flux去除AI味道丨噪波注入.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p031
+- path: 12.7-Redux-FLUX风格迁移
+  title: 12.7-Redux-FLUX风格迁移
+  功能:
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: FLUX Redux
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: flux1-redux-dev.safetensors 0.1GB；sigclip_vision_patch14_384.safetensors 0.8GB
+  jsons:
+  - 工作流\Flux风格参考工作流.json
+  suggested_entry: 工作流\Flux风格参考工作流.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates:
+  - p066
+  - p248
+  - p252
+  notes: ''
+  id: p032
+- path: 12.08-10G显存就能跑！TIME TO MOVE本地部署教程，动画师终于不用K帧了
+  title: 12.08-10G显存就能跑！TIME TO MOVE本地部署教程，动画师终于不用K帧了
+  功能:
+  - 文生图
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\Time to Move轨迹遮罩视频.json
+  suggested_entry: 工作流\Time to Move轨迹遮罩视频.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p033
+- path: 12.12-FLUX换装试衣超高强度还原
+  title: 12.12-FLUX换装试衣超高强度还原
+  功能:
+  - 图生图/编辑
+  - 产品/电商
+  模型:
+  - FLUX
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons:
+  - 工作流\一键换装换产品电商工作流.json
+  suggested_entry: 工作流\一键换装换产品电商工作流.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p034
+- path: 12.23-FLUX电商产品场景快速生成
+  title: 12.23-FLUX电商产品场景快速生成
+  功能:
+  - 产品/电商
+  模型:
+  - FLUX
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons:
+  - 工作流\电商产品摄影工作流.json
+  suggested_entry: 工作流\电商产品摄影工作流.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p035
+- path: 12.30-FLUX万物迁移工作流-电商次世代
+  title: 12.30-FLUX万物迁移工作流-电商次世代
+  功能:
+  - 产品/电商
+  模型:
+  - FLUX
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons:
+  - 工作流\Flux电商工作流-瑜明.json
+  suggested_entry: 工作流\Flux电商工作流-瑜明.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates:
+  - p252
+  notes: ''
+  id: p036
+- path: 2026.01.20-东方摄影艺术审美        LLAMA提示词自动反推(批量生成)         Zimage生图+Wan2.2图生视频
+  title: 2026.01.20-东方摄影艺术审美        LLAMA提示词自动反推(批量生成)         Zimage生图+Wan2.2图生视频
+  功能:
+  - 图生视频
+  - 提示词/智能体
+  - 文生图
+  - 放大修复
+  模型:
+  - Wan
+  - Qwen/Z-image
+  model_detail: Wan2.2、Z-image
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons:
+  - 工作流\东方韵味艺术，国风美女.json
+  suggested_entry: 工作流\东方韵味艺术，国风美女.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p037
+- path: 2026.03.21人物一致性
+  title: 2026.03.21人物一致性
+  功能:
+  - 文生图
+  模型:
+  - Qwen/Z-image
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons:
+  - 空白工作流.json
+  suggested_entry: 空白工作流.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p038
+- path: 2026.3.28-AI短剧制作流程-林老师
+  title: 2026.3.28-AI短剧制作流程-林老师
+  功能:
+  - 影视分镜
+  - 放大修复
+  - 图生图/编辑
+  模型:
+  - Qwen/Z-image
+  - Seedance
+  - FLUX
+  model_detail: FLUX Kontext、Z-image、Seedance
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - _SeeDance 2.0AI短剧漫剧专用超真实感资产道具库Qwen-image2511.json
+  - z-image-turbo+SeedVR2高清放大工作流.json
+  suggested_entry: z-image-turbo+SeedVR2高清放大工作流.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p039
+- path: 2026.04.10-AI电商详情页-林老师
+  title: 2026.04.10-AI电商详情页-林老师
+  功能:
+  - 产品/电商
+  - 放大修复
+  - 图生图/编辑
+  模型:
+  - Qwen/Z-image
+  model_detail: Z-image
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 电商详情页生成.json
+  - psd生成器，Qwen+Layerd分层图像，生成带透明通道的图层，直接在ps使用，生成psd.json
+  - 一键抠图.json
+  - z-image-turbo+SeedVR2高清放大.json
+  suggested_entry: 一键抠图.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p040
+- path: 2026.04.21-破解即梦人脸限制！一个工作流就能搞定！
+  title: 2026.04.21-破解即梦人脸限制！一个工作流就能搞定！
+  功能:
+  - 文生图
+  - 放大修复
+  模型:
+  - Seedance
+  - Qwen/Z-image
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - FireRed-Image-EDIT-过人脸.json
+  - FireRed-Image-Edit-角色视图排版.json
+  suggested_entry: FireRed-Image-EDIT-过人脸.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p041
+- path: 2026.04.18=GPT-IMAGE-2 最强玩法！  第 1 期
+  title: 2026.04.18=GPT-IMAGE-2 最强玩法！  第 1 期
+  功能:
+  - 文生图
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 优秀案例资料库\site\tsconfig.json
+  - 优秀案例资料库\site\.openai\hosting.json
+  - 优秀案例资料库\site\public\data\meigen-gallery.json
+  - 优秀案例资料库\site\public\data\meigen-gallery.remote.json
+  - 优秀案例资料库\site\dist\.openai\hosting.json
+  - 优秀案例资料库\site\dist\server\vinext-externals.json
+  - 优秀案例资料库\site\dist\server\image-config.json
+  - 优秀案例资料库\site\dist\server\wrangler.json
+  - 优秀案例资料库\site\dist\server\vinext-server.json
+  - 优秀案例资料库\site\drizzle\meta\_journal.json
+  suggested_entry: 优秀案例资料库\site\dist\server\image-config.json
+  suggested_entry_unverified: true
+  url_count: 2
+  duplicate_candidates: []
+  notes: ''
+  id: p042
+- path: 2026.04.23-夯到爆的5款AI提示词
+  title: 2026.04.23-夯到爆的5款AI提示词
+  功能:
+  - 提示词/智能体
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 资料
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p043
+- path: 2026.04.29-LTX2.3提示词中继插件PromptRelay
+  title: 2026.04.29-LTX2.3提示词中继插件PromptRelay
+  功能:
+  - 图生视频
+  - 提示词/智能体
+  模型:
+  - LTX
+  model_detail: LTX 2.3
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - LTX2.3_prompt_relay图生视频工作流.json
+  - 多图工作流\LTX 2.3 提示词中继插件 _ PromptRelay 插件.json
+  suggested_entry: LTX2.3_prompt_relay图生视频工作流.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p044
+- path: 2026.05.29-Qwen3.5+Anima 动漫漫剧九宫格分镜工作流
+  title: 2026.05.29-Qwen3.5+Anima 动漫漫剧九宫格分镜工作流
+  功能:
+  - 影视分镜
+  模型:
+  - Qwen/Z-image
+  model_detail: Qwen3.5
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons:
+  - 工作流\Qwen3.5二次推理+Anima动漫九宫格分镜.json
+  suggested_entry: 工作流\Qwen3.5二次推理+Anima动漫九宫格分镜.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p045
+- path: 2026.05.30-Qwen3.6“越狱”了！目前最强无审查开源模型！支持本地 Agent，6G 显存都能跑！
+  title: 2026.05.30-Qwen3.6“越狱”了！目前最强无审查开源模型！支持本地 Agent，6G 显存都能跑！
+  功能:
+  - 提示词/智能体
+  模型:
+  - Qwen/Z-image
+  model_detail: Qwen3.6
+  形态: 教程
+  老师: null
+  nsfw: true
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p046
+- path: 2026.06.04-告别付费，零成本、低配置跑漫剧
+  title: 2026.06.04-告别付费，零成本、低配置跑漫剧
+  功能:
+  - 图生视频
+  - 影视分镜
+  模型:
+  - Wan
+  model_detail: Wan2.2
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - Wan2.2-Smooth Mix图生视频 .json
+  suggested_entry: Wan2.2-Smooth Mix图生视频 .json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p047
+- path: 2026.06.05-Qwen360Diffusion 用文字生成沉浸式360全景世界
+  title: 2026.06.05-Qwen360Diffusion 用文字生成沉浸式360全景世界
+  功能:
+  - 文生图
+  模型:
+  - Qwen/Z-image
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons:
+  - 工作流 & 节点\Qwen-Image-Edit图片驱动360°沉浸式场景生成.json
+  - 工作流 & 节点\Qwen360Diffusion 用文字生成沉浸式360全景世界.json
+  - 工作流 & 节点\ComfyUI_pytorch360convert\example_workflows\crop_and_paste.json
+  - 工作流 & 节点\ComfyUI_pytorch360convert\example_workflows\cubemap2equirectangular.json
+  - 工作流 & 节点\ComfyUI_pytorch360convert\example_workflows\equirectangular2equirectangular.json
+  - 工作流 & 节点\ComfyUI_pytorch360convert\example_workflows\circular_padding.json
+  - 工作流 & 节点\ComfyUI_pytorch360convert\example_workflows\equirectangular2perspective.json
+  - 工作流 & 节点\ComfyUI_pytorch360convert\example_workflows\masked_seam_removal.json
+  - 工作流 & 节点\ComfyUI_pytorch360convert\example_workflows\split_and_merge_faces.json
+  - 工作流 & 节点\ComfyUI_pytorch360convert\example_workflows\roll_image.json
+  suggested_entry: 工作流 & 节点\Qwen360Diffusion 用文字生成沉浸式360全景世界.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p048
+- path: 自运工作流
+  title: 自运工作流
+  功能:
+  - 未归档
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 不完整
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p049
+- path: 2026.06.08-2026最新版 AI真人视频商业变现全流程教学-教程篇
+  title: 2026.06.08-2026最新版 AI真人视频商业变现全流程教学-教程篇
+  功能:
+  - 教程课包
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 教程
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p050
+- path: 2026.06.10-SCAIL-2让一张角色图，跟着视频动起来
+  title: 2026.06.10-SCAIL-2让一张角色图，跟着视频动起来
+  功能:
+  - 文生图
+  - 图生视频
+  模型:
+  - SCAIL
+  - Wan
+  model_detail: SCAIL
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - Scail-2 让角色跟着视频动起来.json
+  suggested_entry: Scail-2 让角色跟着视频动起来.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p051
+- path: 2026.06.11-音画同出！零成本AI漫剧！
+  title: 2026.06.11-音画同出！零成本AI漫剧！
+  功能:
+  - 图生视频
+  - 影视分镜
+  模型:
+  - LTX
+  model_detail: LTX 2.3
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - LTX2.3_prompt_relay图生视频工作流.json
+  suggested_entry: LTX2.3_prompt_relay图生视频工作流.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p052
+- path: 2026.06.15-影视动漫二创神器！SCAIL-2动作迁移教程
+  title: 2026.06.15-影视动漫二创神器！SCAIL-2动作迁移教程
+  功能:
+  - 视频编辑（换人/换装/动作）
+  - 影视分镜
+  模型:
+  - SCAIL
+  - Wan
+  model_detail: SCAIL
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - Scail2动作迁移-低配置长续航版.json
+  suggested_entry: Scail2动作迁移-低配置长续航版.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p053
+- path: 2026.06.29-LTX2.3 最新视频一键整合包 8G显存可用-LTX导演台 多参生视频 SCAIL2动作迁移 点开即用！
+  title: 2026.06.29-LTX2.3 最新视频一键整合包 8G显存可用-LTX导演台 多参生视频 SCAIL2动作迁移 点开即用！
+  功能:
+  - 视频编辑（换人/换装/动作）
+  - 图生视频
+  - 影视分镜
+  - 放大修复
+  - 3D/Blender/PS
+  模型:
+  - LTX
+  - SCAIL
+  - Wan
+  model_detail: LTX 2.3、SCAIL
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons:
+  - 001 - LTX23 - 图生视频.json
+  - 003 - LTX23 - 多宫格导演台.json
+  - 002 - LTX23 - 六宫格导演台.json
+  - 004 - LTX23 - MSR生视频.json
+  - 005 - LTX23 - 去字幕修复.json
+  - 006 - VIDEO - 视频插帧.json
+  - 007 - LTX23 - 导演剪辑.json
+  - 008 - SCAIL2 - 动作迁移.json
+  - 009 - SDPOS - 视频检测.json
+  - 011 - SAM3 - 视频抠图.json
+  - 010 - SDPOS - 多人检测.json
+  - 012 - SAM3 - 图像抠图.json
+  - 013 - IMAGE - 图像抠图.json
+  suggested_entry: 001 - LTX23 - 图生视频.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p054
+- path: 09.28-爆款电商模特图一键批量跟品工作流
+  title: 09.28-爆款电商模特图一键批量跟品工作流
+  功能:
+  - 图生图/编辑
+  - 产品/电商
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\电商模特换装工作流（带裁切）.json
+  - 工作流\电商跟品模特姿势套图裂变.json
+  suggested_entry: 工作流\电商跟品模特姿势套图裂变.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p055
+- path: 2026.08.04-Seedance2.5的严父！Minimax_h3来了！双加速节点工作流
+  title: 2026.08.04-Seedance2.5的严父！Minimax_h3来了！双加速节点工作流
+  功能:
+  - 图生视频
+  - 图生图/编辑
+  模型:
+  - MiniMax H3
+  - Seedance
+  model_detail: MiniMax H3、Seedance
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons:
+  - MiniMax H3全能参考工作流.json
+  - 工作流\minimax_h3_双节点加速工作流.json
+  suggested_entry: MiniMax H3全能参考工作流.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p056
+- path: 2026.07.25-Krea2+Z-image工作流！强强联合，4K直出，支持NSFW！
+  title: 2026.07.25-Krea2+Z-image工作流！强强联合，4K直出，支持NSFW！
+  功能:
+  - 文生图
+  - 放大修复
+  模型:
+  - Qwen/Z-image
+  - FLUX
+  model_detail: Z-image
+  形态: 工作流
+  老师: null
+  nsfw: true
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - Krea2+Z-Image工作流.json
+  suggested_entry: Krea2+Z-Image工作流.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p057
+- path: 2026.08.06-MiniMax H3终极整合包来了！从生图、改图到视频生成、插帧、高清放大，一套彻底打通AI视频全流程！
+  title: 2026.08.06-MiniMax H3终极整合包来了！从生图、改图到视频生成、插帧、高清放大，一套彻底打通AI视频全流程！
+  功能:
+  - 图生视频
+  - 放大修复
+  - 图生图/编辑
+  - 文生图
+  模型:
+  - MiniMax H3
+  - Qwen/Z-image
+  - FLUX
+  model_detail: Z-image、MiniMax H3
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 001-MiniMaxH3-文生视频.json
+  - 004-RIFE-视频插帧.json
+  - 002-MiniMaxH3-首尾帧生视频.json
+  - 003-MiniMaxH3-参考生视频.json
+  - 005-SeedVR2-视频高清放大.json
+  - 006-Krea2-单采+高清放大.json
+  - 007-Krea2+Z-Image-Turbo-高质量生图.json
+  - 008-Z-Image-Turbo-文生图.json
+  - 009-Klein-文生图.json
+  - 010-Klein-图片编辑.json
+  - 011-Klein-双图编辑.json
+  - 012-Klein-三图编辑.json
+  - 013-Klein-局部重绘.json
+  suggested_entry: 006-Krea2-单采+高清放大.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p058
+- path: 2026.08.08-更高的质量更短的时间！MiniMaxH3双时钟采样器4步lora超级加速
+  title: 2026.08.08-更高的质量更短的时间！MiniMaxH3双时钟采样器4步lora超级加速
+  功能:
+  - 图生视频
+  - 图生图/编辑
+  - 3D/Blender/PS
+  模型:
+  - MiniMax H3
+  model_detail: MiniMax H3
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\MiniMaxH3-双时钟采样加速Lora.json
+  suggested_entry: 工作流\MiniMaxH3-双时钟采样加速Lora.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p059
+- path: 2026.04.02-一键多角度角色
+  title: 2026.04.02-一键多角度角色
+  功能:
+  - 文生图
+  - 3D/Blender/PS
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons:
+  - 工作流\一键多角度角色.json
+  suggested_entry: 工作流\一键多角度角色.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p060
+- path: 2026.08.23-MinimaxH3-影视创作工作流集合
+  title: 2026.08.23-MinimaxH3-影视创作工作流集合
+  功能:
+  - 影视分镜
+  - 图生图/编辑
+  - 图生视频
+  - 文生图
+  模型:
+  - MiniMax H3
+  - FLUX
+  model_detail: MiniMax H3
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons:
+  - 海螺H3视频编辑-人物替换V1+.json
+  - 资料\工作流\MiniMaxH3_影视创作工作流集合.json
+  suggested_entry: 资料\工作流\MiniMaxH3_影视创作工作流集合.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p061
+- path: LTX-2.3 批量化漫剧 20宫格 直出1分钟视频
+  title: LTX-2.3 批量化漫剧 20宫格 直出1分钟视频
+  功能:
+  - 影视分镜
+  模型:
+  - LTX
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - LTX-2.3 批量化漫剧 20宫格 直出1分钟视频.json
+  suggested_entry: LTX-2.3 批量化漫剧 20宫格 直出1分钟视频.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p062
+- path: LTX2.3故事板视频生成工作流以及模型
+  title: LTX2.3故事板视频生成工作流以及模型
+  功能:
+  - 图生视频
+  - 影视分镜
+  模型:
+  - LTX
+  model_detail: LTX 2.3
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: gemma_3_12B_it.safetensors 22.7GB；ltx-2.3_text_projection_bf16.safetensors 2.2GB；LTX23_audio_vae_bf16.safetensors
+    0.3GB；LTX23_video_vae_bf16.safetensors 1.4GB；ltx-2.3-22b-ic-lora-ingredients-0.9.safetensors 1.2GB（约28GB+，仅列出部分）
+  jsons:
+  - LTX-2.3_ICLoRA_Ingredients图片参考故事板工作流.json
+  suggested_entry: LTX-2.3_ICLoRA_Ingredients图片参考故事板工作流.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p063
+- path: 01.01-Foocus+FLUX万物移除工作流
+  title: 01.01-Foocus+FLUX万物移除工作流
+  功能:
+  - 文生图
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons:
+  - 工作流\Fooocus+FLUX移除物体(复杂场景)-瑜明.json
+  - 工作流\Fooocus移除物体(普通场景)速度快-瑜明.json
+  suggested_entry: 工作流\Fooocus移除物体(普通场景)速度快-瑜明.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p064
+- path: 02.05-PS-ComfyUI免费接入
+  title: 02.05-PS-ComfyUI免费接入
+  功能:
+  - 放大修复
+  - 3D/Blender/PS
+  - 图生图/编辑
+  - 文生图
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: 【一元】FLUX-3D运营电商poster_v1.0.safetensors 0.3GB
+  jsons:
+  - 工作流\Ps局部重绘XL.json
+  - 工作流\Ps魔改离线版Comfyui基础工作流.json
+  - 工作流\Ps文生图(英文输入).json
+  - 工作流\Ps文生图(中文输入).json
+  suggested_entry: 工作流\Ps局部重绘XL.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p065
+- path: 02.10-FLUX-Redux万物可换
+  title: 02.10-FLUX-Redux万物可换
+  功能:
+  - 产品/电商
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: FLUX Redux
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons:
+  - 工作流\换装换产品电商工作流.json
+  - 工作流\万物迁移 高适配度 不挑图片 电商场景应用.json
+  suggested_entry: 工作流\换装换产品电商工作流.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates:
+  - p032
+  - p248
+  - p252
+  notes: ''
+  id: p066
+- path: 03.11-顶级换脸模型Epicrealismxl+Flux，一键全能高质感工作流
+  title: 03.11-顶级换脸模型Epicrealismxl+Flux，一键全能高质感工作流
+  功能:
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons:
+  - 工作流\Epicrealismxl+Flux换脸工作流.json
+  suggested_entry: 工作流\Epicrealismxl+Flux换脸工作流.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p067
+- path: 03.14-ACE++FFT万物迁移
+  title: 03.14-ACE++FFT万物迁移
+  功能:
+  - 产品/电商
+  - 图生图/编辑
+  - 视频编辑（换人/换装/动作）
+  模型:
+  - FLUX
+  - Wan
+  model_detail: ACE++
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: dpt_hybrid-midas-501f0c75.pt 0.5GB
+  jsons:
+  - 工作流\产品&角色360°展示.json
+  - 工作流\ACE_Plus FFT高清化.json
+  - 工作流\ACE_Plus FFT换装.json
+  suggested_entry: 工作流\ACE_Plus FFT换装.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p068
+- path: 03.12-通义万相2.1基础工作流
+  title: 03.12-通义万相2.1基础工作流
+  功能:
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: Wan2.1
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons:
+  - 工作流\通义万相图片转视频.json
+  suggested_entry: 工作流\通义万相图片转视频.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p069
+- path: 2026.06.16-本地部署无线画布，兼容所有API平台，支持Seedance2.0，支持自定义ComfyUI节点
+  title: 2026.06.16-本地部署无线画布，兼容所有API平台，支持Seedance2.0，支持自定义ComfyUI节点
+  功能:
+  - 教程课包
+  模型:
+  - Seedance
+  model_detail: Seedance
+  形态: 教程
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: InfiniteCanvas.rar 0.1GB
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p070
+- path: 03.20-kohya+flux 加速高画质写真
+  title: 03.20-kohya+flux 加速高画质写真
+  功能:
+  - LoRA/模型训练
+  - 文生图
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\全程30秒极速写真.json
+  suggested_entry: 工作流\全程30秒极速写真.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p071
+- path: 03.21-室内设计效果图精准渲染
+  title: 03.21-室内设计效果图精准渲染
+  功能:
+  - 文生图
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: FLUX Redux
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\一键生成室内设计.json
+  suggested_entry: 工作流\一键生成室内设计.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p072
+- path: 03.24 wan2.1本地部署与实用技巧
+  title: 03.24 wan2.1本地部署与实用技巧
+  功能:
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: Wan2.1
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\Wan2.1+图生视频+Lora+工作流 .json
+  - 工作流\Wan2.1+文生视频+LoRA+工作流 .json
+  suggested_entry: 工作流\Wan2.1+图生视频+Lora+工作流 .json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p073
+- path: 03.27-真人转动漫工作流
+  title: 03.27-真人转动漫工作流
+  功能:
+  - 文生图
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\真人与动漫角色合影.json
+  suggested_entry: 工作流\真人与动漫角色合影.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p074
+- path: 03.31-高清修复无损工作流
+  title: 03.31-高清修复无损工作流
+  功能:
+  - 放大修复
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\SUPIR图像高清放大细节修复.json
+  suggested_entry: 工作流\SUPIR图像高清放大细节修复.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p075
+- path: 04-09-Nunchaku加速FLUX
+  title: 04-09-Nunchaku加速FLUX
+  功能:
+  - 放大修复
+  - 图生图/编辑
+  - 文生图
+  模型:
+  - FLUX
+  model_detail: FLUX Redux
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\Flux深度控制加多LORA.json
+  - 工作流\Nunchaku-Flux-Fill重绘超级加速 .json
+  - 工作流\Nunchaku-Flux文生图工作流.json
+  - 工作流\Nunchaku-Flux深度控制加LORA超级加速.json
+  - 工作流\Nunchaku-Flux-Redux迁移超级加速.json
+  suggested_entry: 工作流\Flux深度控制加多LORA.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p076
+- path: 04.01-Gemini2.0无显存
+  title: 04.01-Gemini2.0无显存
+  功能:
+  - 文生图
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\Gemini-无显存本地运行工作流.json
+  suggested_entry: 工作流\Gemini-无显存本地运行工作流.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p077
+- path: 04.03-FLUX洗稿仿图工作流
+  title: 04.03-FLUX洗稿仿图工作流
+  功能:
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\小红书 抖音 快手 仿稿洗稿工作流.json
+  suggested_entry: 工作流\小红书 抖音 快手 仿稿洗稿工作流.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p078
+- path: 04.07-wan2.1 tile lora视频修复
+  title: 04.07-wan2.1 tile lora视频修复
+  功能:
+  - 放大修复
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: Wan2.1
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\通义万相WAN2.1视频转视频修复.json
+  suggested_entry: 工作流\通义万相WAN2.1视频转视频修复.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates:
+  - p243
+  notes: ''
+  id: p079
+- path: 04.11-MimicMotion 照片转跳舞视频教程，照片一键AI转视频
+  title: 04.11-MimicMotion 照片转跳舞视频教程，照片一键AI转视频
+  功能:
+  - 图生视频
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\MimicMotion 上传图片生成跳舞 图生视频 图片跳舞 (1).json
+  suggested_entry: 工作流\MimicMotion 上传图片生成跳舞 图生视频 图片跳舞 (1).json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p080
+- path: 04.17-最强开源免费数字人 Sonic，说话 唱歌 Rap 样样精通!
+  title: 04.17-最强开源免费数字人 Sonic，说话 唱歌 Rap 样样精通!
+  功能:
+  - 数字人/口播
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\Sonic数字人.json
+  suggested_entry: 工作流\Sonic数字人.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p081
+- path: 04.18-AIGC动画制作
+  title: 04.18-AIGC动画制作
+  功能:
+  - 图生视频
+  - 图生图/编辑
+  模型:
+  - Wan
+  model_detail: Wan2.1
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\AI仿图工作流.json
+  - 工作流\Wan2.1+图生视频工作流 .json
+  suggested_entry: 工作流\AI仿图工作流.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p082
+- path: 04.21新作DiffuEraser：用于视频补全修复，去水印、去字幕、去除指定物体 (附工作流+模型)
+  title: 04.21新作DiffuEraser：用于视频补全修复，去水印、去字幕、去除指定物体 (附工作流+模型)
+  功能:
+  - 放大修复
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\视频移除物体_人物_字幕.json
+  suggested_entry: 工作流\视频移除物体_人物_字幕.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p083
+- path: 04.23-Framepack基础工作流
+  title: 04.23-Framepack基础工作流
+  功能:
+  - 文生图
+  模型:
+  - Framepack
+  model_detail: Framepack
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\FramePack 60s视频时长工作流-分块解码.json
+  suggested_entry: 工作流\FramePack 60s视频时长工作流-分块解码.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p084
+- path: 04.25Flux ControlNet V2 升级！五大控图模式，效果更强！
+  title: 04.25Flux ControlNet V2 升级！五大控图模式，效果更强！
+  功能:
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\CN  Union-Pro-2.0 控图工作流.json
+  suggested_entry: 工作流\CN  Union-Pro-2.0 控图工作流.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates:
+  - p247
+  notes: ''
+  id: p085
+- path: 04.27首饰产品精修！超强工作流分享~ 饰品金属电商精修！
+  title: 04.27首饰产品精修！超强工作流分享~ 饰品金属电商精修！
+  功能:
+  - 产品/电商
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\产品精修工作流-首饰.珠宝.金属.黄金.戒指.项链.银饰品.json
+  suggested_entry: 工作流\产品精修工作流-首饰.珠宝.金属.黄金.戒指.项链.银饰品.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p086
+- path: 04.28-AI一键换背景，再也不怕刁钻的甲方了！铁打的产品流水的背景，美工的小伙伴快用起来！
+  title: 04.28-AI一键换背景，再也不怕刁钻的甲方了！铁打的产品流水的背景，美工的小伙伴快用起来！
+  功能:
+  - 产品/电商
+  - 图生图/编辑
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\电商产品换背景V5+ICLight保留产品文字.json
+  suggested_entry: 工作流\电商产品换背景V5+ICLight保留产品文字.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p087
+- path: 05.06-Framepack首位帧
+  title: 05.06-Framepack首位帧
+  功能:
+  - 图生视频
+  模型:
+  - Framepack
+  model_detail: Framepack
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\Framepack首尾帧动画.json
+  suggested_entry: 工作流\Framepack首尾帧动画.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p088
+- path: 05.11-从单图到多副本，探索 AI 在人像生成领域的应用，ComfyUI将一张图衍生成多张一致性图像！
+  title: 05.11-从单图到多副本，探索 AI 在人像生成领域的应用，ComfyUI将一张图衍生成多张一致性图像！
+  功能:
+  - 文生图
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: FLUX Redux
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\人物一致性.json
+  suggested_entry: 工作流\人物一致性.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p089
+- path: 05.13-新神器 ICEdit：主体一致  图像转绘、编辑、移除全搞定！告别复杂操作，实现惊艳效果 简单高效！本地部署显著降低使用成本！
+  title: 05.13-新神器 ICEdit：主体一致  图像转绘、编辑、移除全搞定！告别复杂操作，实现惊艳效果 简单高效！本地部署显著降低使用成本！
+  功能:
+  - 图生图/编辑
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\新神器_ICEdit：本地P图.json
+  suggested_entry: 工作流\新神器_ICEdit：本地P图.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p090
+- path: 05.15-人物一致性 姿势随心变
+  title: 05.15-人物一致性 姿势随心变
+  功能:
+  - 文生图
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\一张图生成多动作(保持服装一致性).json
+  suggested_entry: 工作流\一张图生成多动作(保持服装一致性).json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p091
+- path: 05.17-GPT-4o定制版的手办形象！
+  title: 05.17-GPT-4o定制版的手办形象！
+  功能:
+  - 文生图
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: FLUX Redux
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\照片转GPT-Q版盲盒手办.json
+  suggested_entry: 工作流\照片转GPT-Q版盲盒手办.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p092
+- path: 05.23-ComfyUI 终极生产力，你的PS休假通知！AI人像一键精修，批量修图，生产力瞬间拉满，PS看了都沉默！
+  title: 05.23-ComfyUI 终极生产力，你的PS休假通知！AI人像一键精修，批量修图，生产力瞬间拉满，PS看了都沉默！
+  功能:
+  - 文生图
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\人像一键精修(生产力).json
+  suggested_entry: 工作流\人像一键精修(生产力).json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p093
+- path: 06.04-AI固定角色+精准大动态姿势生成技巧
+  title: 06.04-AI固定角色+精准大动态姿势生成技巧
+  功能:
+  - 文生图
+  - 图生图/编辑
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\动漫文生图工作流.json
+  suggested_entry: 工作流\动漫文生图工作流.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p094
+- path: 06.12-离谱！连视频能P啦 还有什么AI做不到的？ Wan VACE 14B开源 扩充电影镜头！
+  title: 06.12-离谱！连视频能P啦 还有什么AI做不到的？ Wan VACE 14B开源 扩充电影镜头！
+  功能:
+  - 视频编辑（换人/换装/动作）
+  - 图生视频
+  - 影视分镜
+  模型:
+  - Wan
+  model_detail: Wan2.1、Wan VACE
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\Wan2.1 VACE视频镜头扩展.json
+  - 节点\ComfyUI-WanVideoWrapper\configs\transformer_config_i2v.json
+  - 节点\ComfyUI-WanVideoWrapper\example_workflows\wanvideo_1_3B_ReCamMaster_example_01.json
+  - 节点\ComfyUI-WanVideoWrapper\example_workflows\wanvideo_1_3B_control_lora_example_01.json
+  - 节点\ComfyUI-WanVideoWrapper\example_workflows\wanvideo_480p_I2V_endframe_example_01.json
+  - 节点\ComfyUI-WanVideoWrapper\example_workflows\wanvideo_1_3B_VACE_examples_03.json
+  - 节点\ComfyUI-WanVideoWrapper\example_workflows\wanvideo_480p_I2V_example_02.json
+  - 节点\ComfyUI-WanVideoWrapper\example_workflows\wanvideo_FLF2V_720P_example_01.json
+  - 节点\ComfyUI-WanVideoWrapper\example_workflows\wanvideo_ATI_testing_01.json
+  - 节点\ComfyUI-WanVideoWrapper\example_workflows\wanvideo_flowedit_I2V_example_01.json
+  - 节点\ComfyUI-WanVideoWrapper\example_workflows\wanvideo_Fun_control_camera_example_01.json
+  - 节点\ComfyUI-WanVideoWrapper\example_workflows\wanvideo_Fun_control_example_01.json
+  - 节点\ComfyUI-WanVideoWrapper\example_workflows\wanvideo_I2V_FantasyTalking_example_01.json
+  - 节点\ComfyUI-WanVideoWrapper\example_workflows\wanvideo_long_T2V_example_01.json
+  - 节点\ComfyUI-WanVideoWrapper\example_workflows\wanvideo_phantom_subject2vid_example_01.json
+  - 节点\ComfyUI-WanVideoWrapper\example_workflows\wanvideo_skyreels_diffusion_forcing_extension_example_01.json
+  - 节点\ComfyUI-WanVideoWrapper\example_workflows\wanvideo_skyreels_a2_example_01.json
+  - 节点\ComfyUI-WanVideoWrapper\example_workflows\wanvideo_T2V_example_02.json
+  - 节点\ComfyUI-WanVideoWrapper\example_workflows\wanvideo_vid2vid_example_01.json
+  - 节点\ComfyUI-WanVideoWrapper\recammaster\recam_extrinsics.json
+  suggested_entry: 工作流\Wan2.1 VACE视频镜头扩展.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p095
+- path: 06.19-Wan FusionX 极致电影级AI视频生成效果，史诗级电影画质，安装以及参数调整完整指南！
+  title: 06.19-Wan FusionX 极致电影级AI视频生成效果，史诗级电影画质，安装以及参数调整完整指南！
+  功能:
+  - 图生视频
+  - 影视分镜
+  模型:
+  - Wan
+  model_detail: Wan FusionX
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\Wan FusionX 图生视频.json
+  - 工作流\Wan FusionX 文生视频.json
+  - 工作流\Wan FusionX-大合集.json
+  - 工作流\Wan Phantom FusionX 图生视频.json
+  suggested_entry: 工作流\Wan FusionX-大合集.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates:
+  - p164
+  notes: ''
+  id: p096
+- path: 06.28-Flux.1 Kontext Dev 开源！ComfyUI 迎来革命性更新，模型方法及经验分享
+  title: 06.28-Flux.1 Kontext Dev 开源！ComfyUI 迎来革命性更新，模型方法及经验分享
+  功能:
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: FLUX Kontext
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons:
+  - 工作流\Flux Kontext 工作流.json
+  suggested_entry: 工作流\Flux Kontext 工作流.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates:
+  - p099
+  - p253
+  - p258
+  notes: ''
+  id: p097
+- path: 07.22-LightX2V助力Wan2.1，引爆多模态AI视频高效生产力，4步生成视频深度剖析与应用
+  title: 07.22-LightX2V助力Wan2.1，引爆多模态AI视频高效生产力，4步生成视频深度剖析与应用
+  功能:
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: Wan2.1
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: Wan21_T2V_14B_lightx2v_cfg_step_distill_lora_rank32.safetensors 0.3GB
+  jsons:
+  - 工作流&模型\Lightx2v加速高运动高质量版图生视频.json
+  suggested_entry: 工作流&模型\Lightx2v加速高运动高质量版图生视频.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p098
+- path: 07.25-Flux Kontext LoRA让风格转绘成就个性创作
+  title: 07.25-Flux Kontext LoRA让风格转绘成就个性创作
+  功能:
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: FLUX Kontext
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: etching_print_v3-4-850.safetensors 0.2GB；F.1Kontext_万能信息移除去logo水印去字去人去物_v1.0.safetensors 0.3GB；fluffy-kontext-lora.safetensors
+    0.3GB；非遗剪纸F.1_Kontext_kontext可编辑V2.safetensors 0.1GB；幻象绘影万物毛毡-FeltKontextLoRA.safetensors 0.2GB；kontext-赛博机器人变身_V1.safetensors
+    0.2GB；Kontext-吉卜力风格转绘_V1.safetensors 0.3GB；萌熊Bear_胡桃木风格_KONTEXT_胡桃木风格_KONTEXT.safetensors 0.3GB（约2GB+，仅列出部分）
+  jsons:
+  - 工作流\Kontext 风格转换.json
+  suggested_entry: 工作流\Kontext 风格转换.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates:
+  - p097
+  - p253
+  - p258
+  - p264
+  notes: ''
+  id: p099
+- path: 07.29-万相2.2重磅登场：超越Sora的开源AI视频生成模型，4K高分辨率、多模态创新将引领行业变革
+  title: 07.29-万相2.2重磅登场：超越Sora的开源AI视频生成模型，4K高分辨率、多模态创新将引领行业变革
+  功能:
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 官方工作流\video_wan2_2_5B_ti2v.json
+  - 官方工作流\video_wan2_2_14B_i2v.json
+  - 官方工作流\video_wan2_2_14B_t2v.json
+  suggested_entry: 官方工作流\video_wan2_2_5B_ti2v.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p100
+- path: 07.31-Kontext转绘的100种应用工作流分享：从痛点到解决方案
+  title: 07.31-Kontext转绘的100种应用工作流分享：从痛点到解决方案
+  功能:
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: FLUX Kontext
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\Kontext 100种风格转绘.json
+  suggested_entry: 工作流\Kontext 100种风格转绘.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p101
+- path: 08.04-终于不用再改稿，最懂甲方的AI出现了
+  title: 08.04-终于不用再改稿，最懂甲方的AI出现了
+  功能:
+  - 产品/电商
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: FLUX Kontext
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\电商产品换背景V5+ICLight保留产品文字.json
+  - 工作流\Kontext 产品融合场景.json
+  - 工作流\Kontext 100种风格转绘.json
+  suggested_entry: 工作流\Kontext 产品融合场景.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p102
+- path: 08.07- AI图生视频流量密码！掌握万相工作流，任意图片一键变爆款视频
+  title: 08.07- AI图生视频流量密码！掌握万相工作流，任意图片一键变爆款视频
+  功能:
+  - 图生视频
+  - 文生图
+  模型:
+  - Wan
+  - FLUX
+  model_detail: Wan2.1
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\Flux.1 文生图.json
+  - 工作流\Wan2.1 Fusion X 图生视频.json
+  suggested_entry: 工作流\Flux.1 文生图.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p103
+- path: 08.08-一场AI设计的“文字革命”，为何Qwen-Image是“天选之子”？
+  title: 08.08-一场AI设计的“文字革命”，为何Qwen-Image是“天选之子”？
+  功能:
+  - 文生图
+  模型:
+  - Qwen/Z-image
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\image_qwen_image.json
+  suggested_entry: 工作流\image_qwen_image.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p104
+- path: 08.18-哪吒大闹东海接藕重生
+  title: 08.18-哪吒大闹东海接藕重生
+  功能:
+  - 图生视频
+  - 文生图
+  模型:
+  - Wan
+  model_detail: Wan2.2
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 用到工作流\通义千问-文生图.json
+  - 用到工作流\Wan2.2-图生视频.json
+  suggested_entry: 用到工作流\通义千问-文生图.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p105
+- path: 08.20-1分钟用AI做出百万点赞的花瓣飞沙 消散特效！
+  title: 08.20-1分钟用AI做出百万点赞的花瓣飞沙 消散特效！
+  功能:
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: Wan2.1
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: 消失wan2.1万相图生视40_消失wan2.1万相图生视40.safetensors 0.3GB
+  jsons:
+  - 工作流\Wan2.1角色消散效果.json
+  suggested_entry: 工作流\Wan2.1角色消散效果.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p106
+- path: 08.23-电商模特摆拍制造厂
+  title: 08.23-电商模特摆拍制造厂
+  功能:
+  - 视频编辑（换人/换装/动作）
+  - 图生视频
+  - 产品/电商
+  - 图生图/编辑
+  模型:
+  - Wan
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\电商换装工作流.json
+  - 工作流\电商模特摆拍制造厂_V1.0.json
+  - 工作流\服装模特视频生成工作流.json
+  suggested_entry: 工作流\电商模特摆拍制造厂_V1.0.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p107
+- path: 08.26-电商首图&抠图生产力
+  title: 08.26-电商首图&抠图生产力
+  功能:
+  - 产品/电商
+  - 图生图/编辑
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\电商图生产力.json
+  suggested_entry: 工作流\电商图生产力.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p108
+- path: 09.01-Qwen-ControlNet让传统模型瞬间过时
+  title: 09.01-Qwen-ControlNet让传统模型瞬间过时
+  功能:
+  - 图生图/编辑
+  模型:
+  - Qwen/Z-image
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\Qwen-Image CN-Union 控制网 (四合1).json
+  suggested_entry: 工作流\Qwen-Image CN-Union 控制网 (四合1).json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates:
+  - p287
+  notes: ''
+  id: p109
+- path: 09.03-央视《逢敌必亮剑》AI视频合成：核心思路深度拆解
+  title: 09.03-央视《逢敌必亮剑》AI视频合成：核心思路深度拆解
+  功能:
+  - 数字人/口播
+  模型:
+  - Wan
+  model_detail: Wan2.1
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\数字人Multitalk超越闭源的数字人.json
+  - 工作流\万物迁移.json
+  - 工作流\Wan2.1角色消散效果.json
+  suggested_entry: 工作流\万物迁移.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p110
+- path: 09.04-为什么Nano Banana是当下最值得掌握的AI技能？
+  title: 09.04-为什么Nano Banana是当下最值得掌握的AI技能？
+  功能:
+  - 教程课包
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 教程
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p111
+- path: 09.09-产品光影融合
+  title: 09.09-产品光影融合
+  功能:
+  - 产品/电商
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: FLUX Kontext
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\Flux Kontext 产品光影融合工作流.json
+  suggested_entry: 工作流\Flux Kontext 产品光影融合工作流.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p112
+- path: 09.15-Wan2.2 Fun-VACE 动态生成三合一，首尾帧+动态参考+角色替换！全方位满足动态需求！
+  title: 09.15-Wan2.2 Fun-VACE 动态生成三合一，首尾帧+动态参考+角色替换！全方位满足动态需求！
+  功能:
+  - 视频编辑（换人/换装/动作）
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: Wan2.2、Wan VACE
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\Wan2.2 VACE 首尾帧+动态参考+角色替换.json
+  suggested_entry: 工作流\Wan2.2 VACE 首尾帧+动态参考+角色替换.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates:
+  - p180
+  notes: ''
+  id: p113
+- path: 10.10-别人用AI做详情页，为什么效果比你好10倍？
+  title: 10.10-别人用AI做详情页，为什么效果比你好10倍？
+  功能:
+  - 产品/电商
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 教程
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p114
+- path: 10.15-AI 免费拍电影！0 基础 0 成本，全流程详细教程（剧本+动画+配音+剪辑）
+  title: 10.15-AI 免费拍电影！0 基础 0 成本，全流程详细教程（剧本+动画+配音+剪辑）
+  功能:
+  - 影视分镜
+  模型:
+  - Wan
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\静帧画面工作流.json
+  - 工作流\分镜转视频.json
+  suggested_entry: 工作流\分镜转视频.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p115
+- path: 10.20-Wan 2.5-Preview 多感官叙事 想象声色俱全 一音入画 声动万相
+  title: 10.20-Wan 2.5-Preview 多感官叙事 想象声色俱全 一音入画 声动万相
+  功能:
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: Wan2.2、Wan 2.5
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\Wan2.2文生视频KJ版.json
+  suggested_entry: 工作流\Wan2.2文生视频KJ版.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p116
+- path: 11.01-零基础用AI制作丝滑跳舞视频
+  title: 11.01-零基础用AI制作丝滑跳舞视频
+  功能:
+  - 视频编辑（换人/换装/动作）
+  模型:
+  - Wan
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons:
+  - 工作流\Animate美女图片跳舞.json
+  - 工作流\Animate人物姿态迁移.json
+  suggested_entry: 工作流\Animate美女图片跳舞.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p117
+- path: 10.29-Ai视频图文视频素材
+  title: 10.29-Ai视频图文视频素材
+  功能:
+  - 教程课包
+  - 影视分镜
+  - 提示词/智能体
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 资料
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p118
+- path: 11.03-道友们今天给大家表演个水上飘
+  title: 11.03-道友们今天给大家表演个水上飘
+  功能:
+  - 文生图
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\静帧画面工作流.json
+  suggested_entry: 工作流\静帧画面工作流.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p119
+- path: 11.08-东方绮梦玄幻录-AI视频首尾帧运镜提示词系列
+  title: 11.08-东方绮梦玄幻录-AI视频首尾帧运镜提示词系列
+  功能:
+  - 图生视频
+  - 影视分镜
+  - 提示词/智能体
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 资料
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p120
+- path: 11.10-最强来源视频编辑模型wan2.2-Animate，免费体验方法与使用指南，还不赶快试一试！
+  title: 11.10-最强来源视频编辑模型wan2.2-Animate，免费体验方法与使用指南，还不赶快试一试！
+  功能:
+  - 视频编辑（换人/换装/动作）
+  - 图生图/编辑
+  模型:
+  - Wan
+  model_detail: Wan2.2
+  形态: 教程
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 1
+  duplicate_candidates:
+  - p018
+  - p019
+  - p137
+  notes: ''
+  id: p121
+- path: 11.12-超实用！想轻松实现图生视频？跟着这个图生视频保姆级教程就对了！
+  title: 11.12-超实用！想轻松实现图生视频？跟着这个图生视频保姆级教程就对了！
+  功能:
+  - 图生视频
+  - 教程课包
+  模型:
+  - Wan
+  model_detail: Wan2.2
+  形态: 教程
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 2
+  duplicate_candidates: []
+  notes: ''
+  id: p122
+- path: 11.27阿里造相Z-image来了，16G轻松拿捏，6B参数模型吊打FLUX 2 ？
+  title: 11.27阿里造相Z-image来了，16G轻松拿捏，6B参数模型吊打FLUX 2 ？
+  功能:
+  - 文生图
+  模型:
+  - Qwen/Z-image
+  - FLUX
+  model_detail: Z-image
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: z_image_turbo_bf16.safetensors 11.5GB；qwen_3_4b.safetensors 7.5GB；z_image_turbo_ae.safetensors 0.3GB（约19GB+，仅列出部分）
+  jsons:
+  - 工作流\Z-Image-Turbo 8步出图 .json
+  - Z-Image本地部署包\Z-Image工作流\Z-Image-Turbo 8步出图 .json
+  suggested_entry: 工作流\Z-Image-Turbo 8步出图 .json
+  suggested_entry_unverified: true
+  url_count: 2
+  duplicate_candidates: []
+  notes: ''
+  id: p123
+- path: 11.19-终于等到了！SeedVR2-2.5.1 完美优化：高清放大+极速体验，低配党的胜利
+  title: 11.19-终于等到了！SeedVR2-2.5.1 完美优化：高清放大+极速体验，低配党的胜利
+  功能:
+  - 放大修复
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\▶SeedVR2无损高清放大.json
+  suggested_entry: 工作流\▶SeedVR2无损高清放大.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p124
+- path: 12.03-zimage-LoRA训练完全指南，从数据准备到参数调优的全流程实战
+  title: 12.03-zimage-LoRA训练完全指南，从数据准备到参数调优的全流程实战
+  功能:
+  - LoRA/模型训练
+  - 文生图
+  模型:
+  - Qwen/Z-image
+  model_detail: Z-image
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 测试工作流\Z-Image-Turbo 8步出图 .json
+  suggested_entry: 测试工作流\Z-Image-Turbo 8步出图 .json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates:
+  - p207
+  notes: ''
+  id: p125
+- path: 12.15-WAN2.2-DaSiWa动漫图生视频模型实测CG2.5D不变脸
+  title: 12.15-WAN2.2-DaSiWa动漫图生视频模型实测CG2.5D不变脸
+  功能:
+  - 图生视频
+  - 节点包/安装包
+  模型:
+  - Wan
+  - Qwen/Z-image
+  model_detail: Wan2.2
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: Wan2.2-Fun-A14B-InP-high-noise-MPS.safetensors 0.8GB；Wan2.2-Fun-A14B-InP-low-noise-HPS2.1.safetensors
+    0.8GB；lightx2v_I2V_14B_480p_cfg_step_distill_rank256_bf16.safetensors 2.7GB；umt5_xxl_fp16.safetensors 10.6GB；wan2.2_i2v_A14b_high_noise_scaled_fp8_e4m3_lightx2v_4step_comfyui.safetensors
+    14.0GB；wan22I2VLLSDasiwaNm.low.safetensors 13.5GB；wan_2.1_vae.safetensors 0.2GB（约43GB+，仅列出部分）
+  jsons:
+  - 工作流\DaSiWa-Wan2.2图生视频流-支持单图&双图.json
+  - 位置放在custom_nodes\ComfyUI-PainterI2V\对比测试工作流2025-11-9.json
+  - 位置放在custom_nodes\ComfyUI-PainterI2V\workflows.json
+  - 位置放在custom_nodes\ComfyUI-Wan22FMLF\example_workflows\Long video + segmented prompt words.json
+  - 位置放在custom_nodes\ComfyUI-Wan22FMLF\example_workflows\Wan22FMLF-1109update.json
+  - 位置放在custom_nodes\ComfyUI-Wan22FMLF\example_workflows\长视频-SVI-shot+三图（Long Video Service with Unlimited 3-Image Continuation）.json
+  suggested_entry: 工作流\DaSiWa-Wan2.2图生视频流-支持单图&双图.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p126
+- path: 12.22-AI视频镜头控制完整教程 从随机抽卡到精准控制 把好莱坞导演的运镜技巧拆解成了万能公式 建议收藏
+  title: 12.22-AI视频镜头控制完整教程 从随机抽卡到精准控制 把好莱坞导演的运镜技巧拆解成了万能公式 建议收藏
+  功能:
+  - 影视分镜
+  - 提示词/智能体
+  模型:
+  - Wan
+  - Seedance
+  model_detail: ''
+  形态: 教程
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 2
+  duplicate_candidates: []
+  notes: ''
+  id: p127
+- path: 12.26-驾驭AI视频生成 攻克角色一致性与镜头连贯性的核心挑战 思路和拆解探讨分享
+  title: 12.26-驾驭AI视频生成 攻克角色一致性与镜头连贯性的核心挑战 思路和拆解探讨分享
+  功能:
+  - 图生视频
+  - 影视分镜
+  - 提示词/智能体
+  模型:
+  - Seedance
+  model_detail: ''
+  形态: 教程
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 2
+  duplicate_candidates: []
+  notes: ''
+  id: p128
+- path: 2026.01.04-一键复刻美女小姐姐跳舞SCAILGGUF 低功耗方案从插件到模型全打包
+  title: 2026.01.04-一键复刻美女小姐姐跳舞SCAILGGUF 低功耗方案从插件到模型全打包
+  功能:
+  - 视频编辑（换人/换装/动作）
+  - 节点包/安装包
+  模型:
+  - SCAIL
+  - Wan
+  model_detail: SCAIL
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: clip_vision_h.safetensors 1.2GB；clip_vision_h_fp8_e4m3fn.safetensors 0.6GB；vitpose-l-wholebody.onnx 1.1GB；yolov10m.onnx
+    0.1GB；umt5-xxl-enc-fp8_e4m3fn.safetensors 6.3GB；wan_2.1_vae.safetensors 0.2GB；Wan21-14B-SCAIL-preview_comfy-Q3_K_S.gguf
+    7.4GB；Wan21-14B-SCAIL-preview_fp8_e4m3fn_scaled_KJ.safetensors 15.3GB（约32GB+，仅列出部分）
+  jsons:
+  - SCAIL动作迁移低显存工作流部署文件\① SCAIL动作迁移低显存工作流\SCAIL动作迁移低显存工作流GGUF.json
+  - SCAIL动作迁移低显存工作流部署文件\② 工作流所用到的插件\所用到的插件包（把里面文件夹放到custom_nodes文件夹内）\ComfyUI-KJNodes\custom_dimensions_example.json
+  - SCAIL动作迁移低显存工作流部署文件\② 工作流所用到的插件\所用到的插件包（把里面文件夹放到custom_nodes文件夹内）\ComfyUI_essentials\workflow_all_nodes.json
+  suggested_entry: SCAIL动作迁移低显存工作流部署文件\② 工作流所用到的插件\所用到的插件包（把里面文件夹放到custom_nodes文件夹内）\ComfyUI-KJNodes\custom_dimensions_example.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p129
+- path: 2026.01.08-Qwen Edit 2509一键重新打光，画面秒变大片质感！
+  title: 2026.01.08-Qwen Edit 2509一键重新打光，画面秒变大片质感！
+  功能:
+  - 图生图/编辑
+  - 影视分镜
+  - 放大修复
+  模型:
+  - Qwen/Z-image
+  model_detail: Qwen Edit 2509
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\Qwen Edit 2509 重新打光.json
+  suggested_entry: 工作流\Qwen Edit 2509 重新打光.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates:
+  - p030
+  - p171
+  - p187
+  - p192
+  notes: ''
+  id: p130
+- path: 2026.01.15-Qwen-Image-Edit-2511-Multiple-Angles LoRA：多角度AI图像生成完全指南
+  title: 2026.01.15-Qwen-Image-Edit-2511-Multiple-Angles LoRA：多角度AI图像生成完全指南
+  功能:
+  - 文生图
+  - 3D/Blender/PS
+  模型:
+  - Qwen/Z-image
+  model_detail: Qwen Edit2511
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: qwen-image-edit-2511-multiple-angles-lora.safetensors 0.3GB
+  jsons:
+  - 工作流\Qwen Edit2511 智能多角度生成.json
+  - 节点&LoRA\ComfyUI-qwenmultiangle-master\tsconfig.json
+  - 节点&LoRA\ComfyUI-qwenmultiangle-master\workflow\image_qwen_image_edit_2511_multiangle_camera.json
+  suggested_entry: 工作流\Qwen Edit2511 智能多角度生成.json
+  suggested_entry_unverified: true
+  url_count: 2
+  duplicate_candidates:
+  - p171
+  notes: ''
+  id: p131
+- path: 2026.01.16-Flux2 Klein 强行“夺舍” Qwen Zimage？生图+编辑双修，4步神速出片？
+  title: 2026.01.16-Flux2 Klein 强行“夺舍” Qwen Zimage？生图+编辑双修，4步神速出片？
+  功能:
+  - 图生图/编辑
+  - 文生图
+  模型:
+  - Qwen/Z-image
+  - FLUX
+  model_detail: Z-image
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\Flux2.Klein单图+双图编辑.json
+  - 工作流\Flux2.Klein文生图.json
+  suggested_entry: 工作流\Flux2.Klein文生图.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p132
+- path: 2026.01.23-1分钟学会6个AI电影级运镜
+  title: 2026.01.23-1分钟学会6个AI电影级运镜
+  功能:
+  - 影视分镜
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 教程
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p133
+- path: 2026.01.26-Gemini+Nano Banana Pro教你25宫格连贯分镜，1分钟短剧轻松搞定
+  title: 2026.01.26-Gemini+Nano Banana Pro教你25宫格连贯分镜，1分钟短剧轻松搞定
+  功能:
+  - 影视分镜
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 教程
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p134
+- path: 2026.02.24-即梦seedance 2.0制作摇香舞ai视频，实操详细教程来啦！
+  title: 2026.02.24-即梦seedance 2.0制作摇香舞ai视频，实操详细教程来啦！
+  功能:
+  - 教程课包
+  模型:
+  - Seedance
+  model_detail: Seedance
+  形态: 教程
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 3
+  duplicate_candidates: []
+  notes: ''
+  id: p135
+- path: 2026.03.03-一键生成 你的专属动态剧 —首发上线  真人适配  角色·音色·分镜·台词·视频 全自定义  一键直出成片 最低12G显存运行
+  title: 2026.03.03-一键生成 你的专属动态剧 —首发上线  真人适配  角色·音色·分镜·台词·视频 全自定义  一键直出成片 最低12G显存运行
+  功能:
+  - 影视分镜
+  - 数字人/口播
+  模型:
+  - Qwen/Z-image
+  - FLUX
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: model.safetensors 1.7GB；model.safetensors 0.6GB；model.safetensors 1.7GB；model.safetensors 0.6GB；model.safetensors
+    3.6GB；model.safetensors 0.6GB；model.safetensors 3.6GB；model.safetensors 0.6GB（约13GB+，仅列出部分）
+  jsons:
+  - 工作流\半手动版 _ 动态漫自定义角色 _ 音色 _ 分镜 _ 台词 _ 视频.json
+  suggested_entry: 工作流\半手动版 _ 动态漫自定义角色 _ 音色 _ 分镜 _ 台词 _ 视频.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p136
+- path: 2026.03.6-Wan2.2 Animate助力二创，精准人物替换超神！
+  title: 2026.03.6-Wan2.2 Animate助力二创，精准人物替换超神！
+  功能:
+  - 视频编辑（换人/换装/动作）
+  模型:
+  - Wan
+  model_detail: Wan2.2 Animate、Wan2.2
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\Wan2.2 Animate 人物替换 精准替换 二创首选.json
+  suggested_entry: 工作流\Wan2.2 Animate 人物替换 精准替换 二创首选.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates:
+  - p018
+  - p019
+  - p023
+  - p121
+  notes: ''
+  id: p137
+- path: 2026.03.09-NSFW长视频制作，最佳模型和工作流来啦
+  title: 2026.03.09-NSFW长视频制作，最佳模型和工作流来啦
+  功能:
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: Wan2.2
+  形态: 工作流
+  老师: null
+  nsfw: true
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\Wan2.2_SVI_长视频生成_NSFW.json
+  suggested_entry: 工作流\Wan2.2_SVI_长视频生成_NSFW.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates:
+  - p227
+  notes: ''
+  id: p138
+- path: 2026.03.11-Qwen - Edit - 2511无限扩图，打破图片尺寸限制！
+  title: 2026.03.11-Qwen - Edit - 2511无限扩图，打破图片尺寸限制！
+  功能:
+  - 图生图/编辑
+  - 3D/Blender/PS
+  模型:
+  - Qwen/Z-image
+  - FLUX
+  model_detail: FLUX Kontext、Qwen Edit-2511
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\Qwen Edit-2511 无限扩图.json
+  suggested_entry: 工作流\Qwen Edit-2511 无限扩图.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates:
+  - p030
+  - p171
+  - p187
+  - p192
+  notes: ''
+  id: p139
+- path: 2026.03.12-AI漫剧角色三视图
+  title: 2026.03.12-AI漫剧角色三视图
+  功能:
+  - 影视分镜
+  - 3D/Blender/PS
+  模型:
+  - Qwen/Z-image
+  model_detail: Z-image、Qwen Edit 2511
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\Qwen Edit 2511 角色三视图+3D建模.json
+  - 工作流\Z-Image-Turbo  AI 漫剧角色三视图.json
+  suggested_entry: 工作流\Qwen Edit 2511 角色三视图+3D建模.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p140
+- path: 2026.03.14-Qwen-TTS配音+InfiniteTalk 数字人
+  title: 2026.03.14-Qwen-TTS配音+InfiniteTalk 数字人
+  功能:
+  - 数字人/口播
+  - 图生视频
+  模型:
+  - Qwen/Z-image
+  - Wan
+  model_detail: InfiniteTalk
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\InfiniteTalk 数字人I2V.json
+  - 工作流\InfiniteTalk 数字人V2V.json
+  - 工作流\Qwen-TTS 单人配音.json
+  - 工作流\Qwen-TTS 多人配音.json
+  suggested_entry: 工作流\InfiniteTalk 数字人I2V.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates:
+  - p195
+  notes: ''
+  id: p141
+- path: 2026.03.30-没想到 用 AI 做 PPT 竟然如此简单 职场高效人士的标配
+  title: 2026.03.30-没想到 用 AI 做 PPT 竟然如此简单 职场高效人士的标配
+  功能:
+  - 教程课包
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 教程
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p142
+- path: 2026.04.08-只会打洲打瓦，不如学做AI动画 同样上瘾，还能赚到钱！
+  title: 2026.04.08-只会打洲打瓦，不如学做AI动画 同样上瘾，还能赚到钱！
+  功能:
+  - 教程课包
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 教程
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p143
+- path: 2026.04.09-只需输入一张图片即可生成3D模型，可以直接导入到3D软件，添加材质贴图，并展示成品效果
+  title: 2026.04.09-只需输入一张图片即可生成3D模型，可以直接导入到3D软件，添加材质贴图，并展示成品效果
+  功能:
+  - 3D/Blender/PS
+  模型:
+  - Qwen/Z-image
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\混元3D建模.json
+  suggested_entry: 工作流\混元3D建模.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p144
+- path: 2026.04.14-盲测第一！阿里刚刚放出最强视频模型？HappyHorse到底有多猛
+  title: 2026.04.14-盲测第一！阿里刚刚放出最强视频模型？HappyHorse到底有多猛
+  功能:
+  - 教程课包
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 教程
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p145
+- path: 2026.04.23AI换装跳舞
+  title: 2026.04.23AI换装跳舞
+  功能:
+  - 图生图/编辑
+  - 视频编辑（换人/换装/动作）
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 教程
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p146
+- path: 2026.05.13-LTX 2.3-Singularity 图生视频终于能控制分镜了？这个开源 LoRA 有点东西
+  title: 2026.05.13-LTX 2.3-Singularity 图生视频终于能控制分镜了？这个开源 LoRA 有点东西
+  功能:
+  - 图生视频
+  - 影视分镜
+  模型:
+  - LTX
+  model_detail: LTX 2.3
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\LTX-2.3 Singularity(图生视频_首尾帧）.json
+  suggested_entry: 工作流\LTX-2.3 Singularity(图生视频_首尾帧）.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p147
+- path: 2026.05.09-超级王炸(低显存电脑福音)-肥猴分段队列工作流(自动拼接长视频)8G显存也能跑    NSFW神级插件
+  title: 2026.05.09-超级王炸(低显存电脑福音)-肥猴分段队列工作流(自动拼接长视频)8G显存也能跑    NSFW神级插件
+  功能:
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: true
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons:
+  - 工作流\超级王炸(低显存电脑福音)-肥猴分段队列工作流(自动拼接长视频)8G显存也能跑    NSFW神级插件.json
+  suggested_entry: 工作流\超级王炸(低显存电脑福音)-肥猴分段队列工作流(自动拼接长视频)8G显存也能跑    NSFW神级插件.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p148
+- path: 2026.05.14-Zimage Turbo 极致真实摄影人像工作流文生图   4K
+  title: 2026.05.14-Zimage Turbo 极致真实摄影人像工作流文生图   4K
+  功能:
+  - 放大修复
+  - 文生图
+  模型:
+  - Qwen/Z-image
+  model_detail: Z-image
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons:
+  - 工作流\Zimage Turbo 极致真实摄影人像工作流_文生图_SeedVR调参版1.json
+  suggested_entry: 工作流\Zimage Turbo 极致真实摄影人像工作流_文生图_SeedVR调参版1.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p149
+- path: 2026.05.19-直接晋升新T0！Anima Base震撼发布，二次元生图模型又要开启大内卷？
+  title: 2026.05.19-直接晋升新T0！Anima Base震撼发布，二次元生图模型又要开启大内卷？
+  功能:
+  - 文生图
+  模型:
+  - Qwen/Z-image
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons:
+  - 工作流\Anima+Base+V1+动漫生图.json
+  suggested_entry: 工作流\Anima+Base+V1+动漫生图.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p150
+- path: 2026.06.22-开源版MJ美学感模型？Ideogram4全自动流程详解！
+  title: 2026.06.22-开源版MJ美学感模型？Ideogram4全自动流程详解！
+  功能:
+  - 文生图
+  - 放大修复
+  - 3D/Blender/PS
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\Image_Ideogram4_T2I  堪称Midjoueney最佳平替模型.json
+  suggested_entry: 工作流\Image_Ideogram4_T2I  堪称Midjoueney最佳平替模型.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p151
+- path: 2026.07.03-AI免费拍电影！0基础0成本，LTX2.3 做漫剧短剧解决方案（剧本+动画+配音+剪辑）
+  title: 2026.07.03-AI免费拍电影！0基础0成本，LTX2.3 做漫剧短剧解决方案（剧本+动画+配音+剪辑）
+  功能:
+  - 图生视频
+  - 影视分镜
+  - 3D/Blender/PS
+  - 图生图/编辑
+  模型:
+  - Qwen/Z-image
+  - LTX
+  - FLUX
+  model_detail: Z-image、LTX 2.3
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\klein 分镜编辑.json
+  - 工作流\LTX23 -单图生视频.json
+  - 工作流\Qwen Image Edit 2511角色三视图.json
+  - 工作流\LTX23-分镜批量跑视频.json
+  - 工作流\Z-image分镜设计.json
+  suggested_entry: 工作流\LTX23 -单图生视频.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p152
+- path: 2026.08.13-MiniMaxH3双采工作流
+  title: 2026.08.13-MiniMaxH3双采工作流
+  功能:
+  - 图生视频
+  - 图生图/编辑
+  - 3D/Blender/PS
+  模型:
+  - MiniMax H3
+  model_detail: MiniMax H3
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons:
+  - 工作流\MiniMaxH3-双采超清.json
+  suggested_entry: 工作流\MiniMaxH3-双采超清.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p153
+- path: 2026.08.16-让角色开口唱歌！MiniMax H3 × ComfyUI 双采样，声画同步燃爆全场
+  title: 2026.08.16-让角色开口唱歌！MiniMax H3 × ComfyUI 双采样，声画同步燃爆全场
+  功能:
+  - 数字人/口播
+  - 3D/Blender/PS
+  模型:
+  - MiniMax H3
+  model_detail: MiniMax H3
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons:
+  - MiniMax H3 ComfyUI 角色唱歌双采样使用手册\MiniMax H3 Ref2VA - 双采轻量稳定版工作流.json
+  suggested_entry: MiniMax H3 ComfyUI 角色唱歌双采样使用手册\MiniMax H3 Ref2VA - 双采轻量稳定版工作流.json
+  suggested_entry_unverified: true
+  url_count: 2
+  duplicate_candidates: []
+  notes: ''
+  id: p154
+- path: 2026.08.18-告别硬续！MiniMaxH3丝滑连贯长视频生成工作流
+  title: 2026.08.18-告别硬续！MiniMaxH3丝滑连贯长视频生成工作流
+  功能:
+  - 图生视频
+  - 3D/Blender/PS
+  模型:
+  - MiniMax H3
+  model_detail: MiniMax H3
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons:
+  - 资料\MiniMaxH3-MontionContext.json
+  suggested_entry: 资料\MiniMaxH3-MontionContext.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p155
+- path: 2026.08.28-HellGrind式提示词xMiniMaxH3
+  title: 2026.08.28-HellGrind式提示词xMiniMaxH3
+  功能:
+  - 提示词/智能体
+  - 图生视频
+  - 图生图/编辑
+  模型:
+  - MiniMax H3
+  model_detail: MiniMax H3
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons:
+  - 资料\MiniMaxH3_最优官流.json
+  suggested_entry: 资料\MiniMaxH3_最优官流.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p156
+- path: 2026.08.25-地狱磨炼项目分享
+  title: 2026.08.25-地狱磨炼项目分享
+  功能:
+  - 教程课包
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 教程
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p157
+- path: 2026.09.05-MinMaxH3-最新双采，解决油腻，美学参考全都要
+  title: 2026.09.05-MinMaxH3-最新双采，解决油腻，美学参考全都要
+  功能:
+  - 图生视频
+  - 图生图/编辑
+  - 3D/Blender/PS
+  模型:
+  - MiniMax H3
+  model_detail: MiniMax H3
+  形态: 工作流
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ''
+  jsons:
+  - 工作流\MiniMaxH3-多参生视频.json
+  suggested_entry: 工作流\MiniMaxH3-多参生视频.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p158
+- path: 2026.09.02-Qwen3.8“越狱”无审核！配合 MiniMax H3，一键放飞自我！
+  title: 2026.09.02-Qwen3.8“越狱”无审核！配合 MiniMax H3，一键放飞自我！
+  功能:
+  - 图生视频
+  - 图生图/编辑
+  模型:
+  - MiniMax H3
+  - Qwen/Z-image
+  model_detail: MiniMax H3、Qwen3.8
+  形态: 工作流
+  老师: null
+  nsfw: true
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: Qweb3.8-mmproj-BF16.gguf 0.9GB；Qwen3.8-27B-ZeroRefusal-UD-IQ4_XS-V3-Final-MTP.gguf 13.3GB（约14GB+，仅列出部分）
+  jsons:
+  - 资料\工作流\Qwen3.8+MiniMaxH3.json
+  suggested_entry: 资料\工作流\Qwen3.8+MiniMaxH3.json
+  suggested_entry_unverified: true
+  url_count: 2
+  duplicate_candidates: []
+  notes: ''
+  id: p159
+- path: 未归档\12.6 AI打造虚拟数字人wanvideo_I2V_InfiniteTalk_MDMZ.json
+  title: 12.6 AI打造虚拟数字人wanvideo_I2V_InfiniteTalk_MDMZ.json
+  功能:
+  - 数字人/口播
+  - 图生视频
+  - 未归档
+  模型:
+  - Wan
+  model_detail: InfiniteTalk
+  形态: 未归档
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 12.6 AI打造虚拟数字人wanvideo_I2V_InfiniteTalk_MDMZ.json
+  suggested_entry: 12.6 AI打造虚拟数字人wanvideo_I2V_InfiniteTalk_MDMZ.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p160
+- path: 未归档\10.20 Qwen+Wan2.2超强角色一致性wan2.2_minicpm_fluxQwen工作流.zip
+  title: 10.20 Qwen+Wan2.2超强角色一致性wan2.2_minicpm_fluxQwen工作流.zip
+  功能:
+  - 图生视频
+  - 未归档
+  模型:
+  - Wan
+  - Qwen/Z-image
+  - FLUX
+  model_detail: Wan2.2
+  形态: 未归档
+  老师: null
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p161
+- path: 吴老师\10.28.无需下载安装，一键生成精美动漫角色壁纸
+  title: 10.28.无需下载安装，一键生成精美动漫角色壁纸
+  功能:
+  - 文生图
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 教程
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p162
+- path: 吴老师\10.26.FramePack整合包讲解使用
+  title: 10.26.FramePack整合包讲解使用
+  功能:
+  - 教程课包
+  模型:
+  - Framepack
+  model_detail: Framepack
+  形态: 教程
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p163
+- path: 吴老师\10.27.Comfyui的Wan-Fusionx文，图生视频详细讲解
+  title: 10.27.Comfyui的Wan-Fusionx文，图生视频详细讲解
+  功能:
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: Wan FusionX
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\Wan-FusionX图生视频.json
+  - 工作流\Wan-FusionX文生视频.json
+  suggested_entry: 工作流\Wan-FusionX文生视频.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates:
+  - p096
+  notes: ''
+  id: p164
+- path: 吴老师\10.29.Comfyui的FLUX-Krea模型的讲解使用
+  title: 10.29.Comfyui的FLUX-Krea模型的讲解使用
+  功能:
+  - 文生图
+  - 教程课包
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\Frea基础生图工作流.json
+  - 工作流\Frea优化ai感图片.json
+  suggested_entry: 工作流\Frea基础生图工作流.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p165
+- path: 吴老师\10.30.Comfyui的SDXL局部重绘+Krea修复去AI感
+  title: 10.30.Comfyui的SDXL局部重绘+Krea修复去AI感
+  功能:
+  - 放大修复
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: FLUX Redux
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\SDXL局部重绘+Krea修复去AI感.json
+  suggested_entry: 工作流\SDXL局部重绘+Krea修复去AI感.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p166
+- path: 吴老师\10.31.Comfyui的Wan2.2性能优化工作流详解
+  title: 10.31.Comfyui的Wan2.2性能优化工作流详解
+  功能:
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: Wan2.2
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: lightx2v_T2V_14B_cfg_step_distill_v2_lora_rank64_bf16_.safetensors 0.6GB；Wan21_I2V_14B_lightx2v_cfg_step_distill_lora_rank64_fixed.safetensors
+    0.7GB（约1GB+，仅列出部分）
+  jsons:
+  - 工作流\Wan2.2首尾帧工作流.json
+  - 工作流\Wan2.2文生视频.json
+  - 工作流\Wan2.2图生视频.json
+  suggested_entry: 工作流\Wan2.2文生视频.json
+  suggested_entry_unverified: true
+  url_count: 3
+  duplicate_candidates: []
+  notes: ''
+  id: p167
+- path: 吴老师\10.32.Comfyui的实用插件推荐
+  title: 10.32.Comfyui的实用插件推荐
+  功能:
+  - 教程课包
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 教程
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p168
+- path: 吴老师\10.33.Comfyui二次元随机出图工作流（找灵感）
+  title: 10.33.Comfyui二次元随机出图工作流（找灵感）
+  功能:
+  - 文生图
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 随机二次元角色出图工作流.json
+  suggested_entry: 随机二次元角色出图工作流.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p169
+- path: 吴老师\10.34.Comfyui的Wan2.2的整体包教程
+  title: 10.34.Comfyui的Wan2.2的整体包教程
+  功能:
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: Wan2.2
+  形态: 教程
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p170
+- path: 吴老师\10.35.Comfyui的Qwen-Image-Edit图片编辑工作流
+  title: 10.35.Comfyui的Qwen-Image-Edit图片编辑工作流
+  功能:
+  - 图生图/编辑
+  模型:
+  - Qwen/Z-image
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\qwen_image_edit工作流.json
+  suggested_entry: 工作流\qwen_image_edit工作流.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates:
+  - p030
+  - p130
+  - p131
+  - p139
+  - p174
+  - p187
+  - p192
+  - p200
+  notes: ''
+  id: p171
+- path: 吴老师\10.36.Comfyui的Nunchaku-QWen使用教程
+  title: 10.36.Comfyui的Nunchaku-QWen使用教程
+  功能:
+  - 文生图
+  模型:
+  - Qwen/Z-image
+  - FLUX
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\双节棍nunchaku-qwen-image千问工作流.json
+  suggested_entry: 工作流\双节棍nunchaku-qwen-image千问工作流.json
+  suggested_entry_unverified: true
+  url_count: 2
+  duplicate_candidates: []
+  notes: ''
+  id: p172
+- path: 吴老师\10.37.Comfyui的Wan2.2首尾帧工作流讲解
+  title: 10.37.Comfyui的Wan2.2首尾帧工作流讲解
+  功能:
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: Wan2.2
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: lightx2v_T2V_14B_cfg_step_distill_v2_lora_rank64_bf16_.safetensors 0.6GB；Wan21_I2V_14B_lightx2v_cfg_step_distill_lora_rank64_fixed.safetensors
+    0.7GB（约1GB+，仅列出部分）
+  jsons:
+  - 工作流\Wan2.2首尾帧工作流.json
+  suggested_entry: 工作流\Wan2.2首尾帧工作流.json
+  suggested_entry_unverified: true
+  url_count: 3
+  duplicate_candidates: []
+  notes: ''
+  id: p173
+- path: 吴老师\10.38.Comfyui的Qwen-Image辅助Wan2.2首尾帧视频工作流
+  title: 10.38.Comfyui的Qwen-Image辅助Wan2.2首尾帧视频工作流
+  功能:
+  - 图生视频
+  模型:
+  - Wan
+  - Qwen/Z-image
+  model_detail: Wan2.2
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\Qwen-image+Wan2.2首尾帧工作流.json
+  suggested_entry: 工作流\Qwen-image+Wan2.2首尾帧工作流.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates:
+  - p171
+  - p200
+  - p215
+  - p219
+  - p221
+  - p223
+  - p254
+  notes: ''
+  id: p174
+- path: 吴老师\10.39.Comfyui的IC-Custom万物迁移工作流
+  title: 10.39.Comfyui的IC-Custom万物迁移工作流
+  功能:
+  - 产品/电商
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: FLUX Redux
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\FLUX-fill-redux万物迁移优化版工作流.json
+  - 工作流\腾讯IC-Custom产品万物迁移.json
+  suggested_entry: 工作流\腾讯IC-Custom产品万物迁移.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p175
+- path: 吴老师\10.40.Qwen模型解决人物一致性
+  title: 10.40.Qwen模型解决人物一致性
+  功能:
+  - 文生图
+  模型:
+  - Qwen/Z-image
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\qwen_image_edit工作流.json
+  suggested_entry: 工作流\qwen_image_edit工作流.json
+  suggested_entry_unverified: true
+  url_count: 6
+  duplicate_candidates: []
+  notes: ''
+  id: p176
+- path: 吴老师\10.41.Nano banana手办视频
+  title: 10.41.Nano banana手办视频
+  功能:
+  - 图生视频
+  - 图生图/编辑
+  模型:
+  - Wan
+  - FLUX
+  model_detail: Wan2.2、FLUX Kontext
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: nano_banana_figure.safetensors 0.1GB
+  jsons:
+  - 工作流\Flux-Kontext+wan2.2图生视频.json
+  suggested_entry: 工作流\Flux-Kontext+wan2.2图生视频.json
+  suggested_entry_unverified: true
+  url_count: 2
+  duplicate_candidates: []
+  notes: ''
+  id: p177
+- path: 吴老师\10.42.一键ai室内设计工作流
+  title: 10.42.一键ai室内设计工作流
+  功能:
+  - 文生图
+  - 图生图/编辑
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\一键毛坯房生成精装房效果.json
+  suggested_entry: 工作流\一键毛坯房生成精装房效果.json
+  suggested_entry_unverified: true
+  url_count: 3
+  duplicate_candidates: []
+  notes: ''
+  id: p178
+- path: 吴老师\10.43.Comfyui的高清放大工作流介绍
+  title: 10.43.Comfyui的高清放大工作流介绍
+  功能:
+  - 放大修复
+  模型:
+  - FLUX
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\多种高清放大工作流对比.json
+  - 工作流\SeedVR2放大.json
+  - 工作流\Supir.json
+  - 工作流\TTP.json
+  suggested_entry: 工作流\TTP.json
+  suggested_entry_unverified: true
+  url_count: 2
+  duplicate_candidates: []
+  notes: ''
+  id: p179
+- path: 吴老师\10.44.Comfyui的wan2.2_vace_fun工作流
+  title: 10.44.Comfyui的wan2.2_vace_fun工作流
+  功能:
+  - 视频编辑（换人/换装/动作）
+  模型:
+  - Wan
+  model_detail: Wan2.2、Wan VACE
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\wan2.2Fun-VACE 动作迁移.json
+  suggested_entry: 工作流\wan2.2Fun-VACE 动作迁移.json
+  suggested_entry_unverified: true
+  url_count: 5
+  duplicate_candidates:
+  - p113
+  notes: ''
+  id: p180
+- path: 吴老师\10.45.Comfyui的视频转绘工作流
+  title: 10.45.Comfyui的视频转绘工作流
+  功能:
+  - 视频编辑（换人/换装/动作）
+  - 图生图/编辑
+  模型:
+  - Wan
+  - Qwen/Z-image
+  model_detail: Wan VACE
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\Wan-Vace+Qwen控制风格视频转绘.json
+  suggested_entry: 工作流\Wan-Vace+Qwen控制风格视频转绘.json
+  suggested_entry_unverified: true
+  url_count: 4
+  duplicate_candidates: []
+  notes: ''
+  id: p181
+- path: 吴老师\10.46.Comfyui的图片人物姿态迁移
+  title: 10.46.Comfyui的图片人物姿态迁移
+  功能:
+  - 图生图/编辑
+  模型:
+  - Framepack
+  model_detail: Framepack
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\人物姿态迁移.json
+  suggested_entry: 工作流\人物姿态迁移.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p182
+- path: 吴老师\10.47.Comfyui的WanAnimate角色替换+动作参考
+  title: 10.47.Comfyui的WanAnimate角色替换+动作参考
+  功能:
+  - 视频编辑（换人/换装/动作）
+  模型:
+  - Wan
+  model_detail: Wan2.2 Animate
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\WanAnimate角色替换+动作参考.json
+  suggested_entry: 工作流\WanAnimate角色替换+动作参考.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p183
+- path: 吴老师\10.48.Comfyui的wan_S2V数字人工作流
+  title: 10.48.Comfyui的wan_S2V数字人工作流
+  功能:
+  - 数字人/口播
+  - 视频编辑（换人/换装/动作）
+  模型:
+  - Wan
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\wan_S2V无限时长数字人.json
+  suggested_entry: 工作流\wan_S2V无限时长数字人.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p184
+- path: 吴老师\10.49.Comfyui的AI摄影写真(1)
+  title: 10.49.Comfyui的AI摄影写真(1)
+  功能:
+  - 文生图
+  - 图生图/编辑
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: 一鸣_FLUX儿童摄影写真-手部优化-逼真_v1.0.safetensors 0.3GB；敦煌飞天 F.1_V1.safetensors 0.6GB
+  jsons:
+  - AI摄影写真工作流.json
+  suggested_entry: AI摄影写真工作流.json
+  suggested_entry_unverified: true
+  url_count: 4
+  duplicate_candidates: []
+  notes: ''
+  id: p185
+- path: 吴老师\10.50.Comfyui的Wan2.2-Smooth mix图生视频(1)
+  title: 10.50.Comfyui的Wan2.2-Smooth mix图生视频(1)
+  功能:
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: Wan2.2
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - Wan2.2-Smooth Mix 图生视频,首尾帧视频.json
+  suggested_entry: Wan2.2-Smooth Mix 图生视频,首尾帧视频.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates:
+  - p199
+  notes: ''
+  id: p186
+- path: 吴老师\10.51.Comfyui的Qwen-Edit-AllInOne工作流
+  title: 10.51.Comfyui的Qwen-Edit-AllInOne工作流
+  功能:
+  - 文生图
+  模型:
+  - Qwen/Z-image
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - Qwen-Edit-AIO工作流.json
+  suggested_entry: Qwen-Edit-AIO工作流.json
+  suggested_entry_unverified: true
+  url_count: 5
+  duplicate_candidates:
+  - p030
+  - p130
+  - p139
+  - p171
+  - p192
+  - p255
+  notes: ''
+  id: p187
+- path: 吴老师\10.52.Comfyui的Wan-multitalk音乐数字人(1)
+  title: 10.52.Comfyui的Wan-multitalk音乐数字人(1)
+  功能:
+  - 数字人/口播
+  模型:
+  - Wan
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - Wan-multitalk数字人.json
+  suggested_entry: Wan-multitalk数字人.json
+  suggested_entry_unverified: true
+  url_count: 2
+  duplicate_candidates: []
+  notes: ''
+  id: p188
+- path: 吴老师\10.53.Comfyui的角色一致性和人物替换视频(1)
+  title: 10.53.Comfyui的角色一致性和人物替换视频(1)
+  功能:
+  - 视频编辑（换人/换装/动作）
+  模型:
+  - Wan
+  - Qwen/Z-image
+  model_detail: Wan2.2
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\Wan2.2-Animate(角色替换_动作迁移).json
+  - 工作流\一张图出人物全角度.json
+  suggested_entry: 工作流\一张图出人物全角度.json
+  suggested_entry_unverified: true
+  url_count: 14
+  duplicate_candidates: []
+  notes: ''
+  id: p189
+- path: 吴老师\10.54.Comfyui的WanAnimate最新工作流
+  title: 10.54.Comfyui的WanAnimate最新工作流
+  功能:
+  - 视频编辑（换人/换装/动作）
+  模型:
+  - Wan
+  model_detail: Wan2.2 Animate
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - WanAnimate_Sec角色替换和动作迁移.json
+  suggested_entry: WanAnimate_Sec角色替换和动作迁移.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p190
+- path: 吴老师\10.55.Comfyui的Wan2.2-LightX2V-I2V超强动态质量
+  title: 10.55.Comfyui的Wan2.2-LightX2V-I2V超强动态质量
+  功能:
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: Wan2.2
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - WAN2.2-LightX2V-I2V超强动态，高质量.json
+  suggested_entry: WAN2.2-LightX2V-I2V超强动态，高质量.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates:
+  - p199
+  notes: ''
+  id: p191
+- path: 吴老师\10.56.Comfyui的Qwen-edit-2509角色一致性动作参考与放大
+  title: 10.56.Comfyui的Qwen-edit-2509角色一致性动作参考与放大
+  功能:
+  - 放大修复
+  模型:
+  - Qwen/Z-image
+  model_detail: Qwen-edit-2509
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - qwen_edit_2509动作参考角色一致性+放大.json
+  suggested_entry: qwen_edit_2509动作参考角色一致性+放大.json
+  suggested_entry_unverified: true
+  url_count: 9
+  duplicate_candidates:
+  - p030
+  - p130
+  - p139
+  - p171
+  - p187
+  notes: ''
+  id: p192
+- path: 吴老师\10.57.Comfyui的AI产品视频制作教程
+  title: 10.57.Comfyui的AI产品视频制作教程
+  功能:
+  - 图生视频
+  - 产品/电商
+  模型:
+  - Wan
+  model_detail: Wan2.2
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - Wan2.2-Smooth Mix I2V工作流.json
+  suggested_entry: Wan2.2-Smooth Mix I2V工作流.json
+  suggested_entry_unverified: true
+  url_count: 5
+  duplicate_candidates: []
+  notes: ''
+  id: p193
+- path: 吴老师\10.58.Comfyui的wan2.2整合包安装及工作流使用
+  title: 10.58.Comfyui的wan2.2整合包安装及工作流使用
+  功能:
+  - 节点包/安装包
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: Wan2.2
+  形态: 教程
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p194
+- path: 吴老师\10.59.Comfyui的IndexTTS+qwen+InfiniteTalk数字人方案
+  title: 10.59.Comfyui的IndexTTS+qwen+InfiniteTalk数字人方案
+  功能:
+  - 数字人/口播
+  - 文生图
+  模型:
+  - Qwen/Z-image
+  - Wan
+  model_detail: InfiniteTalk
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 工作流\image_qwen_image文生图.json
+  - 工作流\infinitetalk单人对口型.json
+  suggested_entry: 工作流\image_qwen_image文生图.json
+  suggested_entry_unverified: true
+  url_count: 2
+  duplicate_candidates:
+  - p141
+  notes: ''
+  id: p195
+- path: 吴老师\10.60.Comfyui的Qwen3-AIO（自动分镜）+视频生成
+  title: 10.60.Comfyui的Qwen3-AIO（自动分镜）+视频生成
+  功能:
+  - 图生视频
+  - 影视分镜
+  模型:
+  - Qwen/Z-image
+  - Wan
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - Qwen-AIO(自动分镜）+视频生成（云端）(1).json
+  - Qwen-AIO(自动分镜）+视频生成（云端）.json
+  - Qwen3VL（自动分镜）+视频生成(本地)(1).json
+  - Qwen3VL（自动分镜）+视频生成(本地).json
+  suggested_entry: Qwen-AIO(自动分镜）+视频生成（云端）.json
+  suggested_entry_unverified: true
+  url_count: 7
+  duplicate_candidates: []
+  notes: ''
+  id: p196
+- path: 吴老师\10.61.Comfyui的Qwen顶级洗图工作流
+  title: 10.61.Comfyui的Qwen顶级洗图工作流
+  功能:
+  - 放大修复
+  - 图生图/编辑
+  模型:
+  - Qwen/Z-image
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - Qwen顶级洗图工作流.json
+  suggested_entry: Qwen顶级洗图工作流.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p197
+- path: 吴老师\10.62.Comfyui的foley视频对应音频生成
+  title: 10.62.Comfyui的foley视频对应音频生成
+  功能:
+  - 图生视频
+  模型:
+  - Wan
+  - Qwen/Z-image
+  model_detail: Wan2.2
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - Wan2.2+Qwen3VL+Foley全自动多功能生视频+音效.json
+  suggested_entry: Wan2.2+Qwen3VL+Foley全自动多功能生视频+音效.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p198
+- path: 吴老师\10.63.Comfyui的WAN2.2-RemixV2-I2V图生视频_首尾帧视频
+  title: 10.63.Comfyui的WAN2.2-RemixV2-I2V图生视频_首尾帧视频
+  功能:
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: Wan2.2
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - WAN2.2-RemixV2-I2V图生视频_首尾帧视频.json
+  suggested_entry: WAN2.2-RemixV2-I2V图生视频_首尾帧视频.json
+  suggested_entry_unverified: true
+  url_count: 5
+  duplicate_candidates:
+  - p186
+  - p191
+  notes: ''
+  id: p199
+- path: 吴老师\10.64.Comfyui的Qwen-image超强动漫转真人洗图工作流
+  title: 10.64.Comfyui的Qwen-image超强动漫转真人洗图工作流
+  功能:
+  - 放大修复
+  - 图生图/编辑
+  模型:
+  - Qwen/Z-image
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - Qwen-image超强动漫转真人_真人转动漫洗图工作流.json
+  suggested_entry: Qwen-image超强动漫转真人_真人转动漫洗图工作流.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates:
+  - p171
+  - p174
+  - p215
+  - p223
+  - p255
+  notes: ''
+  id: p200
+- path: 吴老师\10.65.Comfyui的Wan-MoCha角色替换工作流
+  title: 10.65.Comfyui的Wan-MoCha角色替换工作流
+  功能:
+  - 视频编辑（换人/换装/动作）
+  模型:
+  - Wan
+  model_detail: ''
+  形态: 教程
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p201
+- path: 吴老师\10.66.Comfyui的Qwen自动生成多视图+for循环
+  title: 10.66.Comfyui的Qwen自动生成多视图+for循环
+  功能:
+  - 文生图
+  模型:
+  - Qwen/Z-image
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - Comfyui的Qwen自动生成多视图+for循环.json
+  suggested_entry: Comfyui的Qwen自动生成多视图+for循环.json
+  suggested_entry_unverified: true
+  url_count: 16
+  duplicate_candidates: []
+  notes: ''
+  id: p202
+- path: 吴老师\10.67.Comfyui的角色一致性生成长视频方案
+  title: 10.67.Comfyui的角色一致性生成长视频方案
+  功能:
+  - 图生视频
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 教程
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 2
+  duplicate_candidates: []
+  notes: ''
+  id: p203
+- path: 吴老师\10.68.Comfyui的NanoBanana 2 Pro本地API调用
+  title: 10.68.Comfyui的NanoBanana 2 Pro本地API调用
+  功能:
+  - 文生图
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - Nano banana 2 Pro-API工作流.json
+  suggested_entry: Nano banana 2 Pro-API工作流.json
+  suggested_entry_unverified: true
+  url_count: 38
+  duplicate_candidates: []
+  notes: ''
+  id: p204
+- path: 吴老师\10.69.Comfyui的Framepack长视频首尾帧工作流
+  title: 10.69.Comfyui的Framepack长视频首尾帧工作流
+  功能:
+  - 图生视频
+  模型:
+  - Framepack
+  model_detail: Framepack
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - framepack工作流.json
+  - framepack首尾帧工作流.json
+  suggested_entry: framepack工作流.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p205
+- path: 吴老师\10.70.Comfyui的Z-image文生图+反推洗图
+  title: 10.70.Comfyui的Z-image文生图+反推洗图
+  功能:
+  - 放大修复
+  - 提示词/智能体
+  - 文生图
+  模型:
+  - Qwen/Z-image
+  model_detail: Z-image
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - Z-image文生图+Qwen3反推提示词.json
+  suggested_entry: Z-image文生图+Qwen3反推提示词.json
+  suggested_entry_unverified: true
+  url_count: 5
+  duplicate_candidates: []
+  notes: ''
+  id: p206
+- path: 吴老师\10.71.Z-image本地部署lora训练教程
+  title: 10.71.Z-image本地部署lora训练教程
+  功能:
+  - LoRA/模型训练
+  模型:
+  - Qwen/Z-image
+  model_detail: Z-image
+  形态: 教程
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 3
+  duplicate_candidates:
+  - p125
+  notes: ''
+  id: p207
+- path: 吴老师\10.72.Comfyui制作AI漫剧介绍
+  title: 10.72.Comfyui制作AI漫剧介绍
+  功能:
+  - 图生视频
+  - 影视分镜
+  模型:
+  - Wan
+  - Qwen/Z-image
+  model_detail: Wan2.2
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - qwen-自动分镜工作流.json
+  - Wan2.2-Smooth Mix图，首尾帧生视频.json
+  suggested_entry: qwen-自动分镜工作流.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p208
+- path: 吴老师\10.73.Comfyui的Time to move轨迹遮罩视频自动生成工具
+  title: 10.73.Comfyui的Time to move轨迹遮罩视频自动生成工具
+  功能:
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - wan-2.2 Time to Move轨迹遮罩视频工作流.json
+  suggested_entry: wan-2.2 Time to Move轨迹遮罩视频工作流.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p209
+- path: 吴老师\10.74.Comfyui的AI终极语音整合包
+  title: 10.74.Comfyui的AI终极语音整合包
+  功能:
+  - 教程课包
+  - 数字人/口播
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 教程
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 7
+  duplicate_candidates: []
+  notes: ''
+  id: p210
+- path: 吴老师\10.75.Comfyui的最强替换动作迁移工作流
+  title: 10.75.Comfyui的最强替换动作迁移工作流
+  功能:
+  - 视频编辑（换人/换装/动作）
+  模型:
+  - Wan
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - Wan Animate角色替换最强解决方案.json
+  suggested_entry: Wan Animate角色替换最强解决方案.json
+  suggested_entry_unverified: true
+  url_count: 2
+  duplicate_candidates: []
+  notes: ''
+  id: p211
+- path: 吴老师\79.Comfyui的苹果开源ML-Sharp图片实时转3D
+  title: 79.Comfyui的苹果开源ML-Sharp图片实时转3D
+  功能:
+  - 3D/Blender/PS
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - ml-sharp工作流.json
+  suggested_entry: ml-sharp工作流.json
+  suggested_entry_unverified: true
+  url_count: 2
+  duplicate_candidates: []
+  notes: ''
+  id: p212
+- path: 吴老师\80.Comfyui的wan-Scail动作迁移低显存工作流
+  title: 80.Comfyui的wan-Scail动作迁移低显存工作流
+  功能:
+  - 视频编辑（换人/换装/动作）
+  模型:
+  - Wan
+  - SCAIL
+  model_detail: SCAIL
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - wan-scail动作迁移.json
+  suggested_entry: wan-scail动作迁移.json
+  suggested_entry_unverified: true
+  url_count: 3
+  duplicate_candidates:
+  - p220
+  notes: ''
+  id: p213
+- path: 吴老师\81.Qwen-AIO多工作流合集
+  title: 81.Qwen-AIO多工作流合集
+  功能:
+  - 文生图
+  - 图生图/编辑
+  模型:
+  - Qwen/Z-image
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - Qwen-AIO多工作流合集.json
+  suggested_entry: Qwen-AIO多工作流合集.json
+  suggested_entry_unverified: true
+  url_count: 5
+  duplicate_candidates:
+  - p255
+  notes: ''
+  id: p214
+- path: 吴老师\82.Comfyui的qwen-image-2512超真实感工作流使用
+  title: 82.Comfyui的qwen-image-2512超真实感工作流使用
+  功能:
+  - 放大修复
+  - 图生图/编辑
+  模型:
+  - Qwen/Z-image
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - Qwen-image2512真实感洗图+高清放大.json
+  suggested_entry: Qwen-image2512真实感洗图+高清放大.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates:
+  - p171
+  - p174
+  - p200
+  - p223
+  notes: ''
+  id: p215
+- path: 吴老师\83.Comfyui视频驱动InfiniteTalk对口型数字人
+  title: 83.Comfyui视频驱动InfiniteTalk对口型数字人
+  功能:
+  - 数字人/口播
+  模型:
+  - Wan
+  model_detail: InfiniteTalk
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - IndexTTS2-声音克隆.json
+  - InfiniteTalk视频对口型数字人.json
+  suggested_entry: IndexTTS2-声音克隆.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p216
+- path: 吴老师\84.Comfyui的主流文生图模型加速lora对比测评
+  title: 84.Comfyui的主流文生图模型加速lora对比测评
+  功能:
+  - LoRA/模型训练
+  - 文生图
+  模型:
+  - Qwen/Z-image
+  - FLUX
+  model_detail: Z-image
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 2512 vs z-image vs flux2搭配加速lora出图对比.json
+  suggested_entry: 2512 vs z-image vs flux2搭配加速lora出图对比.json
+  suggested_entry_unverified: true
+  url_count: 3
+  duplicate_candidates: []
+  notes: ''
+  id: p217
+- path: 吴老师\85.Comfyui的LTX2.0多模态文生视频
+  title: 85.Comfyui的LTX2.0多模态文生视频
+  功能:
+  - 图生视频
+  模型:
+  - LTX
+  - Qwen/Z-image
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - LTX2.0多模态视频模型16秒文生视频低配版.json
+  suggested_entry: LTX2.0多模态视频模型16秒文生视频低配版.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p218
+- path: 吴老师\86.Comfyui的qwen可视化编辑视角+首尾帧视频
+  title: 86.Comfyui的qwen可视化编辑视角+首尾帧视频
+  功能:
+  - 图生视频
+  - 图生图/编辑
+  模型:
+  - Qwen/Z-image
+  - Wan
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - qwen可视化编辑视角+首尾帧视频.json
+  suggested_entry: qwen可视化编辑视角+首尾帧视频.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates:
+  - p174
+  notes: ''
+  id: p219
+- path: 吴老师\87.Comfyui的Wan-Scail+晃动lora
+  title: 87.Comfyui的Wan-Scail+晃动lora
+  功能:
+  - 视频编辑（换人/换装/动作）
+  模型:
+  - Wan
+  - SCAIL
+  model_detail: SCAIL
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: slop_twerk_HighNoise_merged3_7_v2.safetensors 0.3GB
+  jsons:
+  - wan-scail动作迁移+晃动lora.json
+  suggested_entry: wan-scail动作迁移+晃动lora.json
+  suggested_entry_unverified: true
+  url_count: 2
+  duplicate_candidates:
+  - p213
+  notes: ''
+  id: p220
+- path: 吴老师\88.Comfyui的Z-image+Wan2.2古风美女
+  title: 88.Comfyui的Z-image+Wan2.2古风美女
+  功能:
+  - 图生视频
+  模型:
+  - Wan
+  - Qwen/Z-image
+  model_detail: Wan2.2、Z-image
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - z-image+wan2.2古风韵味.json
+  suggested_entry: z-image+wan2.2古风韵味.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates:
+  - p174
+  notes: ''
+  id: p221
+- path: 吴老师\89.Comfyui的FLUX-Klein九宫格分镜一致性工作流
+  title: 89.Comfyui的FLUX-Klein九宫格分镜一致性工作流
+  功能:
+  - 影视分镜
+  模型:
+  - FLUX
+  - Qwen/Z-image
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - FLUX-Klein九宫格分镜一致性工作流 .json
+  suggested_entry: FLUX-Klein九宫格分镜一致性工作流 .json
+  suggested_entry_unverified: true
+  url_count: 31
+  duplicate_candidates:
+  - p226
+  notes: ''
+  id: p222
+- path: 吴老师\90.Comfyui的Qwen_2512+Z-image超精细人像
+  title: 90.Comfyui的Qwen_2512+Z-image超精细人像
+  功能:
+  - 文生图
+  - 放大修复
+  模型:
+  - Qwen/Z-image
+  model_detail: Z-image
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - Qwen_2512+Zimage超细节人像.json
+  suggested_entry: Qwen_2512+Zimage超细节人像.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates:
+  - p171
+  - p174
+  - p200
+  - p215
+  notes: ''
+  id: p223
+- path: 吴老师\92.Comfyui的动漫真人互转，本子上色低显存工作流
+  title: 92.Comfyui的动漫真人互转，本子上色低显存工作流
+  功能:
+  - 文生图
+  - 图生图/编辑
+  模型:
+  - Qwen/Z-image
+  - FLUX
+  model_detail: FLUX Kontext
+  形态: 工作流
+  老师: 吴
+  nsfw: true
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 动漫真人互转，漫画上色低显存工作流.json
+  suggested_entry: 动漫真人互转，漫画上色低显存工作流.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p224
+- path: 吴老师\93.Comfyui怎么在本地使用别人的工作流
+  title: 93.Comfyui怎么在本地使用别人的工作流
+  功能:
+  - 数字人/口播
+  - 视频编辑（换人/换装/动作）
+  - 图生图/编辑
+  模型:
+  - Wan
+  - FLUX
+  - SCAIL
+  model_detail: FLUX Redux、ACE++、SCAIL
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - flux redux ace++万物迁移优化版.json
+  - wan_S2V数字人生成.json
+  - Instantid指定换脸+fecaid.json
+  - wan-scail动作迁移.json
+  suggested_entry: wan_S2V数字人生成.json
+  suggested_entry_unverified: true
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p225
+- path: 吴老师\94.Comfyui-FLUX-Klein-NSFW修复流
+  title: 94.Comfyui-FLUX-Klein-NSFW修复流
+  功能:
+  - 放大修复
+  模型:
+  - FLUX
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: true
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - FLUX-Klein-NSFW.json
+  suggested_entry: FLUX-Klein-NSFW.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates:
+  - p222
+  notes: ''
+  id: p226
+- path: 吴老师\95.Comfyui-NSFW长视频制作
+  title: 95.Comfyui-NSFW长视频制作
+  功能:
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: Wan2.2
+  形态: 工作流
+  老师: 吴
+  nsfw: true
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - Wan2.2_SVI__Nsfw长视频生成.json
+  suggested_entry: Wan2.2_SVI__Nsfw长视频生成.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates:
+  - p138
+  notes: ''
+  id: p227
+- path: 吴老师\96.Comfyui的FireRed-Image-Edit图像编辑+万物迁移
+  title: 96.Comfyui的FireRed-Image-Edit图像编辑+万物迁移
+  功能:
+  - 图生图/编辑
+  模型:
+  - Qwen/Z-image
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - FireRed-image-Edit.json
+  suggested_entry: FireRed-image-Edit.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p228
+- path: 吴老师\97.Comfyui的Z-image超真实人像生成
+  title: 97.Comfyui的Z-image超真实人像生成
+  功能:
+  - 文生图
+  - 放大修复
+  模型:
+  - Qwen/Z-image
+  - FLUX
+  model_detail: Z-image
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - Z-image+FLUX-Klein超精致人像.json
+  suggested_entry: Z-image+FLUX-Klein超精致人像.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p229
+- path: 吴老师\98.Comfyui的LTX2.3文，图生视频
+  title: 98.Comfyui的LTX2.3文，图生视频
+  功能:
+  - 图生视频
+  模型:
+  - LTX
+  model_detail: LTX 2.3
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - LTX2.3文，图生视频合并工作流.json
+  suggested_entry: LTX2.3文，图生视频合并工作流.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p230
+- path: 吴老师\10.01.ComfyUI安装与认识界面
+  title: 10.01.ComfyUI安装与认识界面
+  功能:
+  - 教程课包
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 教程
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 14
+  duplicate_candidates: []
+  notes: ''
+  id: p231
+- path: 吴老师\10.02文生图与背后生图逻辑
+  title: 10.02文生图与背后生图逻辑
+  功能:
+  - 文生图
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: 白棱XL_魔法阵_v1.0.safetensors 0.3GB
+  jsons:
+  - 课程配套资料\本期课件\工作流\文生图+lora.json
+  suggested_entry: 课程配套资料\本期课件\工作流\文生图+lora.json
+  suggested_entry_unverified: true
+  url_count: 8
+  duplicate_candidates: []
+  notes: ''
+  id: p232
+- path: 吴老师\10.03.图生图与背后生图逻辑
+  title: 10.03.图生图与背后生图逻辑
+  功能:
+  - 图生图/编辑
+  - 文生图
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程配套资料\本期课件\图生图工作流.json
+  suggested_entry: 课程配套资料\本期课件\图生图工作流.json
+  suggested_entry_unverified: true
+  url_count: 6
+  duplicate_candidates: []
+  notes: ''
+  id: p233
+- path: 吴老师\10.04.高清放大与细节修复
+  title: 10.04.高清放大与细节修复
+  功能:
+  - 放大修复
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程配套资料\本期课件\面部细化工作流.json
+  - 课程配套资料\本期课件\sd放大工作流.json
+  - 课程配套资料\本期课件\supir放大工作流.json
+  suggested_entry: 课程配套资料\本期课件\面部细化工作流.json
+  suggested_entry_unverified: true
+  url_count: 8
+  duplicate_candidates: []
+  notes: ''
+  id: p234
+- path: 吴老师\10.05.Controlnet全方面攻略
+  title: 10.05.Controlnet全方面攻略
+  功能:
+  - 放大修复
+  - 图生图/编辑
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程配套资料\本期课件\controlnet+sd放大工作流.json
+  suggested_entry: 课程配套资料\本期课件\controlnet+sd放大工作流.json
+  suggested_entry_unverified: true
+  url_count: 9
+  duplicate_candidates: []
+  notes: ''
+  id: p235
+- path: 吴老师\10.06.IPAdapter全方面攻略
+  title: 10.06.IPAdapter全方面攻略
+  功能:
+  - 放大修复
+  - 图生图/编辑
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程配套资料\本期课件\ipadapter+cn材质迁移工作流.json
+  - 课程配套资料\本期课件\ipadapter风格参考+sd放大+面部细化.json
+  suggested_entry: 课程配套资料\本期课件\ipadapter+cn材质迁移工作流.json
+  suggested_entry_unverified: true
+  url_count: 8
+  duplicate_candidates: []
+  notes: ''
+  id: p236
+- path: 吴老师\10.07.Comfyui的Faceid角色参考工作流+cn控制
+  title: 10.07.Comfyui的Faceid角色参考工作流+cn控制
+  功能:
+  - 文生图
+  - 图生图/编辑
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: ip-adapter-faceid-plusv2_sdxl_lora.safetensors 0.3GB
+  jsons:
+  - 课程配套资料\本期课件\Faceid+cn控制工作流.json
+  suggested_entry: 课程配套资料\本期课件\Faceid+cn控制工作流.json
+  suggested_entry_unverified: true
+  url_count: 9
+  duplicate_candidates: []
+  notes: ''
+  id: p237
+- path: 吴老师\10.09.Comfyui的Reactor换脸+多人换脸
+  title: 10.09.Comfyui的Reactor换脸+多人换脸
+  功能:
+  - 图生图/编辑
+  - 文生图
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程配套资料\本期课件\Reactor换脸.json
+  - 课程配套资料\本期课件\Reactor文生图换脸.json
+  suggested_entry: 课程配套资料\本期课件\Reactor换脸.json
+  suggested_entry_unverified: true
+  url_count: 8
+  duplicate_candidates: []
+  notes: ''
+  id: p238
+- path: 吴老师\10.10.Comfyui的老旧照片修复工作流
+  title: 10.10.Comfyui的老旧照片修复工作流
+  功能:
+  - 放大修复
+  - 图生图/编辑
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程配套资料\本期课件\老照片修复工作流.json
+  suggested_entry: 课程配套资料\本期课件\老照片修复工作流.json
+  suggested_entry_unverified: true
+  url_count: 7
+  duplicate_candidates: []
+  notes: ''
+  id: p239
+- path: 吴老师\10.11.Comfyui的产品换背景+ic光效迁移工作流
+  title: 10.11.Comfyui的产品换背景+ic光效迁移工作流
+  功能:
+  - 产品/电商
+  - 图生图/编辑
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程配套资料\本期课件\产品换背景+ic光效.json
+  suggested_entry: 课程配套资料\本期课件\产品换背景+ic光效.json
+  suggested_entry_unverified: true
+  url_count: 8
+  duplicate_candidates: []
+  notes: ''
+  id: p240
+- path: 吴老师\10.12.Comfyui的产品不变替换角色工作流
+  title: 10.12.Comfyui的产品不变替换角色工作流
+  功能:
+  - 产品/电商
+  - 图生图/编辑
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: 真实皮肤XL_XL.safetensors 0.4GB
+  jsons:
+  - 课程配套资料\本期课件\产品换角色工作流搭建.json
+  suggested_entry: 课程配套资料\本期课件\产品换角色工作流搭建.json
+  suggested_entry_unverified: true
+  url_count: 9
+  duplicate_candidates: []
+  notes: ''
+  id: p241
+- path: 吴老师\10.13.Comfyui的MimicMotion图片参考视频姿态运动工作流
+  title: 10.13.Comfyui的MimicMotion图片参考视频姿态运动工作流
+  功能:
+  - 图生视频
+  - 视频编辑（换人/换装/动作）
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程配套资料\本期课件\Mimicmotion工作流.json
+  suggested_entry: 课程配套资料\本期课件\Mimicmotion工作流.json
+  suggested_entry_unverified: true
+  url_count: 7
+  duplicate_candidates: []
+  notes: ''
+  id: p242
+- path: 吴老师\10.14.Comfyui的Wan2.1文图生视频+lora工作流
+  title: 10.14.Comfyui的Wan2.1文图生视频+lora工作流
+  功能:
+  - 图生视频
+  模型:
+  - Wan
+  model_detail: Wan2.1
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: 360_epoch20.safetensors 0.3GB
+  jsons:
+  - 课程配套资料\本期课件\工作流\Wan2.1文生视频.json
+  - 课程配套资料\本期课件\工作流\Wan2.1图生视频.json
+  suggested_entry: 课程配套资料\本期课件\工作流\Wan2.1文生视频.json
+  suggested_entry_unverified: true
+  url_count: 10
+  duplicate_candidates:
+  - p008
+  - p079
+  notes: ''
+  id: p243
+- path: 吴老师\10.15.Comfyui的Framepack视频生成插件（60秒视频生成）
+  title: 10.15.Comfyui的Framepack视频生成插件（60秒视频生成）
+  功能:
+  - 图生视频
+  模型:
+  - Framepack
+  model_detail: Framepack
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程配套资料\本期课件\framepack工作流.json
+  - 课程配套资料\本期课件\framepack首尾帧工作流.json
+  suggested_entry: 课程配套资料\本期课件\framepack工作流.json
+  suggested_entry_unverified: true
+  url_count: 12
+  duplicate_candidates: []
+  notes: ''
+  id: p244
+- path: 吴老师\10.16.Comfyui的instant-id
+  title: 10.16.Comfyui的instant-id
+  功能:
+  - 图生图/编辑
+  - 文生图
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程文件\本期课件\instantid文生图换脸工作流.json
+  - 课程文件\本期课件\instantid指定图像换脸工作流.json
+  suggested_entry: 课程文件\本期课件\instantid文生图换脸工作流.json
+  suggested_entry_unverified: true
+  url_count: 10
+  duplicate_candidates: []
+  notes: ''
+  id: p245
+- path: 吴老师\10.17.Comfyui的Flux的局部重绘+水印消除
+  title: 10.17.Comfyui的Flux的局部重绘+水印消除
+  功能:
+  - 放大修复
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程文件\本期课件\工作流\FLUX去水印.json
+  suggested_entry: 课程文件\本期课件\工作流\FLUX去水印.json
+  suggested_entry_unverified: true
+  url_count: 8
+  duplicate_candidates: []
+  notes: ''
+  id: p246
+- path: 吴老师\10.18.Comfyui的Flux的Controlnet的控制
+  title: 10.18.Comfyui的Flux的Controlnet的控制
+  功能:
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: 触发词：Luxurious wedding dress 绝美婚纱_风格化摄影服装_V2.safetensors 0.3GB；触发词：living room 室内设计-F.1_v1.0.safetensors
+    0.6GB
+  jsons:
+  - 课程文件\本期课件\工作流\flux-controlnet工作流.json
+  suggested_entry: 课程文件\本期课件\工作流\flux-controlnet工作流.json
+  suggested_entry_unverified: true
+  url_count: 12
+  duplicate_candidates:
+  - p085
+  notes: ''
+  id: p247
+- path: 吴老师\10.19.Comfyui的FLUX-Redux风格参考工作流
+  title: 10.19.Comfyui的FLUX-Redux风格参考工作流
+  功能:
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: FLUX Redux
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程文件\本期课件\工作流\joy caption反推工作流.json
+  - 课程文件\本期课件\工作流\Redux参考工作流.json
+  suggested_entry: 课程文件\本期课件\工作流\Redux参考工作流.json
+  suggested_entry_unverified: true
+  url_count: 8
+  duplicate_candidates:
+  - p032
+  - p066
+  - p252
+  notes: ''
+  id: p248
+- path: 吴老师\10.20.Comfyui的FLUX-ACE++工作流搭建
+  title: 10.20.Comfyui的FLUX-ACE++工作流搭建
+  功能:
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: ACE++
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程文件\本期课件\工作流\FLUX-ACE++工作流.json
+  suggested_entry: 课程文件\本期课件\工作流\FLUX-ACE++工作流.json
+  suggested_entry_unverified: true
+  url_count: 8
+  duplicate_candidates:
+  - p012
+  notes: ''
+  id: p249
+- path: 吴老师\10.21.Comfyui的Flux-IC-Eidt（简易ps编辑图片）工作流
+  title: 10.21.Comfyui的Flux-IC-Eidt（简易ps编辑图片）工作流
+  功能:
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程文件\本期课件\工作流\ic-eidt工作流.json
+  suggested_entry: 课程文件\本期课件\工作流\ic-eidt工作流.json
+  suggested_entry_unverified: true
+  url_count: 9
+  duplicate_candidates: []
+  notes: ''
+  id: p250
+- path: 吴老师\10.22.Comfyui的FLUX-Pluid换脸工作流
+  title: 10.22.Comfyui的FLUX-Pluid换脸工作流
+  功能:
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: ''
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程文件\本期课件\工作流\FLUX-Pulid指定图片换脸.json
+  - 课程文件\本期课件\工作流\Flux的pulid换脸工作流.json
+  suggested_entry: 课程文件\本期课件\工作流\Flux的pulid换脸工作流.json
+  suggested_entry_unverified: true
+  url_count: 8
+  duplicate_candidates: []
+  notes: ''
+  id: p251
+- path: 吴老师\10.23.Comfyui的FLUX-Redux万物迁移工作流
+  title: 10.23.Comfyui的FLUX-Redux万物迁移工作流
+  功能:
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: FLUX Redux
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程文件\本期课件\工作流\FLUX-Redux万物迁移工作流.json
+  suggested_entry: 课程文件\本期课件\工作流\FLUX-Redux万物迁移工作流.json
+  suggested_entry_unverified: true
+  url_count: 9
+  duplicate_candidates:
+  - p032
+  - p036
+  - p066
+  - p248
+  notes: ''
+  id: p252
+- path: 吴老师\10.24.Comfyui的FLUX-Kontext单图编辑工作流
+  title: 10.24.Comfyui的FLUX-Kontext单图编辑工作流
+  功能:
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: FLUX Kontext
+  形态: 工作流
+  老师: 吴
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程文件\本期课件\工作流\FLUX-Kontext单图编辑.json
+  suggested_entry: 课程文件\本期课件\工作流\FLUX-Kontext单图编辑.json
+  suggested_entry_unverified: true
+  url_count: 14
+  duplicate_candidates:
+  - p097
+  - p099
+  - p258
+  notes: ''
+  id: p253
+- path: 蓝老师\11.15wan2.2 fun control+qwen image edit 视频参考重绘
+  title: 11.15wan2.2 fun control+qwen image edit 视频参考重绘
+  功能:
+  - 放大修复
+  - 图生图/编辑
+  - 图生视频
+  模型:
+  - Wan
+  - Qwen/Z-image
+  model_detail: Wan2.2
+  形态: 工作流
+  老师: 蓝
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - Wan2.2_Fun_controlnet参考视频重绘工作流.json
+  suggested_entry: Wan2.2_Fun_controlnet参考视频重绘工作流.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates:
+  - p171
+  - p174
+  - p255
+  notes: ''
+  id: p254
+- path: 蓝老师\11.16Qwen Image-Edit-Rapid-AIO-v5多功能融合模型
+  title: 11.16Qwen Image-Edit-Rapid-AIO-v5多功能融合模型
+  功能:
+  - 文生图
+  模型:
+  - Qwen/Z-image
+  - FLUX
+  model_detail: ''
+  形态: 工作流
+  老师: 蓝
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - Image-Edit-Rapid-AIO-V5.json
+  suggested_entry: Image-Edit-Rapid-AIO-V5.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates:
+  - p171
+  - p187
+  - p200
+  - p214
+  - p254
+  notes: ''
+  id: p255
+- path: 蓝老师\11.17Remix、smooth mix、Mega V11三大融合视频模型对比
+  title: 11.17Remix、smooth mix、Mega V11三大融合视频模型对比
+  功能:
+  - 图生视频
+  - 视频编辑（换人/换装/动作）
+  模型:
+  - Wan
+  model_detail: Wan2.2、Wan VACE
+  形态: 工作流
+  老师: 蓝
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - Wan2.2 Rapid-AIO-Mega V11图生视频_cs.json
+  - Remix_v1.0、smooth mix_v2、mega aio_v11sfw文生视频.json
+  - wan2.2 remix_v2图生视频_cs.json
+  - wan2.2 smooth mix图生视频_cs.json
+  suggested_entry: Remix_v1.0、smooth mix_v2、mega aio_v11sfw文生视频.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p256
+- path: 蓝老师\11.01 5个flux超实用工作流分享
+  title: 11.01 5个flux超实用工作流分享
+  功能:
+  - 教程课包
+  模型:
+  - FLUX
+  model_detail: ''
+  形态: 教程
+  老师: 蓝
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p257
+- path: 蓝老师\11.03 flux-kontext丰胸工作流
+  title: 11.03 flux-kontext丰胸工作流
+  功能:
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: FLUX Kontext
+  形态: 工作流
+  老师: 蓝
+  nsfw: true
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: Kontext_身材调节器_V1.0.safetensors 0.2GB；F.1胸部身材调节器_升级版.safetensors 0.3GB
+  jsons:
+  - 课程文件\flux-AI丰胸工作流 .json
+  suggested_entry: 课程文件\flux-AI丰胸工作流 .json
+  suggested_entry_unverified: true
+  url_count: 3
+  duplicate_candidates:
+  - p097
+  - p099
+  - p253
+  notes: ''
+  id: p258
+- path: 蓝老师\11.10 换头换脸工作流
+  title: 11.10 换头换脸工作流
+  功能:
+  - 图生图/编辑
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: 蓝
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程文件\换头换脸_v1工作流-.json
+  suggested_entry: 课程文件\换头换脸_v1工作流-.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p259
+- path: 蓝老师\11.11 秋叶炼丹-二次元角色sdxl_lora模型训练
+  title: 11.11 秋叶炼丹-二次元角色sdxl_lora模型训练
+  功能:
+  - LoRA/模型训练
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: 蓝
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程文件\lora模型测评xy图表.json
+  suggested_entry: 课程文件\lora模型测评xy图表.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p260
+- path: 蓝老师\11.13新版kontext装nsfw工作流
+  title: 11.13新版kontext装nsfw工作流
+  功能:
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: FLUX Kontext、FLUX Redux
+  形态: 工作流
+  老师: 蓝
+  nsfw: true
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: 幻象绘影取衣去人KontextLoRA_1.0.safetensors 0.2GB
+  jsons:
+  - 课程文件\kontext NSFW+redux服装迁移工作流.json
+  suggested_entry: 课程文件\kontext NSFW+redux服装迁移工作流.json
+  suggested_entry_unverified: true
+  url_count: 2
+  duplicate_candidates:
+  - p267
+  notes: ''
+  id: p261
+- path: 蓝老师\11.14Nano Banana模型应用(1)
+  title: 11.14Nano Banana模型应用(1)
+  功能:
+  - 文生图
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: 蓝
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程文件\Nano Banana应用合集.json
+  suggested_entry: 课程文件\Nano Banana应用合集.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p262
+- path: 蓝老师\11.02 ACE++换装
+  title: 11.02 ACE++换装
+  功能:
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: ACE++
+  形态: 工作流
+  老师: 蓝
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程文件\本期课件\ACE++换装迁移工作流.json
+  suggested_entry: 课程文件\本期课件\ACE++换装迁移工作流.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p263
+- path: 蓝老师\11.04flux-局部重绘-移除对象Lora应用
+  title: 11.04flux-局部重绘-移除对象Lora应用
+  功能:
+  - 放大修复
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: ''
+  形态: 工作流
+  老师: 蓝
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: removal_timestep_alpha-2-1740.safetensors 0.1GB
+  jsons:
+  - 课程文件\本期课程资料\flux-局部重绘-移除对象Lora工作流.json
+  - 课程文件\本期课程资料\flux-移除LORA工作流.json
+  suggested_entry: 课程文件\本期课程资料\flux-局部重绘-移除对象Lora工作流.json
+  suggested_entry_unverified: true
+  url_count: 2
+  duplicate_candidates:
+  - p099
+  notes: ''
+  id: p264
+- path: 蓝老师\11.05 kontext多图融合
+  title: 11.05 kontext多图融合
+  功能:
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: FLUX Kontext
+  形态: 工作流
+  老师: 蓝
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程文件\本期课程资料\kontext多图融合对比.json
+  suggested_entry: 课程文件\本期课程资料\kontext多图融合对比.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p265
+- path: 蓝老师\11.07 VACE视频转绘
+  title: 11.07 VACE视频转绘
+  功能:
+  - 视频编辑（换人/换装/动作）
+  - 图生图/编辑
+  模型:
+  - Wan
+  model_detail: Wan2.1、Wan VACE
+  形态: 工作流
+  老师: 蓝
+  nsfw: false
+  tags_inferred: true
+  has_local_models: true
+  large_files_note: Wan2.1-CausVid_14B_T2V_rank32.safetensors 0.3GB
+  jsons:
+  - 课程文件\本期课程资料\Wan2.1_VACE视频转绘工作流.json
+  - 课程文件\本期课程资料\图像风格转绘工作流.json
+  suggested_entry: 课程文件\本期课程资料\Wan2.1_VACE视频转绘工作流.json
+  suggested_entry_unverified: true
+  url_count: 2
+  duplicate_candidates: []
+  notes: ''
+  id: p266
+- path: 蓝老师\11.06 kontext服装迁移NSFW？
+  title: 11.06 kontext服装迁移NSFW？
+  功能:
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: FLUX Kontext
+  形态: 工作流
+  老师: 蓝
+  nsfw: true
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程文件\本期课程资料\换装kontext.json
+  suggested_entry: 课程文件\本期课程资料\换装kontext.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates:
+  - p261
+  notes: ''
+  id: p267
+- path: 蓝老师\11.08 超精准换装工作流
+  title: 11.08 超精准换装工作流
+  功能:
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: FLUX Redux
+  形态: 工作流
+  老师: 蓝
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程文件\本期课程资料\超精准换装工作流.json
+  suggested_entry: 课程文件\本期课程资料\超精准换装工作流.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p268
+- path: 蓝老师\11.09 大尺寸ai美女视频生成(
+  title: 11.09 大尺寸ai美女视频生成(
+  功能:
+  - 图生视频
+  - 放大修复
+  - 文生图
+  模型:
+  - Wan
+  - FLUX
+  model_detail: Wan2.2
+  形态: 工作流
+  老师: 蓝
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程文件\本期课件\nunchaku标准文生图.json
+  - 课程文件\本期课件\SeedVR2视频高清放大.json
+  - 课程文件\本期课件\wan2.2视频工作流.json
+  suggested_entry: 课程文件\本期课件\wan2.2视频工作流.json
+  suggested_entry_unverified: true
+  url_count: 2
+  duplicate_candidates: []
+  notes: ''
+  id: p269
+- path: 蓝老师\11.12 去AI味-图生图添加皮肤质感工作流
+  title: 11.12 去AI味-图生图添加皮肤质感工作流
+  功能:
+  - 放大修复
+  - 图生图/编辑
+  - 文生图
+  模型:
+  - FLUX
+  model_detail: ''
+  形态: 工作流
+  老师: 蓝
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程文件\本期课程资料\去AI味-图生图添加皮肤质感工作流.json
+  suggested_entry: 课程文件\本期课程资料\去AI味-图生图添加皮肤质感工作流.json
+  suggested_entry_unverified: true
+  url_count: 2
+  duplicate_candidates: []
+  notes: ''
+  id: p270
+- path: 黄老师\八月\08.01 超好用的高清修复工作流
+  title: 08.01 超好用的高清修复工作流
+  功能:
+  - 放大修复
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 教程
+  老师: 黄
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p271
+- path: 黄老师\八月\08.02 Redux产品迁移
+  title: 08.02 Redux产品迁移
+  功能:
+  - 产品/电商
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: FLUX Redux
+  形态: 工作流
+  老师: 黄
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 02 Redux产品迁移.json
+  suggested_entry: 02 Redux产品迁移.json
+  suggested_entry_unverified: true
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p272
+- path: 黄老师\八月\08.03 豆包+即梦+扣子智能体
+  title: 08.03 豆包+即梦+扣子智能体
+  功能:
+  - 提示词/智能体
+  模型:
+  - Seedance
+  model_detail: ''
+  形态: 资料
+  老师: 黄
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 21
+  duplicate_candidates: []
+  notes: ''
+  id: p273
+- path: 黄老师\八月\08.04 保持模特场景一致性，更换不同动态
+  title: 08.04 保持模特场景一致性，更换不同动态
+  功能:
+  - 产品/电商
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: FLUX Redux
+  形态: 工作流
+  老师: 黄
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程文件\04 保持模特场景一致性，更换不同动态.json
+  suggested_entry: 课程文件\04 保持模特场景一致性，更换不同动态.json
+  suggested_entry_unverified: true
+  url_count: 8
+  duplicate_candidates: []
+  notes: ''
+  id: p274
+- path: 黄老师\八月\08.05 高质量超高清洗图
+  title: 08.05 高质量超高清洗图
+  功能:
+  - 放大修复
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: ''
+  形态: 工作流
+  老师: 黄
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程文件\05 高质量超高清洗图.json
+  suggested_entry: 课程文件\05 高质量超高清洗图.json
+  suggested_entry_unverified: true
+  url_count: 9
+  duplicate_candidates: []
+  notes: ''
+  id: p275
+- path: 黄老师\八月\08.06 高质量电商产品换背景
+  title: 08.06 高质量电商产品换背景
+  功能:
+  - 产品/电商
+  - 图生图/编辑
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: 黄
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程文件\06 高质量电商产品换背景.json
+  suggested_entry: 课程文件\06 高质量电商产品换背景.json
+  suggested_entry_unverified: true
+  url_count: 7
+  duplicate_candidates: []
+  notes: ''
+  id: p276
+- path: 黄老师\八月\08.07 可商用落地的AI海报设计
+  title: 08.07 可商用落地的AI海报设计
+  功能:
+  - 文生图
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: FLUX Kontext
+  形态: 工作流
+  老师: 黄
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程文件\07 可商用落地的AI海报设计.json
+  suggested_entry: 课程文件\07 可商用落地的AI海报设计.json
+  suggested_entry_unverified: true
+  url_count: 7
+  duplicate_candidates: []
+  notes: ''
+  id: p277
+- path: 黄老师\八月\08.08 AI字体设计
+  title: 08.08 AI字体设计
+  功能:
+  - 文生图
+  - 图生图/编辑
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: 黄
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程文件\08 AI字体设计.json
+  suggested_entry: 课程文件\08 AI字体设计.json
+  suggested_entry_unverified: true
+  url_count: 7
+  duplicate_candidates: []
+  notes: ''
+  id: p278
+- path: 黄老师\八月\08.09 AI摄影写真
+  title: 08.09 AI摄影写真
+  功能:
+  - 文生图
+  - 图生图/编辑
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: 黄
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程文件\09 AI摄影写真.json
+  suggested_entry: 课程文件\09 AI摄影写真.json
+  suggested_entry_unverified: true
+  url_count: 11
+  duplicate_candidates: []
+  notes: ''
+  id: p279
+- path: 黄老师\九月\09.01 comfyui+blender实时渲染
+  title: 09.01 comfyui+blender实时渲染
+  功能:
+  - 3D/Blender/PS
+  - 图生图/编辑
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: 黄
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 01 comfyui+blender实时渲染.json
+  suggested_entry: 01 comfyui+blender实时渲染.json
+  suggested_entry_unverified: true
+  url_count: 16
+  duplicate_candidates: []
+  notes: ''
+  id: p280
+- path: 黄老师\九月\09.04 保持人物的一致性·即梦
+  title: 09.04 保持人物的一致性·即梦
+  功能:
+  - 教程课包
+  模型:
+  - Seedance
+  model_detail: ''
+  形态: 教程
+  老师: 黄
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 1
+  duplicate_candidates: []
+  notes: ''
+  id: p281
+- path: 黄老师\九月\09.06 Kontext+Union pro2
+  title: 09.06 Kontext+Union pro2
+  功能:
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: FLUX Kontext
+  形态: 工作流
+  老师: 黄
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 06 Kontext+Union pro2.json
+  suggested_entry: 06 Kontext+Union pro2.json
+  suggested_entry_unverified: true
+  url_count: 9
+  duplicate_candidates: []
+  notes: ''
+  id: p282
+- path: 黄老师\九月\新建文件夹-250927-171913562
+  title: 新建文件夹-250927-171913562
+  功能:
+  - 未归档
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 不完整
+  老师: 黄
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p283
+- path: 黄老师\九月\09 表情包及动画设计
+  title: 09 表情包及动画设计
+  功能:
+  - 文生图
+  - 图生视频
+  模型:
+  - Wan
+  - Qwen/Z-image
+  model_detail: ''
+  形态: 工作流
+  老师: 黄
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程资料\09 表情包及动画设计.json
+  suggested_entry: 课程资料\09 表情包及动画设计.json
+  suggested_entry_unverified: true
+  url_count: 7
+  duplicate_candidates: []
+  notes: ''
+  id: p284
+- path: 黄老师\九月\09.02 comfyui稳定换装
+  title: 09.02 comfyui稳定换装
+  功能:
+  - 图生图/编辑
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 工作流
+  老师: 黄
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程资料\02 comfyui稳定换装.json
+  suggested_entry: 课程资料\02 comfyui稳定换装.json
+  suggested_entry_unverified: true
+  url_count: 8
+  duplicate_candidates: []
+  notes: ''
+  id: p285
+- path: 黄老师\九月\09.03 多人图像控制
+  title: 09.03 多人图像控制
+  功能:
+  - 文生图
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: ''
+  形态: 工作流
+  老师: 黄
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程资料\03 多人图像控制.json
+  suggested_entry: 课程资料\03 多人图像控制.json
+  suggested_entry_unverified: true
+  url_count: 8
+  duplicate_candidates: []
+  notes: ''
+  id: p286
+- path: 黄老师\九月\09.05 千问Qwen Controlnet测评
+  title: 09.05 千问Qwen Controlnet测评
+  功能:
+  - 图生图/编辑
+  模型:
+  - Qwen/Z-image
+  model_detail: ''
+  形态: 工作流
+  老师: 黄
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程文件\05 05 千问Qwen Controlnet测评.json
+  suggested_entry: 课程文件\05 05 千问Qwen Controlnet测评.json
+  suggested_entry_unverified: true
+  url_count: 7
+  duplicate_candidates:
+  - p109
+  notes: ''
+  id: p287
+- path: 黄老师\九月\09.07 IP设计转三视图
+  title: 09.07 IP设计转三视图
+  功能:
+  - 3D/Blender/PS
+  - 图生图/编辑
+  模型:
+  - Qwen/Z-image
+  - FLUX
+  model_detail: FLUX Kontext
+  形态: 工作流
+  老师: 黄
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程资料\07 IP设计转三视图.json
+  suggested_entry: 课程资料\07 IP设计转三视图.json
+  suggested_entry_unverified: true
+  url_count: 6
+  duplicate_candidates: []
+  notes: ''
+  id: p288
+- path: 黄老师\九月\09.08 Comfy材质替换
+  title: 09.08 Comfy材质替换
+  功能:
+  - 文生图
+  - 图生图/编辑
+  模型:
+  - FLUX
+  model_detail: FLUX Redux
+  形态: 工作流
+  老师: 黄
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 课程资料\08 Comfy材质替换.json
+  suggested_entry: 课程资料\08 Comfy材质替换.json
+  suggested_entry_unverified: true
+  url_count: 7
+  duplicate_candidates: []
+  notes: ''
+  id: p289
+- path: 黄老师\10月\1. 狗粮包装详情页
+  title: 1. 狗粮包装详情页
+  功能:
+  - 产品/电商
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 教程
+  老师: 黄
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 10
+  duplicate_candidates: []
+  notes: ''
+  id: p290
+- path: 黄老师\10月\2. 狗粮包装的产品还原
+  title: 2. 狗粮包装的产品还原
+  功能:
+  - 产品/电商
+  模型:
+  - Qwen/Z-image
+  model_detail: ''
+  形态: 工作流
+  老师: 黄
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons:
+  - 2. 狗粮包装的产品还原.json
+  suggested_entry: 2. 狗粮包装的产品还原.json
+  suggested_entry_unverified: true
+  url_count: 12
+  duplicate_candidates: []
+  notes: ''
+  id: p291
+- path: 黄老师\10月\5 耳机详情页细节优化
+  title: 5 耳机详情页细节优化
+  功能:
+  - 产品/电商
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 教程
+  老师: 黄
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 0
+  duplicate_candidates: []
+  notes: ''
+  id: p292
+- path: 黄老师\10月\3. 狗粮包装动图表现
+  title: 3. 狗粮包装动图表现
+  功能:
+  - 产品/电商
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 教程
+  老师: 黄
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 8
+  duplicate_candidates: []
+  notes: ''
+  id: p293
+- path: 黄老师\10月\4 豆包智能体+即梦设计详情页
+  title: 4 豆包智能体+即梦设计详情页
+  功能:
+  - 产品/电商
+  - 提示词/智能体
+  模型:
+  - Seedance
+  model_detail: ''
+  形态: 资料
+  老师: 黄
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 14
+  duplicate_candidates: []
+  notes: ''
+  id: p294
+- path: 黄老师\10月\6 耳机详情页动图设计
+  title: 6 耳机详情页动图设计
+  功能:
+  - 产品/电商
+  模型:
+  - 其他
+  model_detail: ''
+  形态: 教程
+  老师: 黄
+  nsfw: false
+  tags_inferred: true
+  has_local_models: false
+  large_files_note: ''
+  jsons: []
+  suggested_entry: null
+  suggested_entry_unverified: false
+  url_count: 10
+  duplicate_candidates: []
+  notes: ''
+  id: p295

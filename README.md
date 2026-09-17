@@ -1,39 +1,29 @@
-# ComfyUI MiniMax H3
+# comfyui
 
-在本地 ComfyUI 上跑 [MiniMax H3](https://www.minimax.io/blog/minimax-h3) 的工作流和辅助脚本。H3 能同时理解文本、图像、视频和音频，并一次生成带原生立体声的视频（对白、音效、音乐一起建模）。
+本地 ComfyUI 工作区：用一套 ComfyUI 跑多家模型（MiniMax H3、Z-Image、SCAIL、ACE-Step 等）的视频 / 图像 / 音乐工作流。仓库收自研工作流、启动脚本、模型下载器，外加一套外部教程工作流合集。
 
-本仓库**不包含** ComfyUI 源码、Python 虚拟环境和模型权重。这些体积大、会过期，需要在本机另行准备。
+> 2026-09 由 `comfyui-minimax-h3` 更名而来。最初只为 MiniMax H3 而建，后来陆续加入别的模型，名字就泛化了；GitHub 会把旧地址重定向到新地址。
 
 ## 仓库里有什么
 
 | 路径 | 说明 |
 | --- | --- |
-| `workflows/` | MiniMax H3 工作流（文生、图生、首尾帧、参考生视频、8GB 文生，以及文生/图生 Turbo） |
-| `download_models.py` | 断点续传下载官方剪枝 INT8 权重；国内可走 Hugging Face 镜像 |
+| `workflows/` | 自研工作流（见下表） |
+| `workflows/工作流大全/` | 外部教程工作流合集：664 个 JSON + 各课包 `介绍.md` + 总目录索引 |
+| `download_models.py` | 断点续传下载官方剪枝 INT8 权重；国内自动走 Hugging Face 镜像 |
+| `import_workflows.py` | 把本地「工作流大全」合集增量同步进 `workflows/工作流大全/` |
 | `start.ps1` | Windows 启动脚本：检查权重后用 SageAttention 拉起 ComfyUI |
+| `patches/` | ComfyUI Windows logger 补丁（`start.ps1` 启动时自动重放） |
 
-## 实测环境
-
-在以下环境跑通过文生视频（8GB 显存要降分辨率和时长，单次生成会比较慢）：
-
-- Windows 10 / 11
-- Python 3.12
-- NVIDIA GPU（实测 RTX 5060 Ti 8GB + 约 32GB 内存）
-- PyTorch `2.13.0+cu130`
-- 较新的 [ComfyUI](https://github.com/comfyanonymous/ComfyUI)（需已内置 MiniMax H3 节点）
-- SageAttention（`start.ps1` 会加上 `--use-sage-attention`）
-
-16GB 及以上显存可以按官方默认分辨率跑。8GB 建议先用 `video_minimax_h3_t2v_8gb.json`，或文生 Turbo 工作流（6 步，`low_vram` 已打开）。
-
-FL2VA 工作流（文生、图生、首尾帧）的子图节点上可以直接改 **steps**。Turbo 图默认 6 步，建议保持 4～8。
+本仓库**不包含** ComfyUI 源码、Python 虚拟环境和模型权重。这些体积大、会过期，需要在本机另行准备。
 
 ## 快速开始
 
-在仓库根目录执行（下面假设目录名就是克隆下来的 `comfyui-minimax-h3`）：
+在仓库根目录执行（下面假设目录名就是克隆下来的 `comfyui`）：
 
 ```powershell
-git clone https://github.com/huyikai/comfyui-minimax-h3.git
-cd comfyui-minimax-h3
+git clone https://github.com/huyikai/comfyui.git
+cd comfyui
 
 git clone https://github.com/comfyanonymous/ComfyUI.git
 
@@ -63,25 +53,43 @@ python -m venv .venv
 
 `download_models.py` 会先请求 Hugging Face 官方，失败则改走 `hf-mirror.com`。已存在且大于 1MB 的文件会跳过，支持断点续传。
 
-## 工作流
+## 实测环境
+
+在以下环境跑通过文生视频与文生图：
+
+- Windows 10 / 11
+- Python 3.12
+- NVIDIA GPU（实测 RTX 5070 Ti 16GB + 约 32GB 内存；此前也在 8GB 显存上跑通过）
+- PyTorch `2.13.0+cu130`
+- 较新的 [ComfyUI](https://github.com/comfyanonymous/ComfyUI)（H3 工作流需带 MiniMax H3 节点的版本）
+- SageAttention（`start.ps1` 会加上 `--use-sage-attention`）
+
+显存紧张时：H3 视频先用 `video_minimax_h3_t2v_8gb.json` 或 Turbo 工作流（6 步，`low_vram` 已打开）；图像用 `z_image_turbo_8step.json`。
+
+## 自研工作流
 
 | 文件 | 用途 | 需要的扩散模型 |
 | --- | --- | --- |
-| `video_minimax_h3_t2v.json` | 文生视频 | FL2VA |
-| `video_minimax_h3_t2v_8gb.json` | 文生视频（8GB 显存） | FL2VA |
-| `video_minimax_h3_t2v_turbo.json` | 文生视频 + Turbo LoRA（默认 6 步） | FL2VA + Turbo LoRA |
-| `video_minimax_h3_i2v.json` | 图生视频（首帧） | FL2VA |
-| `video_minimax_h3_i2v_easycache.json` | 图生视频 + EasyCache | FL2VA |
-| `video_minimax_h3_i2v_turbo.json` | 图生视频 + Turbo LoRA（默认 6 步） | FL2VA + Turbo LoRA |
-| `video_minimax_h3_flf.json` | 首尾帧生视频 | FL2VA |
-| `video_minimax_h3_r2v.json` | 参考生视频（图 / 视频 / 音频） | Ref2VA |
-| `video_minimax_h3_r2v_video.json` | 参考生视频（偏视频参考） | Ref2VA |
+| `video_minimax_h3_t2v.json` | H3 文生视频 | FL2VA |
+| `video_minimax_h3_t2v_8gb.json` | H3 文生视频（8GB 显存） | FL2VA |
+| `video_minimax_h3_t2v_turbo.json` | H3 文生视频 + Turbo LoRA（默认 6 步） | FL2VA + Turbo LoRA |
+| `video_minimax_h3_i2v.json` | H3 图生视频（首帧） | FL2VA |
+| `video_minimax_h3_i2v_easycache.json` | H3 图生视频 + EasyCache | FL2VA |
+| `video_minimax_h3_i2v_turbo.json` | H3 图生视频 + Turbo LoRA（默认 6 步） | FL2VA + Turbo LoRA |
+| `video_minimax_h3_flf.json` | H3 首尾帧生视频 | FL2VA |
+| `video_minimax_h3_r2v.json` | H3 参考生视频（图 / 视频 / 音频） | Ref2VA |
+| `video_minimax_h3_r2v_video.json` | H3 参考生视频（偏视频参考） | Ref2VA |
+| `MinimaxH3长视频动作迁移人物替换+长视频数字人工作流 .json` | H3 长视频：动作迁移、人物替换、数字人 | FL2VA + 长视频节点包 |
+| `scail_gguf_test.json` / `scail_gguf_test_api.json` | SCAIL 动作迁移 GGUF 量化测试（`_api` 版可直接提交 `/prompt`） | SCAIL GGUF 权重 |
+| `z_image_turbo_8step.json` / `_api.json` | Z-Image Turbo 文生图（8 步，`_api` 版可直接提交 `/prompt`） | `z_image_turbo_bf16.safetensors` |
 
 FL2VA 和 Ref2VA 不能混用。默认下载的是 FL2VA，覆盖文生、图生、首尾帧。
 
+带 `_api` 后缀的是 API 格式（节点图已在 UI 格式版本里调好），适合脚本直接 POST 到 `/prompt`，比如重命名目录后做冒烟测试。
+
 ## 模型文件
 
-权重来自 [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3)，下载后放到 `ComfyUI/models/`：
+H3 权重来自 [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3)，下载后放到 `ComfyUI/models/`：
 
 ```
 ComfyUI/models/
@@ -98,6 +106,17 @@ ComfyUI/models/
 ```
 
 本地开源的是 H3-Base（默认短边约 768p）。官方 2K 后处理没有开源，所以本地成片不等于官网 2K。
+
+本机另有一部分模型（Z-Image、SCAIL 相关的编码器 / 检测器等）没有复制进 `ComfyUI/models/`，而是通过符号链接和 `ComfyUI/extra_model_paths.yaml` 指向 `E:\工作流大全` 的原位文件。这是本机的盘位安排，换机器时按工作流的模型名自备。
+
+## 工作流大全
+
+`workflows/工作流大全/` 收录自本地 `E:\工作流大全` 教程合集（约 180 个课包，FLUX、Wan2.x、Qwen-Image、LTX、SCAIL、MiniMax H3 等）：
+
+- **收什么**：内容校验过的 ComfyUI 工作流 JSON（UI / API 两种格式共 664 个）、每个课包的 `介绍.md`（用文件名说明各 JSON 能做什么、要哪些节点和模型）、`00-目录/` 总索引（总表、按功能、按模型）。
+- **不收什么**：模型权重、素材、插件包、zip、飞书文档——仍留在 E 盘原位；ComfyUI 要用的模型靠符号链接和 `extra_model_paths.yaml` 指过去。
+- 目录名保留原课包名（即教程标题），按教程名搜目录即可找到对应工作流。
+- **同步**：E 盘合集更新后跑 `python import_workflows.py`，做增量同步（内容一致不重写）。
 
 ## 相关链接
 
