@@ -1,0 +1,73 @@
+From 998282c393bd98aa4333aaff2951f6cf10b50c69 Mon Sep 17 00:00:00 2001
+From: huyikai <hyk_tiger@foxmail.com>
+Date: Sun, 16 Aug 2026 21:48:26 +0800
+Subject: [PATCH 1/2] Ignore Windows EINVAL when flushing intercepted
+ stdout/stderr.
+
+tqdm progress bars call stderr.flush() and can crash sampling after a long-lived console handle goes invalid.
+
+Co-authored-by: Cursor <cursoragent@cursor.com>
+---
+ app/logger.py | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/app/logger.py b/app/logger.py
+index fe82c40..9377d99 100644
+--- a/app/logger.py
++++ b/app/logger.py
+@@ -70,7 +70,12 @@ class LogInterceptor(io.TextIOWrapper):
+         super().write(data)
+ 
+     def flush(self):
+-        super().flush()
++        try:
++            super().flush()
++        except (OSError, ValueError):
++            # Windows console/piped streams can raise EINVAL (errno 22) on flush
++            # even after write() succeeded. Ignore so tqdm/logging cannot crash sampling.
++            pass
+         for cb in self._flush_callbacks:
+             cb(self._logs_since_flush)
+             self._logs_since_flush = []
+-- 
+2.55.0.windows.5
+
+
+From 27103f25398d790e0dad0da3a76c94d22581f844 Mon Sep 17 00:00:00 2001
+From: huyikai <hyk_tiger@foxmail.com>
+Date: Mon, 17 Aug 2026 20:53:27 +0800
+Subject: [PATCH 2/2] Ignore Windows EINVAL when writing tqdm progress to
+ intercepted stderr.
+
+Carriage-return progress lines can raise errno 22 the same way flush does, which still crashed Turbo sampling.
+
+Co-authored-by: Cursor <cursoragent@cursor.com>
+---
+ app/logger.py | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/app/logger.py b/app/logger.py
+index 9377d99..262398c 100644
+--- a/app/logger.py
++++ b/app/logger.py
+@@ -64,10 +64,15 @@ class LogInterceptor(io.TextIOWrapper):
+ 
+             # Simple handling for cr to overwrite the last output if it isnt a full line
+             # else logs just get full of progress messages
+-            if isinstance(data, str) and data.startswith("\r") and not logs[-1]["m"].endswith("\n"):
++            if logs and isinstance(data, str) and data.startswith("\r") and not logs[-1]["m"].endswith("\n"):
+                 logs.pop()
+             logs.append(entry)
+-        super().write(data)
++        try:
++            return super().write(data)
++        except (OSError, ValueError):
++            # Windows console/piped streams can raise EINVAL (errno 22) on write
++            # (especially tqdm "\r" progress lines). Keep in-memory logs and continue.
++            return len(data) if isinstance(data, str) else 0
+ 
+     def flush(self):
+         try:
+-- 
+2.55.0.windows.5
+

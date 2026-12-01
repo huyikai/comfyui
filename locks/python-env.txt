@@ -1,0 +1,4 @@
+﻿python 3.12.10 (base: home = C:\Users\Administrator\AppData\Local\Programs\Python\Python312)
+torch 2.13.0+cu130  (pip index: https://download.pytorch.org/whl/cu130)
+sageattention Version: 2.2.0+cu130torch2.10.0andhigher.post6
+created 2026-12-01 by locks capture; see bootstrap.ps1

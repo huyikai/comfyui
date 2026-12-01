@@ -1,4 +1,4 @@
-$ErrorActionPreference = "Stop"
+﻿$ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Python = Join-Path $Root ".venv\Scripts\python.exe"
 $Comfy = Join-Path $Root "ComfyUI"
@@ -13,7 +13,7 @@ $required = @(
     "models\vae\minimax_h3_video_vae_fp16.safetensors",
     "models\vae\minimax_h3_audio_vae_fp32.safetensors"
 )
-$missing = @($required | Where-Object { -not (Test-Path (Join-Path $Comfy $_)) })
+$missing = @($required | Where-Object { -not (Test-Path (Join-Path 'D:\develop' $_)) })  # model library moved out of the repo
 if ($missing.Count -gt 0) {
     Write-Host "Missing model files. Run: .\.venv\Scripts\python.exe download_models.py"
     $missing | ForEach-Object { Write-Host "  - $_" }
@@ -47,5 +47,10 @@ if ((Test-Path $Logger) -and (Test-Path $Patch)) {
     }
 }
 
+# keep caches off the system drive (added 2026-12-01)
+New-Item -ItemType Directory -Force 'D:\develop\cache\hf','D:\develop\cache\torch','D:\develop\cache\pip' | Out-Null
+$env:HF_HOME = 'D:\develop\cache\hf'
+$env:TORCH_HOME = 'D:\develop\cache\torch'
+$env:PIP_CACHE_DIR = 'D:\develop\cache\pip'
 Set-Location $Comfy
-& $Python main.py --use-sage-attention --disable-pinned-memory --preview-method none
+& $Python main.py --use-sage-attention --disable-pinned-memory --preview-method none --listen 0.0.0.0

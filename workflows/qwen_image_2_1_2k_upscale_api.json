@@ -1,0 +1,226 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "QwenImage21Cache",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "device": "auto",
+      "dtype": "default"
+    }
+  },
+  "3": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "type": "qwen_image",
+      "device": "default"
+    }
+  },
+  "4": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+      "clip": [
+        "3",
+        0
+      ],
+      "prompt": "一张高端商业直播间背景设计，主题为「国庆零食大礼包专场直播」。整体采用中国国庆节日氛围，红色、金色、蓝色为主色调，喜庆但高级。横版超宽背景，适用于直播间大型背景墙。上方预留大面积干净天空留白区域，用于后期添加品牌Logo、活动标题、优惠信息，天空明亮通透，蓝天白云，空间开阔。画面顶部和两侧加入中国传统节日元素：飘扬的五星红旗、红色灯笼、古建筑屋檐、祥云、烟花、金色花朵、飘落彩带，营造国庆庆典氛围。中间区域设计大型立体商业标题区域，红色金边背景，金色立体金属浮雕质感字体，发光边缘，高端广告海报风格，主标题「国庆零食大礼包」，副标题「专场直播」，字体厚重、大气、具有电商直播间促销视觉效果。下方为产品展示区域，展示一个大型红色国庆零食礼包礼盒作为主体，周围整齐摆放大量袋装零食产品：薯片包装袋、坚果包装袋、牛肉干包装袋、饼干包装袋、辣条包装袋、小面包包装袋、果冻包装袋、糖果包装袋、海苔包装袋、膨化食品包装袋等，所有零食均为独立精美包装袋，颜色丰富，排列整齐，具有电商直播商品陈列效果。产品区域放置在红色金色高台展示台上，具有精品展柜感觉，灯光聚焦产品，突出商品价值感。背景远处为中国传统建筑景观，宫殿、城楼、广场轮廓，虚化处理，增加空间层次。整体风格：超高清商业摄影风格，电商直播间视觉设计，3D渲染效果，电影级灯光，高饱和度，高级节日促销海报，真实材质，精细纹理，8K高清。产品集中在画面底部三分之一区域，顶部预留空间不填满元素。",
+      "negative_prompt": "人物，主播，手，盘子，碗，散装零食，散装食品，水果，饮料，中秋元素，月亮，月饼，文字错误，乱码，低清晰度，模糊，卡通风，廉价促销风",
+      "resolution": 2048
+    }
+  },
+  "5": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 2048,
+      "height": 1824,
+      "batch_size": 1
+    }
+  },
+  "6": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "2",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "4",
+        1
+      ],
+      "latent_image": [
+        "5",
+        0
+      ],
+      "seed": 42,
+      "steps": 30,
+      "cfg": 4.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1.0
+    }
+  },
+  "7": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "6",
+        0
+      ],
+      "vae": [
+        "7",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "ResizeImageMaskNode",
+    "inputs": {
+      "input": [
+        "8",
+        0
+      ],
+      "resize_type": "scale by multiplier",
+      "resize_type.multiplier": 2,
+      "scale_method": "lanczos"
+    }
+  },
+  "10": {
+    "class_type": "SeedVR2Preprocess",
+    "inputs": {
+      "resized_images": [
+        "9",
+        0
+      ]
+    }
+  },
+  "11": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "seedvr2_ema_vae_fp16.safetensors"
+    }
+  },
+  "12": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "seedvr2_7b_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "13": {
+    "class_type": "VAEEncodeTiled",
+    "inputs": {
+      "pixels": [
+        "10",
+        0
+      ],
+      "vae": [
+        "11",
+        0
+      ],
+      "tile_size": 512,
+      "overlap": 128,
+      "temporal_size": 4096,
+      "temporal_overlap": 8
+    }
+  },
+  "14": {
+    "class_type": "SeedVR2Conditioning",
+    "inputs": {
+      "model": [
+        "12",
+        0
+      ],
+      "vae_conditioning": [
+        "13",
+        0
+      ]
+    }
+  },
+  "15": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "12",
+        0
+      ],
+      "positive": [
+        "14",
+        0
+      ],
+      "negative": [
+        "14",
+        1
+      ],
+      "latent_image": [
+        "13",
+        0
+      ],
+      "seed": 0,
+      "steps": 1,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1.0
+    }
+  },
+  "16": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "15",
+        0
+      ],
+      "vae": [
+        "11",
+        0
+      ],
+      "tile_size": 512,
+      "overlap": 128,
+      "temporal_size": 4096,
+      "temporal_overlap": 8
+    }
+  },
+  "17": {
+    "class_type": "SeedVR2PostProcessing",
+    "inputs": {
+      "images": [
+        "16",
+        0
+      ],
+      "original_resized_images": [
+        "9",
+        0
+      ],
+      "color_correction_method": "none"
+    }
+  },
+  "18": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "qwen_image_2_1_2k_seedvr2",
+      "images": [
+        "17",
+        0
+      ]
+    }
+  }
+}

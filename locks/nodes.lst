@@ -1,0 +1,12 @@
+﻿# name|repo|commit (or version when no .git)
+ComfyUI-Easy-Use|<no-git: installed from archive>|1.3.5
+ComfyUI-H3-Motion-Context|<no-git: installed from archive>|0.4.0
+ComfyUI-KJNodes|<no-git: installed from archive>|1.2.2
+ComfyUI-LatentSyncWrapper|https://gh-proxy.com/https://github.com/ShmuelRonen/ComfyUI-LatentSyncWrapper.git|360d5283d7276aee68b4237b1387e594e4ce640e
+ComfyUI-MiniMax-H3-Turbo|https://gh-proxy.com/https://github.com/larryvrh/ComfyUI-MiniMax-H3-Turbo.git|4274783a23afcfdbea3b4876cb79effd6c510785
+ComfyUI-MiniMaxH3-TimelineDirector|<no-git: installed from archive>|0.6.0
+ComfyUI-SCAIL-Pose|<no-git: installed from archive>|1.0.2
+ComfyUI-VideoHelperSuite|<no-git: installed from archive>|1.7.9
+ComfyUI-WanAnimatePreprocess|<no-git: installed from archive>|1.0.2
+ComfyUI-WanVideoWrapper|<no-git: installed from archive>|1.4.5
+ComfyUI_essentials|<no-git: installed from archive>|1.1.0
