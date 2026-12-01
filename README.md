@@ -124,3 +124,11 @@ ComfyUI/models/
 - [ComfyUI](https://github.com/comfyanonymous/ComfyUI)
 - [ComfyUI MiniMax H3 节点](https://github.com/Comfy-Org/ComfyUI/pull/15224)
 - [Hugging Face 权重](https://huggingface.co/Comfy-Org/MiniMax-H3)
+
+## 2026-12-01 整理后的运行方式
+
+- **模型库独立**：所有权重在 `D:\develop\models`，通过 `ComfyUI/extra_model_paths.yaml`（参考副本在 `config/`）读取；本仓库的 `ComfyUI/models` 保持为空
+- **服务化**：`start.ps1` 带 `--listen 0.0.0.0`，由计划任务 `ComfyUI` 开机后 1 分钟启动（无需登录）；防火墙只放行 EasyTier（10.144.0.0/16）和 WSL（172.16.0.0/12）网段
+- **缓存不上 C 盘**：`HF_HOME` / `TORCH_HOME` / `PIP_CACHE_DIR` 指向 `D:\develop\cache`
+- **可复现**：`locks/` 记录 ComfyUI commit、11 个自定义节点（2 个 git 的 commit + 9 个压缩包安装的版本号）、`requirements.lock`、Python/torch 版本；`bootstrap.ps1` 可从零重建（尚未端到端实测）
+- 配套：dramaclaw 的接入补丁与适配层在独立仓库 `dramaclaw-local`
