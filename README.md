@@ -132,3 +132,9 @@ ComfyUI/models/
 - **缓存不上 C 盘**：`HF_HOME` / `TORCH_HOME` / `PIP_CACHE_DIR` 指向 `D:\develop\cache`
 - **可复现**：`locks/` 记录 ComfyUI commit、11 个自定义节点（2 个 git 的 commit + 9 个压缩包安装的版本号）、`requirements.lock`、Python/torch 版本；`bootstrap.ps1` 可从零重建（尚未端到端实测）
 - 配套：dramaclaw 的接入补丁与适配层在独立仓库 `dramaclaw-local`
+
+## 2026-12-02 升级到 ComfyUI v0.46.0
+
+- **生产版本**：ComfyUI 升至 `v0.46.0`（`a277b5b`），原生支持 `MiniMax-H3-Image`（2K/4K 与多参考图编辑）
+- **编码修复**：`start.ps1` 增加 `PYTHONUTF8=1`，避免中文 Windows 下自定义节点读取 UTF-8 JSON 报 `gbk` 解码错误
+- **自定义节点约定**：`ComfyUI/custom_nodes/` 下统一为真实目录（不再使用指向外部盘的软链接），11 个节点包已更新锁表并零报错验收

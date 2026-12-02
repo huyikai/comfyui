@@ -52,5 +52,6 @@ New-Item -ItemType Directory -Force 'D:\develop\cache\hf','D:\develop\cache\torc
 $env:HF_HOME = 'D:\develop\cache\hf'
 $env:TORCH_HOME = 'D:\develop\cache\torch'
 $env:PIP_CACHE_DIR = 'D:\develop\cache\pip'
+$env:PYTHONUTF8 = '1'
 Set-Location $Comfy
 & $Python main.py --use-sage-attention --disable-pinned-memory --preview-method none --listen 0.0.0.0

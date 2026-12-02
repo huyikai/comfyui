@@ -2,3 +2,4 @@
 torch 2.13.0+cu130  (pip index: https://download.pytorch.org/whl/cu130)
 sageattention Version: 2.2.0+cu130torch2.10.0andhigher.post6
 created 2026-12-01 by locks capture; see bootstrap.ps1
+updated 2026-12-02: ComfyUI v0.46.0 (a277b5b), comfy-aimdo 0.6.0, comfy-kitchen 0.2.41, frontend 1.59.6, workflow-templates 0.11.111, embedded-docs 0.5.17
